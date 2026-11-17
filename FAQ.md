@@ -1,5 +1,5 @@
 **Can I damage my device?**
-OpenOSC never writes to the protected boot block that holds the boot code and the calibration, and Recovery checks every image before erasing anything. Still, this is experimental firmware and you install it at your own risk. Make the boot block backup described in [[Installation]].
+OpenOSC never writes to the protected boot block that holds the boot code and the calibration, and Recovery checks every image before erasing anything. Still, this is experimental firmware and you install it at your own risk. An optional backup of the boot block is described in [[Installation]].
 
 **Do I lose my calibration?**
 No. The device's calibration data is only read. Your own oscilloscope corrections are separate files ([[Calibration]]).

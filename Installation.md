@@ -19,9 +19,13 @@ Files for the other model are rejected, so a mix-up cannot install the wrong ima
 3. Wait until the file has been installed. It is deleted from the drive when done.
 4. The device restarts into **OpenOSC Recovery**. Restart it manually if it does not.
 
-## Recommended: back up the boot block
+## Optional: back up the boot block
 
-The first 128 KiB of the internal Flash hold the device's boot code and **this unit's own calibration**. OpenOSC never writes there, but a backup is your only copy if the block is ever damaged.
+**This step is optional.** You can skip it and go straight to step 2.
+
+The first 128 KiB of the internal Flash hold the device's boot code and **this unit's own calibration**. OpenOSC never writes there: its only Flash write code accepts addresses from `0x08040000` upward, the firmware area. Installing, updating and running OpenOSC leave the boot block exactly as it was.
+
+The backup is a precaution for rare events outside OpenOSC, such as a hardware fault. If you want one:
 
 1. In Recovery, select **BACKUP FACTORY BOOT**, then **CONFIRM**, and press **MENU**.
 2. Recovery writes and verifies two files on the USB drive:
@@ -29,7 +33,7 @@ The first 128 KiB of the internal Flash hold the device's boot code and **this u
    - `/openosc/BACKUP/FACTORY_BOOT_08000000.txt`: its address, size and CRC32.
 3. Copy both files to your computer and keep them safe.
 
-Keep one backup per device and never write one unit's backup to another. Restoring it needs an SWD programmer; OpenOSC has no restore tool.
+Keep one backup per device and never write one unit's backup to another. Writing a backup back requires an SWD programmer.
 
 ## Step 2: install the firmware
 

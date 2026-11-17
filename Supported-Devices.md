@@ -17,4 +17,4 @@ Look at the label on your device and download the files with that model in the n
 
 ## Testing on ZT706S
 
-If you own a ZT706S, reports are especially valuable, even "everything works". Back up the boot block first ([[Installation]]) and share your results in [Discussions](https://github.com/bve/OpenOSC/discussions) or an [issue](https://github.com/bve/OpenOSC/issues/new/choose).
+If you own a ZT706S, reports are especially valuable, even "everything works". Share your results in [Discussions](https://github.com/bve/OpenOSC/discussions) or an [issue](https://github.com/bve/OpenOSC/issues/new/choose).
