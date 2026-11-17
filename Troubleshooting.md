@@ -2,6 +2,10 @@
 
 Hold **F2** while switching on to open [[Recovery]], then install the firmware again ([[Updating]]). If Recovery opens by itself, no valid firmware is installed.
 
+## The Recovery file disappears from the drive, but nothing is installed
+
+On a ZT703S with Boot v1.0.15 the file name must match `ZOYI-703S-FW-V<number>.ZTK`. Rename the file, for example to `ZOYI-703S-FW-V143.ZTK`, and copy it again ([[Installation]]).
+
 ## "IMAGE REJECTED" in Recovery
 
 The file is for the other model or damaged. Check the model in the file name and the SHA-256 from the release page.

@@ -19,6 +19,9 @@ Files for the other model are rejected, so a mix-up cannot install the wrong ima
 3. Wait until the file has been installed. It is deleted from the drive when done.
 4. The device restarts into **OpenOSC Recovery**. Restart it manually if it does not.
 
+> [!IMPORTANT]
+> **ZT703S with Boot v1.0.15** installs only files named `ZOYI-703S-FW-V<number>.ZTK`. Any other name is skipped: the file disappears from the drive and nothing is installed. Rename the Recovery file, for example to `ZOYI-703S-FW-V143.ZTK`, and copy it again ([#16](https://github.com/bve/OpenOSC/issues/16)). Boot v1.0.16 accepts any name.
+
 ## Optional: back up the boot block
 
 **This step is optional.** You can skip it and go straight to step 2.
