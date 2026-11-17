@@ -1,0 +1,51 @@
+DC/AC voltage, millivolts, DC/AC current, milliamps, resistance, continuity, diode and capacitance, with auto and manual ranges, HOLD modes, REL, statistics, trend and logging.
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| **F1** | Voltage group (each press: next function of the group) |
+| **F2** | Resistance / continuity / diode / capacitance group |
+| **F3** | Current group |
+| **F4** | mV or mA, depending on the input in use |
+| **AUTO / RANGE** | Short press: manual range, then the next range. Hold 2 s: auto range |
+| **↑ / ↓** | Change the manual range |
+| **← / →** | Primary / statistics / trend view |
+| **HOLD** | Hold, according to the HOLD mode below |
+| **REL** | Use the current reading as the reference; press again to clear |
+| **MENU** | Panel: range, display, statistics, HOLD, relative, CSV logging, serial output, layout and colors |
+
+Each key press sends exactly one command to the meter; the function shown is always the one the meter reports. In diode and continuity, AUTO/RANGE is ignored (no ranges).
+
+## HOLD modes
+
+Set in **MENU → Measurement → Hold**:
+
+| Mode | HOLD press | Shows |
+| --- | --- | --- |
+| **Manual** (default) | Freezes the reading; again: live | `HOLD` |
+| **Delayed** | Counts down, then holds the next reading | `DELAY n`, then `HOLD` |
+| **Stable** | Waits for a stable reading and holds it once | `WAIT`, then `HOLD` |
+| **Auto** | Holds every new stable reading, again and again | `A-WAIT`, `A-HOLD` |
+
+Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm threshold in **digits** of the last displayed position, minimum number of readings. Pressing HOLD again cancels a countdown or releases the held value. Statistics keep running while a value is held.
+
+## Display
+
+- Digital or analog dial view, rearrangeable (**MENU → Layout**), with custom colors.
+- Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S.
+- Statistics: MIN, MAX, AVG; reset from the panel. Trend chart.
+
+## Reading states
+
+| Badge | Meaning |
+| --- | --- |
+| `LIVE` | Normal reading |
+| `NO VALUE` | The meter shows dashes (waiting, range change). Not an error; not counted in statistics |
+| `OVERLOAD` | `OL` on the display |
+| `INVALID` | A reading that cannot be interpreted |
+| `NO DATA` / `STALE` | No data from the meter, or old data |
+
+## Logging
+
+**CSV logging** in the panel writes readings to `/openosc/LOGS/DMMnnnnn.CSV` ([[Screenshots and Captures]]).

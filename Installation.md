@@ -1,0 +1,49 @@
+Installation has two steps: first the **Recovery** bootloader, then the **OpenOSC firmware** through Recovery. Later updates only repeat the second step (see [[Updating]]).
+
+## What you need
+
+- A ZT703S or ZT706S and a USB cable.
+- The files for **your model** from the [latest release](https://github.com/bve/OpenOSC/releases):
+
+| Model | Step 1: Recovery | Step 2: firmware |
+| --- | --- | --- |
+| ZT703S | `OpenOSC-Recovery-ZT703S.ZTK` | `OpenOSC-Firmware-ZT703S.OSC` |
+| ZT706S | `OpenOSC-Recovery-ZT706S.ZTK` | `OpenOSC-Firmware-ZT706S.OSC` |
+
+Files for the other model are rejected, so a mix-up cannot install the wrong image.
+
+## Step 1: install Recovery
+
+1. Put the device into its built-in USB update mode and connect it to a computer. A USB drive appears.
+2. Copy the `.ZTK` file for your model into the `firmware` folder on that drive. The name may be changed, but the extension must stay upper-case `.ZTK`.
+3. Wait until the file has been installed. It is deleted from the drive when done.
+4. The device restarts into **OpenOSC Recovery**. Restart it manually if it does not.
+
+## Recommended: back up the boot block
+
+The first 128 KiB of the internal Flash hold the device's boot code and **this unit's own calibration**. OpenOSC never writes there, but a backup is your only copy if the block is ever damaged.
+
+1. In Recovery, select **BACKUP FACTORY BOOT**, then **CONFIRM**, and press **MENU**.
+2. Recovery writes and verifies two files on the USB drive:
+   - `/openosc/BACKUP/FACTORY_BOOT_08000000.bin`: the backup;
+   - `/openosc/BACKUP/FACTORY_BOOT_08000000.txt`: its address, size and CRC32.
+3. Copy both files to your computer and keep them safe.
+
+Keep one backup per device and never write one unit's backup to another. Restoring it needs an SWD programmer; OpenOSC has no restore tool.
+
+## Step 2: install the firmware
+
+1. Recovery opens automatically when no valid firmware is installed. Later you open it by holding **F2** while the device starts.
+2. Connect the device to the computer. Recovery shows the device storage as a USB drive.
+3. Copy the `.OSC` file for your model into `/openosc/UPDATE/`.
+4. On the device, select **UPDATE FIRMWARE**, choose the file, select **CONFIRM** and press **MENU**.
+5. When the update completes, select **START APPLICATION**.
+
+If the computer still has the drive mounted, Recovery first asks **DISCONNECT USB DISK?**. Confirm it; the cable can stay connected.
+
+Recovery checks the model, CRC and image structure **before** erasing anything. See [[Recovery]] for the full menu.
+
+## Next
+
+- [[Controls]]: how the keys, panels and menus work.
+- **Settings → Device → About** shows the installed version (see [[Settings Menu]]).
