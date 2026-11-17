@@ -25,16 +25,16 @@ The firmware is a **single foreground loop** with interrupts and DMA; there is n
 ```
 
 - **`instrument::DataAccess`** is the single owner of the measurement hardware. The UI and SCPI both go through it, so local and remote control always see the same state.
-- **Acquisition** captures both channels with timer-driven DMA into a record arena; frames are handed to readers with explicit ownership (no copying, no tearing).
+- **Acquisition** captures both channels with timer-driven DMA into a record arena; frames are handed to readers with explicit ownership.
 - **Measurement/DMM** speaks to the multimeter controller over UART: decoding packets and sending key commands, each confirmed by fresh packets where the protocol allows.
-- **UI** is built on LVGL; screens are composed of blocks whose order is configurable. Rendering is driven by changes, not by a fixed frame rate.
+- **UI** is built on LVGL; screens are composed of blocks whose order is configurable. Rendering is driven by changes.
 - **SCPI** has one parser and engine shared by USBTMC and CDC, with profiles per active instrument.
-- **Settings** are JSON files on the external Flash. Parsing and encoding use a dedicated RAM workspace, never the stack.
+- **Settings** are JSON files on the external Flash. Parsing and encoding use a dedicated RAM workspace.
 - **Platform** holds clocks, power, the watchdog and a stack guard that resets the device cleanly if the stack ever overflows.
 
 ## Principles
 
-- Honest results: missing or doubtful data is shown as such, never as zero or as a fake success.
+- Honest results: missing or doubtful data is marked as such.
 - Confirm before changing state: a refused change keeps the previous state.
 - Fixed memory: no heap outside LVGL; sizes are checked at compile time.
 - The protected boot block is never written.

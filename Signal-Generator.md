@@ -26,7 +26,7 @@ Duty is set for square waves.
 
 ## Level
 
-- **ZT703S:** level profiles **Dedicated**, **Low**, **High** or **Custom** DAC codes (0–4095). The preview line shows what sets the level, for example `DAC 600-3600`. Values are output codes, not calibrated volts. **Square out:** by default DAC below 1 kHz and PWM from 1 kHz, or PWM always. Preset **Reference 1kHz**: 1 kHz 50 % square.
+- **ZT703S:** level profiles **Dedicated**, **Low**, **High** or **Custom** DAC codes (0–4095). The preview line shows what sets the level, for example `DAC 600-3600`. Values are DAC output codes without voltage calibration. **Square out:** by default DAC below 1 kHz and PWM from 1 kHz, or PWM always. Preset **Reference 1kHz**: 1 kHz 50 % square.
 - **ZT706S:** amplitude in volts, 0.1 V steps; duty 1–100 % in 0.1 % steps.
 
 ## At power-on

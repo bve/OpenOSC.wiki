@@ -10,7 +10,7 @@ You can also enter Recovery from the running firmware: **Settings → Files & US
 
 ## Settings are kept
 
-Settings, themes and calibration files live on the device storage, not in the firmware. An update keeps them. New options start with their defaults, and a file that the new version cannot read is renamed (kept as `.bad`) and replaced with defaults, so nothing is lost silently.
+Settings, themes and calibration files live on the device storage, and an update keeps them. New options start with their defaults. A file that the new version cannot read is renamed to `.bad` and replaced with defaults.
 
 ## Recovery updates
 

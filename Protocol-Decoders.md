@@ -24,8 +24,8 @@ The status column shows `ok`, or why an event is doubtful: `?` (timing uncertain
 
 ## How decoding works
 
-- The record **on screen is decoded as a whole**; there is no live streaming. In RUN each new record is decoded again; in HOLD the held record stays decoded.
-- Records are finite and separate. An event is never stitched together across two records; the gap is always shown.
+- The record **on screen is decoded as a whole**. In RUN each new record is decoded again; in HOLD the held record stays decoded.
+- Each record is decoded on its own, and the gap between records is always shown.
 - The record's sample rate limits the bit rate: each bit needs at least a few samples. Use a faster timebase or a faster [[profile|Performance Profiles]] for fast buses.
 
 ## Saving

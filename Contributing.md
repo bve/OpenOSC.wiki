@@ -22,9 +22,9 @@ Bug reports, hardware test results, documentation fixes and code are all welcome
 ## Code style
 
 - **C++17**, no exceptions, no RTTI, no thread-safe statics. **No heap allocation** outside the UI library's own heap.
-- Fixed-size buffers with `static_assert` on their sizes; large buffers belong in a dedicated RAM region, not on the stack (the main stack is small, see [[Memory and Flash Layout]]).
+- Fixed-size buffers with `static_assert` on their sizes; large buffers belong in a dedicated RAM region (the main stack is small, see [[Memory and Flash Layout]]).
 - Follow the surrounding code: naming, brace style, short comments that explain *why*.
-- A failure must be visible: return a status and show a message, never a fake success. Missing data is shown as missing, never as zero.
+- A failure must be visible: return a status and show a message. Missing data is shown as missing.
 - Hardware state is changed only after the change is confirmed to be valid; a refused change leaves the old state in place.
 - Keep the main loop responsive: long work (file writes, decoding) is done in slices.
 

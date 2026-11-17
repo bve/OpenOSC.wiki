@@ -11,7 +11,7 @@ Current operating systems need no driver for the serial port; USBTMC uses your V
 
 - USB data works only in the **200/100** [[profile|Performance Profiles]].
 - Connect directly to a computer port. Disconnects are known, especially through USB hubs.
-- The device storage is **not** shown as a USB drive in the running firmware; use [[Recovery]] for files.
+- For files, open [[Recovery]]: it shows the storage as a USB drive.
 
 ## Two command profiles
 

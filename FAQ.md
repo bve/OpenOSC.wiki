@@ -8,7 +8,7 @@ No. The device's calibration data is only read. Your own oscilloscope correction
 It matters: each model has its own files. See [[Supported Devices]].
 
 **Do updates keep my settings?**
-Yes. Settings and calibration files are on the storage, not in the firmware ([[Updating]]).
+Yes. Settings and calibration files are on the device storage, and updates keep them ([[Updating]]).
 
 **Why is USB not working at 280/140 or 360/90?**
 USB data is only supported in the 200/100 profile ([[Performance Profiles]]).
@@ -20,7 +20,7 @@ The device changes its instrument profile and reconnects ([[USB and Remote Mode]
 Yes, they are JSON files in `/openosc/SETTINGS` and `/openosc/UI` ([[Files on the Device]]).
 
 **Is there live protocol decoding?**
-The decoder works on each captured record as a whole; records are not stitched into a stream ([[Protocol Decoders]]).
+The decoder works on each captured record as a whole ([[Protocol Decoders]]).
 
 **Is the generator output calibrated?**
 No. On ZT703S the level is set in DAC codes and profiles; on ZT706S the amplitude is nominal ([[Signal Generator]]).

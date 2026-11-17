@@ -10,9 +10,9 @@ Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal an
 | **F4 Analyze / Cursor** | Opens **Analyze**. With cursors on, F4 steps through the cursor lines and the arrows move the active one; MENU then opens Analyze |
 | **MENU** | Channel panel: enable, coupling, probe, invert, position |
 | **HOLD** | Run / Stop |
-| **AUTO** | Auto Setup for both channels; with no signal it reports that instead of waiting |
+| **AUTO** | Auto Setup for both channels; with no signal it reports this at once |
 
-In **HOLD**, ↑/↓ scale the held frame and ←/→ choose the time/div of the next capture; the held frame is redrawn at that scale at once. A held capture is never replaced by new data.
+In **HOLD**, ↑/↓ scale the held frame and ←/→ choose the time/div of the next capture; the held frame is redrawn at that scale at once. A held capture stays on screen until you press HOLD again.
 
 ## Channel panel (MENU)
 
@@ -43,7 +43,7 @@ The first three measurements of each channel are shown below the waveform (by de
 
 - **FC** is the live hardware frequency counter. It keeps updating in HOLD. `FCf` means the count was filtered (bounce or narrow pulses removed); `FC?` means the count is not confirmed.
 - **f~ / T~** are estimated from the spectrum of the record when there are fewer than eight points per period.
-- A value that cannot be measured is shown as missing, never as zero.
+- A value that cannot be measured is shown as missing.
 
 ## Roll mode and record depth
 

@@ -1,4 +1,4 @@
-OpenOSC keeps all its files on the device's 16 MiB external Flash, in a FAT file system, under `/openosc`. The microcontroller's internal Flash only holds the firmware, so settings never wear it out. Open [[Recovery]] to see the storage as a USB drive on a computer.
+OpenOSC keeps all its files on the device's 16 MiB external Flash, in a FAT file system, under `/openosc`. The microcontroller's internal Flash holds only the firmware. Open [[Recovery]] to see the storage as a USB drive on a computer.
 
 | Folder | Contents |
 | --- | --- |
@@ -17,7 +17,7 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash, in a FAT file
 `settings.json` and `theme.json` are plain JSON and can be edited on a computer. After copying them back, use **Settings → Files & USB → Reload settings JSON** or **Display → Appearance → Reload theme JSON**, or restart.
 
 - Missing keys get their default values.
-- A damaged file is not lost: it is renamed (kept as `.bad`) and replaced with defaults.
+- A damaged file is renamed to `.bad` and replaced with defaults.
 - Writes are atomic: the previous version is kept as `*.previous.json` until the new one is complete.
 
 ## If the file system is damaged

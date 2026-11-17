@@ -9,11 +9,11 @@ OpenOSC supports two models. Each has its own build; an image for one model is r
 | Generator level | DAC level profiles (Low, High, Custom codes) | Amplitude in volts, 0.1 V steps |
 | Files | `…-ZT703S.ZTK`, `…-ZT703S.OSC` | `…-ZT706S.ZTK`, `…-ZT706S.OSC` |
 
-Screen, storage (16 MiB external Flash), keys and most of the hardware are the same. The model is chosen at build time, not detected at startup.
+Screen, storage (16 MiB external Flash), keys and most of the hardware are the same. The model is chosen at build time.
 
 ## Which file do I need?
 
-Look at the label on your device and download the files with that model in the name. Recovery checks the model before installing, so a wrong file is refused rather than installed.
+Look at the label on your device and download the files with that model in the name. Recovery checks the model before installing and refuses a file for the other model.
 
 ## Testing on ZT706S
 

@@ -1,11 +1,11 @@
-Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). This is an overview of the most useful commands, not a complete list.
+Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). This page lists the most useful commands.
 
 ## Syntax
 
 - Short and long forms (`TRIG:EDGE:LEV` = `TRIGger:EDGE:LEVel`), case-insensitive, `;` between commands, LF or CRLF.
 - Units: Hz/kHz/MHz, V/mV/uV, s/ms/us/ns, %.
 - Errors go to `SYST:ERR?`: `-113` unknown command, `-222`/`-224` bad value, `-221` not possible in the current state, `-230` no data yet. A failed query returns `NAN`.
-- An unsupported feature returns an error, never a fake success.
+- An unsupported feature returns an error.
 
 ## Common
 

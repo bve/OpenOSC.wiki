@@ -1,4 +1,4 @@
-**Settings → Device → Scope calibration** adds your own corrections for the oscilloscope. They are stored as files in `/openosc/CALIBRATION/` and can be switched off at any time. The device's built-in calibration data is only read, never changed. The multimeter calibrates itself and is not affected.
+**Settings → Device → Scope calibration** adds your own corrections for the oscilloscope. They are stored as files in `/openosc/CALIBRATION/` and can be switched off at any time. The device's built-in calibration data is only read. The multimeter has its own calibration.
 
 | Row | What it does | Prepare the inputs |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Every procedure asks for confirmation first (the cursor starts on **Cancel**). T
 
 ## Zero
 
-Hardware zero checks both channels, all 11 ranges from 20 mV/div to 10 V/div and seven vertical positions, and takes about 15 s. Run it after the device has warmed up, with both inputs grounded, not just open.
+Hardware zero checks both channels, all 11 ranges from 20 mV/div to 10 V/div and seven vertical positions, and takes about 15 s. Run it after the device has warmed up, with both inputs connected to ground.
 
 ## Gain
 
@@ -25,4 +25,4 @@ Hardware zero checks both channels, all 11 ranges from 20 mV/div to 10 V/div and
 
 ## Files
 
-`scope_zero.json`, `scope_pwm.json`, `scope_gain.json` and (ZT706S) `scope_interleave.json`. Each file is bound to this unit's calibration data, so a file from another device is not applied. A previous version is kept as `*.previous.json`.
+`scope_zero.json`, `scope_pwm.json`, `scope_gain.json` and (ZT706S) `scope_interleave.json`. Each file is bound to this unit's calibration data and applies only to this unit. A previous version is kept as `*.previous.json`.

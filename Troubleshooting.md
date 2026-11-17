@@ -8,12 +8,12 @@ The file is for the other model or damaged. Check the model in the file name and
 
 ## The computer does not see a USB drive
 
-The storage is shown as a drive **only in [[Recovery]]**. In the running firmware the device is a USB instrument instead ([[USB and Remote Mode]]).
+The storage appears as a USB drive in [[Recovery]]. The running firmware appears as a USB instrument ([[USB and Remote Mode]]).
 
 ## USB disconnects or is not detected
 
 - Use the **200/100** [[profile|Performance Profiles]]; USB data does not work in the others.
-- Connect directly to a computer port, not through a hub.
+- Connect directly to a computer port.
 - After switching between oscilloscope and multimeter, reopen the connection.
 
 ## Settings look wrong after editing a file

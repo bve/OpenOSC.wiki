@@ -41,7 +41,7 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 | Badge | Meaning |
 | --- | --- |
 | `LIVE` | Normal reading |
-| `NO VALUE` | The meter shows dashes (waiting, range change). Not an error; not counted in statistics |
+| `NO VALUE` | The meter shows dashes while it waits or changes range. Left out of statistics |
 | `OVERLOAD` | `OL` on the display |
 | `INVALID` | A reading that cannot be interpreted |
 | `NO DATA` / `STALE` | No data from the meter, or old data |

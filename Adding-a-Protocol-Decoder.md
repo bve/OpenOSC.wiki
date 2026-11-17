@@ -34,7 +34,7 @@ State is kept between `feed()` calls. An event never spans two records.
 
 ## Rules
 
-- Mark doubtful events honestly (`?`, `CUT`, error flags) instead of guessing.
-- Reject timing the record cannot resolve (too few samples per bit) instead of producing garbage.
-- No heap, no large stack frames.
+- Mark doubtful events with `?`, `CUT` or an error flag.
+- Reject timing the record cannot resolve (too few samples per bit).
+- Use static memory and small stack frames.
 - Test with recorded and generated signals, and say in the pull request what you tested on hardware.
