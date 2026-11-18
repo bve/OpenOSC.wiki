@@ -20,6 +20,7 @@ New here? Read these in order.
 
 ## Device
 
+- [[Menu Map]]: every menu and panel on one page, as a tree
 - [[Settings Menu]]: every page of the Settings menu
 - [[Calibration]]: oscilloscope zero and gain
 - [[Screenshots and Captures]]: BMP screenshots, RAW/CSV waveforms, meter logs

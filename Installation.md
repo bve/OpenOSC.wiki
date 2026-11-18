@@ -48,7 +48,9 @@ Keep one backup per device and never write one unit's backup to another. Writing
 
 If the computer still has the drive mounted, Recovery first asks **DISCONNECT USB DISK?**. Confirm it; the cable can stay connected.
 
-Recovery checks the model, CRC and image structure **before** erasing anything. See [[Recovery]] for the full menu.
+Recovery checks the model, CRC and image structure **before** erasing anything. Each screen of the update is shown on the [[Recovery]] page.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/menu.png" width="320" alt="Recovery main menu">
 
 ## Next
 

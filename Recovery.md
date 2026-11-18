@@ -14,6 +14,10 @@ While Recovery runs, the storage is shown as a **USB drive** on a connected comp
 
 ## Menu
 
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/menu.png" width="400" alt="Recovery main menu">
+
+The bottom lines show the size of the device storage, whether the USB drive is available and where Recovery looks for firmware files.
+
 | Item | What it does |
 | --- | --- |
 | **UPDATE FIRMWARE** | Installs a `.OSC` (or a raw firmware `.bin`) from `/openosc/UPDATE/`. Model, CRC and image structure are checked **before** anything is erased |
@@ -24,7 +28,37 @@ While Recovery runs, the storage is shown as a **USB drive** on a connected comp
 | **POWER OFF** | Switches the device off |
 | **FORMAT EXTERNAL DISK** | Creates a new empty file system. **All files are lost**, including settings and calibration files |
 
-If the computer still has the drive mounted when you start an operation, Recovery asks **DISCONNECT USB DISK?** and detaches the drive itself; the cable can stay connected.
+If the computer still has the drive mounted when you start an operation, Recovery asks **DISCONNECT USB DISK?** and detaches the drive itself; the cable can stay connected. Finish copying files on the computer before you confirm.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/disconnect-usb.png" width="400" alt="DISCONNECT USB DISK? confirmation">
+
+## Installing firmware step by step
+
+1. Copy the `.OSC` file into `/openosc/UPDATE/` on the USB drive, then select **UPDATE FIRMWARE**. Recovery lists the files it found; ←/→ turn the pages when there are many.
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/select-firmware.png" width="400" alt="SELECT FIRMWARE file list">
+
+2. Choose the file with ↑/↓ and press **MENU**. Recovery checks the file and shows its version, size and CRC32. Select **CONFIRM** with →, then press **MENU**.
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/install-confirm.png" width="400" alt="INSTALL FIRMWARE? confirmation with version, size and CRC32">
+
+3. Recovery writes the firmware and verifies it. Keep the device powered until **UPDATE COMPLETE** appears.
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/update-complete.png" width="400" alt="UPDATE COMPLETE">
+
+4. Press **MENU** to return to the menu and select **START APPLICATION**. Recovery shows the installed version; select **CONFIRM** and press **MENU**.
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/start-application.png" width="400" alt="START APPLICATION? confirmation with the installed version">
+
+## Checking and formatting the storage
+
+**CHECK / REPAIR FAT** only reads the disk and shows a report. When it finds problems that it can fix, the bottom line offers **MENU = REPAIR OPTIONS**.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/fat-check.png" width="400" alt="FAT CHECK REPORT">
+
+**FORMAT EXTERNAL DISK** asks first. Every file on the storage is lost; the firmware and Recovery stay installed.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/format-confirm.png" width="400" alt="FORMAT EXTERNAL DISK? confirmation">
 
 ## Safety
 

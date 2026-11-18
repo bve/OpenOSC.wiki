@@ -13,6 +13,7 @@
 - [[Signal Generator]]
 
 **Device**
+- [[Menu Map]]
 - [[Settings Menu]]
 - [[Calibration]]
 - [[Screenshots and Captures]]

@@ -2,9 +2,21 @@ New releases are installed through Recovery. You do not need to repeat step 1 of
 
 1. Download the `.OSC` file for your model from the [releases](https://github.com/bve/OpenOSC/releases). Each release lists SHA-256 checksums if you want to verify the download.
 2. Hold **F2** while the device starts to open [[Recovery]].
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/menu.png" width="320" alt="Recovery main menu">
+
 3. Connect USB and copy the file into `/openosc/UPDATE/`.
-4. Select **UPDATE FIRMWARE**, choose the file, **CONFIRM**, then **MENU**.
-5. Select **START APPLICATION**.
+4. Select **UPDATE FIRMWARE** and choose the file.
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/select-firmware.png" width="320" alt="SELECT FIRMWARE file list">
+
+5. Check the version on the confirmation screen, select **CONFIRM** with → and press **MENU**.
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/install-confirm.png" width="320" alt="INSTALL FIRMWARE? confirmation">
+
+6. Wait for **UPDATE COMPLETE**, press **MENU** and select **START APPLICATION**.
+
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/update-complete.png" width="320" alt="UPDATE COMPLETE">
 
 You can also enter Recovery from the running firmware: **Settings → Files & USB → Recovery / USB files**, or the SCPI command `SYST:REC`.
 

@@ -17,6 +17,7 @@ Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel
 | --- | --- |
 | Reload settings JSON | Re-read `settings.json` after editing it on a computer |
 | Recovery / USB files | Restart into [[Recovery]], which shows the storage as a USB drive |
+| USB controller | Enabled or Disabled; USB works only in the 200/100 profile |
 | USB Remote | Let a computer control the device ([[USB and Remote Mode]]) |
 | Screenshots | Built-in screenshot viewer ([[Screenshots and Captures]]) |
 | Clear screenshots | Delete all screenshots (asks first) |
