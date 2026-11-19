@@ -13,7 +13,7 @@
 
 ## CH1 interleave (ZT703S, experimental)
 
-**Settings → Device → Performance → Interleave CH1** samples CH1 with both ADCs in turn and doubles its sample rate. It is **Off** by default; **On: CH1 alone, 10/25 ns** applies at once and is saved.
+**Settings → Device → Performance → Interleave CH1** samples CH1 with both ADCs in turn and doubles its sample rate. The manufacturer's firmware for the ZT703S does not use interleave; OpenOSC adds it as a new capability of this model. It is **Off** by default; **On: CH1 alone, 10/25 ns** applies at once and is saved.
 
 | Profile | Interleaved CH1 |
 | --- | --- |
