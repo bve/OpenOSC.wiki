@@ -29,6 +29,7 @@ Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel
 | About | Firmware version, model, library versions |
 | Storage | External Flash size, file system state, free space |
 | Performance → Run mode | [[Performance Profiles]]: 200/100, 280/140, 360/90 |
+| Performance → Interleave CH1 | ZT703S: experimental, doubles the CH1 sample rate ([[Performance Profiles]]) |
 | Performance → Record memory | Total record points of the enabled channels |
 | Performance → Restart device | Restart |
 | Power → Backlight timeout, Idle backlight | Dim the screen when idle |

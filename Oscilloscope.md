@@ -52,3 +52,5 @@ Timebases of 200 ms/div and slower run in continuous **Roll** mode. Record memor
 ## Performance profile
 
 The sample rate depends on the [[profile|Performance Profiles]]: 100, 140 or 90 MS/s per channel.
+
+On the ZT703S, the experimental **Interleave CH1** option doubles the CH1 sample rate at 10 and 25 ns/div when CH1 is the only channel: 200, 280 or 180 MS/s ([[Performance Profiles]]).

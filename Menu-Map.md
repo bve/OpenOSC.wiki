@@ -28,6 +28,7 @@ Settings
     ├── Storage ........................... storage size, file system, free space
     ├── Performance →
     │   ├── Run mode ...................... [200/100 | 280/140 | 360/90]
+    │   ├── Interleave CH1 (703) .......... [Off | On: CH1 alone, 10/25 ns]  experimental
     │   ├── Record memory ................. total points of the enabled channels
     │   └── Restart device ................ action
     ├── Power →
@@ -49,6 +50,7 @@ Settings
         │   ├── Gain in force ............. shown
         │   ├── Start measurement ......... action
         │   └── Use factory gain .......... action
+        ├── Interleave offset (703) ....... action: measure with CH1 grounded
         ├── Interleave offset → (706)
         │   ├── Offset .................... ±16 codes, 0.1 steps
         │   ├── In force / Saved .......... shown

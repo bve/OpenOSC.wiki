@@ -7,7 +7,8 @@
 | **Hardware zero (PWM)** | Adjusts the analog offset of both channels so that a grounded input sits exactly on zero, on every range and position | **Ground both inputs** |
 | **Software zero** | Adds a small software correction to the zero of both channels | **Disconnect** both inputs |
 | **Gain** (sub-page) | Corrects the scale of one range of one channel against a DC voltage you know | Ground, then a DC reference on the probe tip |
-| **Interleave offset** (sub-page) | ZT706S only: matches the two interleaved ADC halves of CH1 | A signal on CH1 |
+| **Interleave offset** (ZT703S) | Measures the DC offset between the two ADCs for CH1 interleave, per profile | **Ground CH1** |
+| **Interleave offset** (sub-page, ZT706S) | Matches the two interleaved ADC halves of CH1 | A signal on CH1 |
 | **Reload calibration JSON** | Re-reads all calibration files, for example after editing them on a computer | — |
 | **Use factory zero** | Switches off both zero corrections; the measured values stay in the files | — |
 
@@ -80,6 +81,23 @@ The gain is the ratio between the voltage you entered and the voltage measured w
 
 A new gain applies to new captures; a held capture keeps the scale it was taken with. Each of the 11 ranges of each channel has its own value, stored in `scope_gain.json`.
 
+## Interleave offset (ZT703S)
+
+With the experimental **Interleave CH1** option ([[Performance Profiles]]), CH1 is sampled by both ADCs in turn. The second ADC reads a few codes away from the first, which shows as a fine comb on the trace. This row measures that DC offset and stores it for the profile that is running.
+
+1. Switch on **Settings → Device → Performance → Interleave CH1** and make sure it is in force: CH1 alone, 10 or 25 ns/div, Roll off, trigger mode Auto, RUN.
+2. Connect CH1 to ground.
+3. Select **Interleave offset** and confirm **GROUND CH1?**. Settings stay open on the row, which shows *Measuring...*.
+4. After 4 captures a message shows the result, and the row shows it, for example *+9.8 codes*. *Not measured* means this profile has no value yet.
+5. Switch to the other profiles you use and repeat.
+
+- **MENU** on the row cancels the measurement. A change of V/div, coupling, position, timebase, channels or trigger, switching interleave off, a profile change or HOLD interrupts it.
+- *Input not quiet* (the input moves by more than 10 codes), *Input at the ADC limit*, an offset beyond ±16 codes or a timeout of 5 s stop the run.
+- A stopped, cancelled or interrupted run leaves the previous value in force.
+- A new value applies to new captures; a held capture keeps its offset.
+- Only the DC offset is corrected. Gain and timing differences between the ADCs remain.
+- On the test unit the offset was about +9.8 codes at 200/100, +7.1 at 280/140 and +6.6 at 360/90.
+
 ## Interleave offset (ZT706S)
 
 On the ZT706S, CH1 can be sampled by two ADCs in turn. A small offset between them shows as a fine comb on the trace. This page lets you set that offset by hand.
@@ -102,7 +120,7 @@ A preview that you leave without **Save** stays until **Cancel**, **Reload calib
 | `scope_pwm.json` | Hardware zero: the PWM values per channel, range and position |
 | `scope_zero.json` | Software zero: the corrections per channel, range and position |
 | `scope_gain.json` | Gain: one value per channel and range |
-| `scope_interleave.json` | ZT706S: the interleave offset |
+| `scope_interleave.json` | The interleave offset: ZT703S per profile, ZT706S one value |
 
 - Each file is bound to this unit's built-in calibration data and applies only to this unit. A file from another device is renamed to `*.bad.NNNN.json` and the built-in values are used. At startup a notice lists such files.
 - When a file is saved, the previous version is kept as `*.previous.json`. A damaged file is set aside as `*.bad.NNNN.json`, and the previous version is used if it is valid.
