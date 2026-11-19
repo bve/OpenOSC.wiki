@@ -20,9 +20,13 @@ The storage appears as a USB drive in [[Recovery]]. The running firmware appears
 - Connect directly to a computer port.
 - After switching between oscilloscope and multimeter, reopen the connection.
 
+## Settings were lost after a reset
+
+Settings are saved at an orderly power-off, restart or Recovery entry (*Saved at power-off* in Settings). Switch the device off with REL/Power before you remove the battery or reset it.
+
 ## Settings look wrong after editing a file
 
-A file that cannot be read is renamed to `.bad` and replaced with defaults. Compare it with the new file, fix it and use **Reload settings JSON** ([[Files on the Device]]). **Settings → Device → Restore settings** returns to defaults.
+A file that cannot be read is renamed to `.bad`; settings then come from the previous version or the copy in `/openosc/SETCOPY/`. Compare it with the new file, fix it and use **Reload settings JSON** ([[Files on the Device]]). **Settings → Device → Restore settings** returns to defaults.
 
 ## The oscilloscope zero is off
 

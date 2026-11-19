@@ -19,15 +19,18 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `SYST:CLOC:MODE 200\|280\|360` | [[Performance Profiles]] |
 | `SYST:REC` | Restart into [[Recovery]] |
 | `SYST:CAL:FACT?`, `SYST:CAL:FACT:FORM?` | The calibration record as read at boot, and its format |
+| `DISP:DATA?` (`HCOP:DATA?`) | The screen as a BMP block (320×240) |
+| `SYST:STALl?` | Main-loop passes of 50 ms or more and Auto frame gaps of 1 s or more, with what ran then |
+| `SYST:BOOT?` | Milliseconds of each boot stage |
 
 ## Oscilloscope
 
 | Command | |
 | --- | --- |
 | `RUN`, `STOP`, `SING`, `TFORce` | Capture control |
-| `TRIG:STAT?` | `RUN`, `WAIT`, `STOP` |
+| `TRIG:STAT?` | `RUN`, `WAIT`, `STOP`; `TD` for a triggered frame, `AUTO` for a free-running one |
 | `CHAN<n>:DISP`, `:COUP`, `:PROB`, `:SCAL`, `:OFFS` | Channel settings |
-| `TIM:SCAL`, `TIM:OFFS` | Timebase and horizontal position |
+| `TIM:SCAL`, `TIM:OFFS` | Timebase (rounded to the nearest step) and horizontal position |
 | `ACQ:MDEP`, `ACQ:SRAT?`, `ACQ:ROLL` | Record depth, sample rate, Roll |
 | `ACQ:INTerleave ON\|OFF`, `ACQ:INTerleave?` | ZT703S: the Interleave CH1 option, saved like the menu choice ([[Performance Profiles]]) |
 | `ACQ:INTerleave:STATe?` | `<active>,<blockers>`: 1 when interleave is in force; blocker bits 1 board, 2 run mode, 4 timebase, 8 channels, 16 Roll, 32 Auto Setup or trial, 64 generator DAC, 128 option off. The rate is in `ACQ:SRAT?` |
@@ -35,6 +38,7 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `AUToscale` | Auto Setup |
 | `CHAN<n>:FCNT?`, `MEAS:FCNT?`, `MEAS:FCNT:QUAL?` | Hardware frequency counter and its quality |
 | `WAV:SOUR`, `WAV:MODE RAW`, `WAV:FORM BYTE`, `WAV:STAR`, `WAV:STOP`, `WAV:PRE?`, `WAV:DATA?` | Read waveforms (up to 524,288 points per channel) |
+| `WAV:POINts <n>` | Return at most n points: every Nth point of START..STOP; the preamble matches |
 | `WAV:SNAP`, `WAV:SEQ?`, `ACQ:FRAMe?` | Frame handling: release the held frame, frame numbers |
 
 ## Protocol decoder
@@ -62,6 +66,7 @@ Decoder settings are changed on the device ([[Protocol Decoders]]).
 | `SYST:DMM:HOLD ON\|OFF`, `SYST:DMM:HOLD:MODE MAN\|DEL\|STAB\|AUTO`, `…:DEL`, `…:STAB`, `…:BAND`, `…:REAR`, `…:COUN`, `…:ARM`, `…:STAT?` | HOLD and HOLD modes |
 | `SYST:DMM:REL ON\|OFF` | Relative measurement |
 | `SYST:DMM:STAT?`, `SYST:DMM:STAT:RES` | Statistics, reset |
+| `SYST:DMM:PACK?` | The newest raw packet from the meter chip, in hex |
 
 `SYST:DMM:RES?` fields: function, value, status, secondary value, secondary quantity, range index, range mode (1 auto, 0 manual, −1 unknown), HOLD, REL, sequence, timestamp in µs. Status 14 means the meter showed no number.
 
@@ -75,7 +80,7 @@ Decoder settings are changed on the device ([[Protocol Decoders]]).
 | `OUTP ON\|OFF` | Output |
 | `OUTP:STAR OFF\|REST` | Output at power-on |
 | `SOUR:LEV:PROF`, `SOUR:LEV:LOW`, `SOUR:LEV:HIGH`, `SOUR:LEV:PATH?`, `SOUR:SQU:DRIV` | ZT703S: level profile, DAC codes, output path, square drive |
-| `SOUR:VOLT <V>` | ZT706S: amplitude |
+| `SOUR:VOLT <V>` | ZT706S: amplitude; units such as `mV` are accepted |
 
 On the other model, model-specific commands return `-241 Hardware missing`.
 

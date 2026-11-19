@@ -4,6 +4,7 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash, in a FAT file
 | --- | --- |
 | `UPDATE/` | Firmware files (`.OSC`) waiting to be installed by [[Recovery]] |
 | `SETTINGS/` | `settings.json`: all settings; `boot.json`: startup safety record |
+| `SETCOPY/` | A copy of `settings.json`, written when the settings are saved |
 | `UI/` | `theme.json` and its icons |
 | `CALIBRATION/` | Your oscilloscope corrections ([[Calibration]]) |
 | `SCREENSHOTS/` | `SCRnnnnn.BMP` |
@@ -17,7 +18,10 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash, in a FAT file
 `settings.json` and `theme.json` are plain JSON and can be edited on a computer. After copying them back, use **Settings → Files & USB → Reload settings JSON** or **Display → Appearance → Reload theme JSON**, or restart.
 
 - Missing keys get their default values.
-- A damaged file is renamed to `.bad` and replaced with defaults.
+- Settings and the theme are saved when you switch the device off, restart it or enter Recovery.
+- A damaged `settings.json` is renamed to `.bad`. OpenOSC then loads its previous version, the copy in `SETCOPY/` or that copy's previous version, and uses defaults only when none of them is valid. A storage error stops the load, and the file stays as it is.
+- A damaged `theme.json` is renamed to `.bad` and replaced with defaults.
+- OpenOSC keeps recent writes in a 4 KiB RAM cache and writes them out on an orderly power-off, when a file is closed and after a quiet period. Data files (`.RAW`, `.CSV`, multimeter logs) keep their `.TMP` name after a write error; the multimeter log is synced every 60 s.
 - Writes are atomic: the previous version is kept as `*.previous.json` until the new one is complete.
 
 ## If the file system is damaged

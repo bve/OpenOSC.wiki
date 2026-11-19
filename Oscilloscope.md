@@ -6,11 +6,13 @@ Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal an
 | --- | --- |
 | **F1 Scale** | Arrows change V/div (↑/↓) and time/div (←/→). Press again to switch CH1/CH2 |
 | **F2 Position** | ↑/↓ move the channel's zero, ←/→ the horizontal position. Press again to switch CH1/CH2. **Hold F2:** center both channels |
-| **F3 Trigger** | ↑/↓ move the trigger level. Press again to switch the trigger source CH1/CH2. **Hold F3:** level to 50 % of the signal |
+| **F3 Trigger** | ↑/↓ move the trigger level. Each press steps the trigger mode Auto → Normal → Single, shown on the trigger card; the source is set in the trigger panel. **Hold F3:** level to 50 % of the signal |
 | **F4 Analyze / Cursor** | Opens **Analyze**. With cursors on, F4 steps through the cursor lines and the arrows move the active one; MENU then opens Analyze |
 | **MENU** | Channel panel: enable, coupling, probe, invert, position |
 | **HOLD** | Run / Stop |
-| **AUTO** | Auto Setup for both channels; with no signal it reports this at once |
+| **AUTO** | Short press: reset the pan. **Hold 2 s:** Auto Setup for both channels (a bar shows the progress); with no signal it reports this at once |
+
+←/→ move the view in steps of one division or one pixel of the shown window; a held key doubles the step every 8 repeats. **Settings → Display → Pan direction** chooses whether the arrows move the view or the waveform.
 
 In **HOLD**, ↑/↓ scale the held frame and ←/→ choose the time/div of the next capture; the held frame is redrawn at that scale at once. A held capture stays on screen until you press HOLD again.
 
@@ -20,7 +22,7 @@ Enable, coupling (DC/AC), probe (×1, ×10, ×50, ×100, ×500, ×1000), invert 
 
 ## Trigger
 
-Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, plus **Noise reject**. **Analyze → Rearm Single** arms the next single shot. The trigger position (pre/post-trigger) is adjustable.
+Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, plus **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger position (pre/post-trigger) is adjustable. The trigger level keeps its voltage when you change V/div or the channel position.
 
 ## Analyze (F4)
 
@@ -28,7 +30,7 @@ Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, pl
 | --- | --- |
 | Measurements | Up to four measurements **per channel**: frequency, period, Vpp, RMS, AC RMS, mean, min, max, duty, pulses per frame and the hardware frequency counter |
 | Cursors | Off, Time, Level or Time+Level (Frequency in FFT). Shows Δt, 1/Δt or ΔV |
-| Display | Mode (YT or X-Y), samples (Peak / HD mean / Auto), interpolation (linear, sin(x)/x, spline), averaging, persistence (including infinite), grid, MATH and a reference waveform |
+| Display | Sections as sub-pages, **Back** returns to the parent menu. Mode (YT or X-Y), samples (Peak / HD mean / Auto), interpolation (linear, sin(x)/x, spline), averaging, persistence (including infinite), grid, MATH, a reference waveform and the frequency counter overlay |
 | Layout | Order of the waveform, the measurements and the soft-keys |
 | Colors | Color schemes: Current, High contrast, Daylight, Amber, or custom RGB per element |
 | Acquisition | Record depth and sample rate |
@@ -39,11 +41,23 @@ Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, pl
 
 ## Readouts
 
-The first three measurements of each channel are shown below the waveform (by default frequency, Vpp and RMS); the fourth is on the next page.
+The footer shows two measurements per channel (by default frequency and Vpp); with one channel on, its readouts fill both panels. Each value keeps its place, and the unit prefix changes only after a clear change of the value.
 
 - **FC** is the live hardware frequency counter. It keeps updating in HOLD. `FCf` means the count was filtered (bounce or narrow pulses removed); `FC?` means the count is not confirmed.
 - **f~ / T~** are estimated from the spectrum of the record when there are fewer than eight points per period.
 - A value that cannot be measured is shown as missing.
+
+## Frequency counter overlay
+
+**Analyze → Display → Frequency counter** shows the hardware counter over the waveform:
+
+| Row | |
+| --- | --- |
+| **Counter** | Off (default), CH1 or CH2 |
+| **Readings averaged** | 1, 3 or 10 settled readings |
+| **Clock correction** | ±1000 ppm, to match the counter to a reference |
+
+The number of digits follows the averaging, up to 7 digits.
 
 ## Roll mode and record depth
 

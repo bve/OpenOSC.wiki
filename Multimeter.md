@@ -33,8 +33,14 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 ## Display
 
 - Digital or analog dial view, rearrangeable (**MENU → Layout**), with custom colors.
+- With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
+- The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
 - Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S.
 - Statistics: MIN, MAX, AVG; reset from the panel. Trend chart.
+
+## Link to the meter chip
+
+If the meter chip stops answering, OpenOSC restarts its serial link up to 3 times, then power-cycles the chip with growing pauses and selects the function again. Readings taken before the function is active are dropped.
 
 ## Reading states
 

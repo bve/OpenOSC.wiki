@@ -29,7 +29,7 @@ Both profiles use command sets compatible with common PC software for bench osci
 - The computer has control; the local keys are locked.
 - The screen stays on and keeps showing live data.
 - Entering Remote switches to the 200/100 profile if needed.
-- **To leave:** hold **MENU** (opens Settings), or send `SYST:REM OFF`. Holding REL/Power still switches the device off.
+- **To leave:** hold **MENU** (the notice reads *USB Remote off*), or send `SYST:REM OFF`. Holding REL/Power still switches the device off.
 - After power-on the device is always in local (standalone) mode.
 
 ## Entering Recovery from the computer

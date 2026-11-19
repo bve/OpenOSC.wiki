@@ -1,12 +1,13 @@
-Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel ([[Controls]]); every change applies and is saved at once.
+Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel ([[Controls]]); every change applies at once. Settings are saved when you switch the device off, restart it or enter Recovery; while changes wait to be saved, the status line of Settings shows *Saved at power-off*, or the problem if the storage is missing, full or faulty.
 
 ## Display
 
 | Row | |
 | --- | --- |
 | Brightness | 10–100 % |
-| FPS counter | Show the frame rate in the status bar |
+| Top bar counter | Off, FPS (default) or the sample rate in the status bar |
 | Battery | Battery indicator style |
+| Pan direction | What ←/→ move on the oscilloscope: **Move view** (default) or **Move waveform** |
 | Generator layout | Order of the generator screen's blocks |
 | Appearance → Reload theme JSON | Re-read `/openosc/UI/theme.json` after editing it on a computer |
 | Appearance → Use built-in theme | Back to the built-in look |
@@ -34,8 +35,9 @@ Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel
 | Performance → Restart device | Restart |
 | Power → Backlight timeout, Idle backlight | Dim the screen when idle |
 | Power → Auto power off | Switch off after a period without use |
+| Power → Power-off hold | How long to hold REL/Power to switch off: 1 s, 1.5 s or 2 s (default) |
 | Power → Generator at startup | Off, or restore the last output state |
 | Restore settings | Back to default settings (asks first) |
 | Scope calibration | [[Calibration]] |
 
-Settings are stored in `/openosc/SETTINGS/settings.json` ([[Files on the Device]]).
+Settings are stored in `/openosc/SETTINGS/settings.json`, with a copy in `/openosc/SETCOPY/` ([[Files on the Device]]).

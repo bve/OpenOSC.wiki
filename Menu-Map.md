@@ -10,8 +10,9 @@ Every menu and panel of OpenOSC on one page. Each branch shows how you get there
 Settings
 ├── Display
 │   ├── Brightness ........................ 10–100 %
-│   ├── FPS counter ....................... [Off | On]
+│   ├── Top bar counter ................... [Off | FPS | Sample rate]
 │   ├── Battery ........................... [Icon | Volts | Percent]
+│   ├── Pan direction ..................... [Move view | Move waveform]
 │   ├── Generator layout .................. order of the generator screen's blocks
 │   └── Appearance →
 │       ├── Reload theme JSON ............. action
@@ -35,6 +36,7 @@ Settings
     │   ├── Backlight timeout ............. [Off | 30 s | 60 s | 120 s]
     │   ├── Idle backlight ................ [Off | 5 | 10 | 15 | 20 | 25 %]
     │   ├── Auto power off ................ [Off | 15 | 30 | 60 min]
+    │   ├── Power-off hold ................ [1 s | 1.5 s | 2 s]
     │   └── Generator at startup .......... [Off | Restore last]
     ├── Restore settings .................. action (asks first)
     └── Scope calibration →
@@ -95,15 +97,9 @@ Trigger panel
 
 ```
 Analyze
-├── Measurements →
-│   ├── Measure over ...................... [Screen (visible window, fast) | Full record (every point)]
-│   └── CH1 readout 1–4, CH2 readout 1–4 .. [Frequency | Peak to peak | RMS | Period | Mean |
-│                                            Minimum | Maximum | AC RMS | Duty | Pulses (rising edges) |
-│                                            Hardware frequency / FCNT | Amplitude (Top - Bottom) |
-│                                            Top (robust high) | Bottom (robust low) | Off]
-├── Cursors ............................... [Off | Time | Level | Time+Level]  (Frequency in FFT)
 ├── Display →
-│   └── Section ........................... [View | Capture rendering | Cursors | History | FFT]
+│   └── Section ........................... [View | Capture rendering | Cursors | History | FFT |
+│       │                                    Frequency counter]
 │       ├── View
 │       │   ├── View ...................... [Y-T | X-Y | FFT | Y-T+FFT]
 │       │   ├── Channel ................... [CH1 | CH2]
@@ -132,11 +128,22 @@ Analyze
 │       │   ├── Persistence ............... [0 | 250 | 500 | 1000 | 5000 | 10000 ms | Infinite]
 │       │   ├── Capture CHn reference ..... action
 │       │   └── Clear history and reference  action
-│       └── FFT
-│           ├── FFT source ................ [CH1 | CH2]
-│           ├── FFT window ................ [Rectangular | Hann | Hamming | Blackman]
-│           ├── FFT scale ................. [Linear | dBFS]
-│           └── FFT remove DC ............. [Off | On]
+│       ├── FFT
+│       │   ├── FFT source ................ [CH1 | CH2]
+│       │   ├── FFT window ................ [Rectangular | Hann | Hamming | Blackman]
+│       │   ├── FFT scale ................. [Linear | dBFS]
+│       │   └── FFT remove DC ............. [Off | On]
+│       └── Frequency counter
+│           ├── Counter ................... [Off | CH1 | CH2]
+│           ├── Readings averaged ......... [1 | 3 | 10]
+│           └── Clock correction .......... ±1000 ppm
+├── Measurements →
+│   ├── Measure over ...................... [Screen (visible window, fast) | Full record (every point)]
+│   └── CH1 readout 1–4, CH2 readout 1–4 .. [Frequency | Peak to peak | RMS | Period | Mean |
+│                                            Minimum | Maximum | AC RMS | Duty | Pulses (rising edges) |
+│                                            Hardware frequency / FCNT | Amplitude (Top - Bottom) |
+│                                            Top (robust high) | Bottom (robust low) | Off]
+├── Cursors ............................... [Off | Time | Level | Time+Level]  (Frequency in FFT)
 ├── Layout → .............................. Position 1, 2 …: order of the waveform, the readouts and the soft keys
 ├── Colors →
 │   ├── Scheme ............................ built-in schemes or custom
@@ -154,7 +161,7 @@ Analyze
 ├── Rearm Single .......................... action
 ├── Save RAW .............................. action
 ├── Save CSV .............................. action
-├── FFT spectrum .......................... action
+├── FFT spectrum .......................... action  (FFT settings in an FFT view)
 ├── Center channels ....................... action
 ├── Reset pan ............................. action
 └── Trigger 50% ........................... action
@@ -202,6 +209,7 @@ Measurement panel
 │   └── Reset all ......................... action
 ├── Layout → .............................. order of the screen's blocks
 ├── Statistics ............................ [Off | On]
+├── Bar graph ............................. [Off | On]
 ├── Relative .............................. [Off | On]
 ├── Hold →
 │   ├── Mode .............................. [Manual | Delayed | Stable | Auto]
