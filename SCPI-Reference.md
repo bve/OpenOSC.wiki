@@ -57,8 +57,10 @@ Decoder settings are changed on the device ([[Protocol Decoders]]).
 
 | Command | |
 | --- | --- |
-| `CONF:VOLT:DC\|AC`, `CONF:CURR:DC\|AC`, `CONF:MVOL:…`, `CONF:MCUR:…`, `CONF:RES`, `CONF:CAP`, `CONF:CONT`, `CONF:DIOD` | Select the function |
-| `FUNC?` | Current function |
+| `CONF:VOLT:DC\|AC`, `CONF:CURR:DC\|AC`, `CONF:MVOL:…`, `CONF:MCUR:…`, `CONF:RES`, `CONF:CAP`, `CONF:CONT`, `CONF:DIOD`, `CONF:TEMP` | Select the function; `CONF:TEMP` selects Type K |
+| `FUNC?` | Current function (`TEMP` for Type K) |
+| `SYST:DMM:TEMP:CJUN <°C>\|NONE`, `SYST:DMM:TEMP:CJUN?` | Type K cold junction, −50.0 … 100.0 °C in 0.1 °C steps; `NONE` returns to DC mV |
+| `SYST:DMM:TEMP:UNIT C\|F`, `SYST:DMM:TEMP:UNIT?` | Display unit; readings over SCPI are always in °C |
 | `MEAS?`, `FETCH?` | Latest reading (respects HOLD and REL) |
 | `READ?` | Next new reading (waits up to 2 s) |
 | `AUTO`, `RANGE <n>` | Auto range, manual range index |

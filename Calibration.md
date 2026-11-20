@@ -8,7 +8,7 @@
 | **Software zero** | Adds a small software correction to the zero of both channels | **Disconnect** both inputs |
 | **Gain** (sub-page) | Corrects the scale of one range of one channel against a DC voltage you know | Ground, then a DC reference on the probe tip |
 | **Interleave offset** (ZT703S) | Measures the DC offset between the two ADCs for CH1 interleave, per profile | **Ground CH1** |
-| Interleave match file (ZT703S) | Optional gain and timing correction for CH1 interleave, fitted on a computer | Sine captures |
+| **Interleave gain & timing** (ZT703S) | Measures the gain and timing match of the two ADCs for CH1 interleave | A clean sine from a generator on CH1 |
 | **Interleave offset** (sub-page, ZT706S) | Matches the two interleaved ADC halves of CH1 | A signal on CH1 |
 | **Reload calibration JSON** | Re-reads all calibration files, for example after editing them on a computer | — |
 | **Use factory zero** | Switches off both zero corrections; the measured values stay in the files | — |
@@ -99,14 +99,24 @@ With the experimental **Interleave CH1** option ([[Performance Profiles]]), CH1 
 - Only the DC offset is corrected. Gain and timing differences between the ADCs remain.
 - On the test unit the offset was about +9.8 codes at 200/100, +7.1 at 280/140 and +6.6 at 360/90.
 
-## Interleave match (ZT703S)
+## Interleave gain & timing (ZT703S)
 
-The two ADCs also differ slightly in gain and sampling time, which shows as a spur at `Fs/2 − f` with interleave on. An optional profile corrects it: a 9-tap filter brings the second ADC to the gain and timing of the first, for the trace, the measurements and the exports.
+The two ADCs also differ slightly in gain and sampling time, which shows as a spur at `Fs/2 − f` with interleave on. **Interleave gain & timing** measures this on the device and saves a profile: a 9-tap filter then brings the second ADC to the gain and timing of the first, for the trace, the measurements and the exports. This calibration is experimental.
 
-- The profile is read at startup from `/openosc/CALIBRATION/scope_interleave_match.json`. It is bound to the unit (serial number and the CRC of its built-in calibration) and holds up to four entries, each for one run mode, sample rate, input range (before the probe factor), coupling and zero position.
-- Profiles are fitted on a computer from RAW captures of a clean sine at several frequencies across the band, plus separate captures that verify the result. Measure the **Interleave offset** first. No ready-made profile is provided: the correction differs from unit to unit.
-- Without a matching entry, in Roll, during zero calibration and after an automatic range step, only the DC offset applies. Record edges and clipped stretches also keep the DC offset only.
-- `ACQ:INTerleave:MATCh?` returns `1` when an entry is in use. A held capture keeps the coefficients it was taken with.
+You need a generator that gives a clean sine up to 66 MHz.
+
+1. Measure **Interleave offset** for the run mode you use.
+2. Switch on **Interleave CH1**, switch CH2 off, set the trigger to Auto and the timebase to 10 or 25 ns/div. Keep RUN and switch the OpenOSC generator off.
+3. Select **Interleave gain & timing**. The page shows the **Capture rate** and the **Reference** frequency to apply, for example *2 MHz*.
+4. Feed a clean sine of that frequency into CH1, below clipping, and select **Measure tone**.
+5. Repeat for every frequency the page asks for. Six tones fit the filter (**Progress** *Fit 1/6 … 6/6*), and five more check it (*Check 1/5 … 5/5*). The frequencies lie between 2 and 66 MHz.
+6. The review shows **Check tones** and the **Median improvement** of the spur in dB. Select **Save profile**, then restart the device to apply it.
+
+- A noisy, clipped or wrong-frequency input is refused with a hint (*Need a clean sine*, *Check generator frequency*, *Reduce sine level or change CH1 scale*), and you can measure the tone again. A profile that fails the checks is not saved.
+- A change of the capture settings stops the calibration. **Cancel** leaves it.
+- The profile is stored in `/openosc/CALIBRATION/scope_interleave_match.json` and read at startup. It is bound to this unit and holds up to four profiles, each for one run mode, sample rate, input range (before the probe factor), coupling and zero position. *All four profile slots are used* means the file is full; remove the file to start again.
+- Without a matching profile, in Roll, during zero calibration and after an automatic range step, only the DC offset applies. Record edges and clipped stretches also keep the DC offset only.
+- `ACQ:INTerleave:MATCh?` returns `1` when a profile is in use. A held capture keeps the coefficients it was taken with.
 - To switch the correction off, remove the file and restart.
 
 ## Interleave offset (ZT706S)
@@ -132,7 +142,7 @@ A preview that you leave without **Save** stays until **Cancel**, **Reload calib
 | `scope_zero.json` | Software zero: the corrections per channel, range and position |
 | `scope_gain.json` | Gain: one value per channel and range |
 | `scope_interleave.json` | The interleave offset: ZT703S per profile, ZT706S one value |
-| `scope_interleave_match.json` | ZT703S: optional gain and timing profiles for interleave |
+| `scope_interleave_match.json` | ZT703S: gain and timing profiles for interleave, from **Interleave gain & timing** |
 
 - Each file is bound to this unit's built-in calibration data and applies only to this unit. A file from another device is renamed to `*.bad.NNNN.json` and the built-in values are used. At startup a notice lists such files.
 - When a file is saved, the previous version is kept as `*.previous.json`. A damaged file is set aside as `*.bad.NNNN.json`, and the previous version is used if it is valid.

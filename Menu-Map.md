@@ -54,6 +54,7 @@ Settings
         │   ├── Start measurement ......... action
         │   └── Use factory gain .......... action
         ├── Interleave offset (703) ....... action: measure with CH1 grounded
+        ├── Interleave gain & timing (703)  wizard: sine tones on CH1, Save profile
         ├── Interleave offset → (706)
         │   ├── Offset .................... ±16 codes, 0.1 steps
         │   ├── In force / Saved .......... shown
@@ -90,6 +91,7 @@ Trigger panel
 ├── Level ................................. number
 ├── Mode .................................. [Auto | Normal | Single]
 ├── Pretrigger ............................ number, %
+├── Center trigger ........................ action: mark to the centre, Pretrigger 50 %
 ├── Noise reject .......................... [Off | On]
 └── Set level to 50% ...................... action
 ```
@@ -105,7 +107,8 @@ Analyze
 │       │   ├── View ...................... [Y-T | X-Y | FFT | Y-T+FFT]
 │       │   ├── Channel ................... [CH1 | CH2]
 │       │   ├── Zoom ...................... [1x | 2x | 4x … 256x]
-│       │   ├── Horizontal position ....... number
+│       │   ├── Horizontal position ....... 0–1000 of the record (←/→ 1, ↑/↓ 25)
+│       │   ├── Center trigger ............ action
 │       │   ├── CHn visible ............... [Off | On]
 │       │   ├── CHn invert ................ [Off | On]
 │       │   ├── CHn digital gain .......... %
@@ -220,6 +223,8 @@ Measurement panel
 │   └── Min readings ...................... Stable and Auto
 ├── Reset statistics ...................... action
 ├── CSV logging ........................... [Off | On]
+├── Cold junction ......................... Type K: −50.0 … 100.0 °C, 25.0 by default
+├── Temp units ............................ Type K: [°C | °F]
 └── Serial 115200 ......................... [Off | On]  (GEN on while the generator uses the jack)
 ```
 

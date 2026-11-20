@@ -6,7 +6,7 @@ Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal an
 | --- | --- |
 | **F1 Scale** | Arrows change V/div (↑/↓) and time/div (←/→). Press again to switch CH1/CH2 |
 | **F2 Position** | ↑/↓ move the channel's zero, ←/→ the horizontal position. Press again to switch CH1/CH2. **Hold F2:** center both channels |
-| **F3 Trigger** | ↑/↓ move the trigger level. Each press steps the trigger mode Auto → Normal → Single, shown on the trigger card; the source is set in the trigger panel. **Hold F3:** level to 50 % of the signal |
+| **F3 Trigger** | ↑/↓ move the trigger level up to the edge of the grid (*Trigger upper limit* / *Trigger lower limit*); holding speeds the step up to 8×. Each press steps the trigger mode Auto → Normal → Single, shown on the trigger card; the source is set in the trigger panel. **Hold F3:** level to 50 % of the signal |
 | **F4 Analyze / Cursor** | Opens **Analyze**. With cursors on, F4 steps through the cursor lines and the arrows move the active one; MENU then opens Analyze |
 | **MENU** | Channel panel: enable, coupling, probe, invert, position |
 | **HOLD** | Run / Stop |
@@ -22,7 +22,9 @@ Enable, coupling (DC/AC), probe (×1, ×10, ×50, ×100, ×500, ×1000), invert 
 
 ## Trigger
 
-Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, plus **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger position (pre/post-trigger) is adjustable. The trigger level keeps its voltage when you change V/div or the channel position.
+Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, plus **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger position (pre/post-trigger) is adjustable. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** (or holding F3) on a signal centred on zero gives exactly 0 V.
+
+**Center trigger** (trigger panel, or **Analyze → Display → View**) puts the trigger mark in the middle of the grid, clears the pan and sets Pretrigger to 50 %. In HOLD the held record is centred, and the next capture uses the new Pretrigger. **Horizontal position** in View counts whole thousandths of the record: ←/→ step by 1, ↑/↓ by 25, and holding ←/→ speeds up to 25.
 
 - **Between samples.** When the trace is drawn between samples (Y-T or Y-T+FFT, zoomed in), it is placed where the drawn curve crosses the trigger level, between two samples. Fast signals such as 20 MHz at 100 MS/s then stay still from frame to frame. The samples and the exported data are unchanged.
 - **Auto on a flat signal.** Auto accepts an edge only close to the real trigger event. A noise crossing far from it leaves the frame free-running, so a flat trace stays still.

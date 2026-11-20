@@ -43,7 +43,7 @@ The row shows what is in force:
 ### Corrections
 
 - **DC offset.** The two ADCs read a few codes apart, which shows as a fine comb on the trace. On the ZT703S, measure it once in each profile you use: [[Calibration]] → *Interleave offset (ZT703S)*. The trace applies it in 1/256 code steps.
-- **Gain and timing** (ZT703S). With a profile for the unit, a short filter matches the second ADC to the first and lowers the spur at `Fs/2 − f`. Without a profile, gain and timing differences remain, and fast edges and high frequencies can still show a comb. See [[Calibration]] → *Interleave match (ZT703S)*.
+- **Gain and timing** (ZT703S). With a profile for the unit, a short filter matches the second ADC to the first and lowers the spur at `Fs/2 − f`. Without a profile, gain and timing differences remain, and fast edges and high frequencies can still show a comb. Measure it with [[Calibration]] → *Interleave gain & timing (ZT703S)*.
 - **Clipping.** When a capture clips (at least 32 samples in eight 128-point windows), the next capture uses the next wider input range while the V/div grid stays the same. The trigger level follows. The selected range returns when you change V/div, the position or the coupling, or leave interleave. Roll and the offset measurement keep the selected range.
 - **Trigger.** Near the trigger event, the trigger prefers a crossing that both ADCs confirm, which reduces jumps to a ringing edge. Short pulses still trigger as before.
 

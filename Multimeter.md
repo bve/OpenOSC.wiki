@@ -1,4 +1,4 @@
-DC/AC voltage, millivolts, DC/AC current, milliamps, resistance, continuity, diode and capacitance, with auto and manual ranges, HOLD modes, REL, statistics, trend and logging.
+DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resistance, continuity, diode and capacitance, with auto and manual ranges, HOLD modes, REL, statistics, trend and logging.
 
 ## Keys
 
@@ -7,7 +7,7 @@ DC/AC voltage, millivolts, DC/AC current, milliamps, resistance, continuity, dio
 | **F1** | Voltage group (each press: next function of the group) |
 | **F2** | Resistance / continuity / diode / capacitance group |
 | **F3** | Current group |
-| **F4** | mV or mA, depending on the input in use |
+| **F4** | V/Ω jack: DC mV → AC mV → Type K. mA jack: DC mA → AC mA |
 | **AUTO / RANGE** | Short press: manual range, then the next range. Hold 2 s: auto range |
 | **↑ / ↓** | Change the manual range |
 | **← / →** | Primary / statistics / trend view |
@@ -37,6 +37,21 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
 - Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S.
 - Statistics: MIN, MAX, AVG; reset from the panel. Trend chart.
+
+## Type K temperature
+
+1. Connect a Type K thermocouple to **COM** and **V/Ω**.
+2. Press **F4** until the function shows the thermometer sign (DC mV → AC mV → Type K).
+3. Set **MENU → Measurement → Cold junction** to the temperature where the thermocouple wires meet the copper leads, 25.0 °C by default (←/→ by 0.1 °C, ↑/↓ by 1 °C, −50.0 … 100.0 °C).
+4. **Temp units** picks °C or °F.
+
+OpenOSC measures the thermocouple voltage in DC mV, adds the EMF of the cold junction and converts the sum with the NIST ITS-90 tables.
+
+- HOLD, REL, the trend, MIN/MAX/AVG and CSV logging work in temperature. The CSV value column is in °C; the unit and text columns follow the chosen unit.
+- The dial picks a scale segment that fits the reading: 0–100, 100–300, 300–600, 600–1000 and further, and −100–0, −300–−100 below zero.
+- Changing the unit or the cold junction starts a new period: HOLD, REL and the statistics are reset.
+- The range follows the DC mV range. To change it, go back to DC mV, select the range and switch Type K on again.
+- An open thermocouple is not detected in this mode.
 
 ## Link to the meter chip
 
