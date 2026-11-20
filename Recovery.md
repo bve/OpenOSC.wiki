@@ -8,6 +8,8 @@ Recovery is OpenOSC's small second-stage bootloader. It installs firmware from t
 
 While Recovery runs, the storage is shown as a **USB drive** on a connected computer.
 
+At a normal start, Recovery shows the OpenOSC logo while it checks the firmware and keeps it on screen until the firmware's first screen appears.
+
 ## Keys
 
 **MENU** = OK, **F4** = back / cancel, arrows = navigation. Every confirmation starts on **CANCEL**: press ←/→ to select **CONFIRM**, then **MENU**.

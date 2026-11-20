@@ -2,7 +2,7 @@
 
 | Protocol | Lines | Main options |
 | --- | --- | --- |
-| **UART** | RX on CH1 or CH2 | Baud (with **Detect baud**), data bits, parity, stop bits, idle level, bit order |
+| **UART** | RX on CH1 or CH2 | Baud (with **Detect baud**; ←/→ step through three-digit rates that include the standard ones, ↑/↓ jump between standard rates), data bits, parity, stop bits, idle level, bit order |
 | **I²C** | SDA / SCL on CH1 / CH2 | — |
 | **SPI** | SCLK / data on CH1 / CH2 | SPI mode 0–3, word bits, bit order, word start (pause) |
 | **LIN** | One channel | Bit rate, checksum type, ID and data length |

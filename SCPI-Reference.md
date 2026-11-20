@@ -32,7 +32,8 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `CHAN<n>:DISP`, `:COUP`, `:PROB`, `:SCAL`, `:OFFS` | Channel settings |
 | `TIM:SCAL`, `TIM:OFFS` | Timebase (rounded to the nearest step) and horizontal position |
 | `ACQ:MDEP`, `ACQ:SRAT?`, `ACQ:ROLL` | Record depth, sample rate, Roll |
-| `ACQ:INTerleave ON\|OFF`, `ACQ:INTerleave?` | ZT703S: the Interleave CH1 option, saved like the menu choice ([[Performance Profiles]]) |
+| `ACQ:INTerleave ON\|OFF\|AUTO`, `ACQ:INTerleave?` | The Interleave CH1 option, saved like the menu choice; answers `1`, `0` or `AUTO`. `AUTO` exists on the ZT706S only ([[Performance Profiles]]) |
+| `ACQ:INTerleave:MATCh?` | ZT703S: `1` when a gain and timing profile is in use for the configured capture ([[Calibration]]) |
 | `ACQ:INTerleave:STATe?` | `<active>,<blockers>`: 1 when interleave is in force; blocker bits 1 board, 2 run mode, 4 timebase, 8 channels, 16 Roll, 32 Auto Setup or trial, 64 generator DAC, 128 option off. The rate is in `ACQ:SRAT?` |
 | `TRIG:SWE AUTO\|NORM\|SING`, `TRIG:EDGE:SOUR`, `:SLOP`, `:LEV`, `:NREJ`, `TRIG:POS` | Trigger |
 | `AUToscale` | Auto Setup |

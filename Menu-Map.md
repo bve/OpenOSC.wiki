@@ -29,7 +29,8 @@ Settings
     ├── Storage ........................... storage size, file system, free space
     ├── Performance →
     │   ├── Run mode ...................... [200/100 | 280/140 | 360/90]
-    │   ├── Interleave CH1 (703) .......... [Off | On: CH1 alone, 10/25 ns]  experimental
+    │   ├── Interleave CH1 ................ [Off | On: CH1 alone]  (703, experimental)
+    │   │                                   [Off | On: CH1 alone | Auto: factory rules]  (706)
     │   ├── Record memory ................. total points of the enabled channels
     │   └── Restart device ................ action
     ├── Power →

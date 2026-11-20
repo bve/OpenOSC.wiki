@@ -24,13 +24,16 @@ Enable, coupling (DC/AC), probe (×1, ×10, ×50, ×100, ×500, ×1000), invert 
 
 Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, plus **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger position (pre/post-trigger) is adjustable. The trigger level keeps its voltage when you change V/div or the channel position.
 
+- **Between samples.** When the trace is drawn between samples (Y-T or Y-T+FFT, zoomed in), it is placed where the drawn curve crosses the trigger level, between two samples. Fast signals such as 20 MHz at 100 MS/s then stay still from frame to frame. The samples and the exported data are unchanged.
+- **Auto on a flat signal.** Auto accepts an edge only close to the real trigger event. A noise crossing far from it leaves the frame free-running, so a flat trace stays still.
+
 ## Analyze (F4)
 
 | Row | What it does |
 | --- | --- |
 | Measurements | Up to four measurements **per channel**: frequency, period, Vpp, RMS, AC RMS, mean, min, max, duty, pulses per frame and the hardware frequency counter |
 | Cursors | Off, Time, Level or Time+Level (Frequency in FFT). Shows Δt, 1/Δt or ΔV |
-| Display | Sections as sub-pages, **Back** returns to the parent menu. Mode (YT or X-Y), samples (Peak / HD mean / Auto), interpolation (linear, sin(x)/x, spline), averaging, persistence (including infinite), grid, MATH, a reference waveform and the frequency counter overlay |
+| Display | Sections as sub-pages, **Back** returns to the parent menu. Mode (YT or X-Y), samples (Peak / HD mean / Auto), interpolation (linear, sin(x)/x, spline; Sinc by default for a new or reset theme), averaging, persistence (including infinite), grid, MATH, a reference waveform and the frequency counter overlay |
 | Layout | Order of the waveform, the measurements and the soft-keys |
 | Colors | Color schemes: Current, High contrast, Daylight, Amber, or custom RGB per element |
 | Acquisition | Record depth and sample rate |
@@ -67,4 +70,4 @@ Timebases of 200 ms/div and slower run in continuous **Roll** mode. Record memor
 
 The sample rate depends on the [[profile|Performance Profiles]]: 100, 140 or 90 MS/s per channel.
 
-On the ZT703S, the experimental **Interleave CH1** option doubles the CH1 sample rate at 10 and 25 ns/div when CH1 is the only channel: 200, 280 or 180 MS/s ([[Performance Profiles]]).
+**Interleave CH1** doubles the CH1 sample rate when CH1 is the only channel: up to 200, 280 or 180 MS/s. It is experimental on the ZT703S; on the ZT706S **Auto** keeps the built-in rules ([[Performance Profiles]]).

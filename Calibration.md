@@ -8,6 +8,7 @@
 | **Software zero** | Adds a small software correction to the zero of both channels | **Disconnect** both inputs |
 | **Gain** (sub-page) | Corrects the scale of one range of one channel against a DC voltage you know | Ground, then a DC reference on the probe tip |
 | **Interleave offset** (ZT703S) | Measures the DC offset between the two ADCs for CH1 interleave, per profile | **Ground CH1** |
+| Interleave match file (ZT703S) | Optional gain and timing correction for CH1 interleave, fitted on a computer | Sine captures |
 | **Interleave offset** (sub-page, ZT706S) | Matches the two interleaved ADC halves of CH1 | A signal on CH1 |
 | **Reload calibration JSON** | Re-reads all calibration files, for example after editing them on a computer | — |
 | **Use factory zero** | Switches off both zero corrections; the measured values stay in the files | — |
@@ -85,7 +86,7 @@ A new gain applies to new captures; a held capture keeps the scale it was taken 
 
 With the experimental **Interleave CH1** option ([[Performance Profiles]]), CH1 is sampled by both ADCs in turn. The second ADC reads a few codes away from the first, which shows as a fine comb on the trace. This row measures that DC offset and stores it for the profile that is running.
 
-1. Switch on **Settings → Device → Performance → Interleave CH1** and make sure it is in force: CH1 alone, 10 or 25 ns/div, Roll off, trigger mode Auto, RUN.
+1. Switch on **Settings → Device → Performance → Interleave CH1** and make sure it is in force: CH1 alone, Roll off, trigger mode Auto, RUN. 10 or 25 ns/div is recommended.
 2. Connect CH1 to ground.
 3. Select **Interleave offset** and confirm **GROUND CH1?**. Settings stay open on the row, which shows *Measuring...*.
 4. After 4 captures a message shows the result, and the row shows it, for example *+9.8 codes*. *Not measured* means this profile has no value yet.
@@ -97,6 +98,16 @@ With the experimental **Interleave CH1** option ([[Performance Profiles]]), CH1 
 - A new value applies to new captures; a held capture keeps its offset.
 - Only the DC offset is corrected. Gain and timing differences between the ADCs remain.
 - On the test unit the offset was about +9.8 codes at 200/100, +7.1 at 280/140 and +6.6 at 360/90.
+
+## Interleave match (ZT703S)
+
+The two ADCs also differ slightly in gain and sampling time, which shows as a spur at `Fs/2 − f` with interleave on. An optional profile corrects it: a 9-tap filter brings the second ADC to the gain and timing of the first, for the trace, the measurements and the exports.
+
+- The profile is read at startup from `/openosc/CALIBRATION/scope_interleave_match.json`. It is bound to the unit (serial number and the CRC of its built-in calibration) and holds up to four entries, each for one run mode, sample rate, input range (before the probe factor), coupling and zero position.
+- Profiles are fitted on a computer from RAW captures of a clean sine at several frequencies across the band, plus separate captures that verify the result. Measure the **Interleave offset** first. No ready-made profile is provided: the correction differs from unit to unit.
+- Without a matching entry, in Roll, during zero calibration and after an automatic range step, only the DC offset applies. Record edges and clipped stretches also keep the DC offset only.
+- `ACQ:INTerleave:MATCh?` returns `1` when an entry is in use. A held capture keeps the coefficients it was taken with.
+- To switch the correction off, remove the file and restart.
 
 ## Interleave offset (ZT706S)
 
@@ -121,6 +132,7 @@ A preview that you leave without **Save** stays until **Cancel**, **Reload calib
 | `scope_zero.json` | Software zero: the corrections per channel, range and position |
 | `scope_gain.json` | Gain: one value per channel and range |
 | `scope_interleave.json` | The interleave offset: ZT703S per profile, ZT706S one value |
+| `scope_interleave_match.json` | ZT703S: optional gain and timing profiles for interleave |
 
 - Each file is bound to this unit's built-in calibration data and applies only to this unit. A file from another device is renamed to `*.bad.NNNN.json` and the built-in values are used. At startup a notice lists such files.
 - When a file is saved, the previous version is kept as `*.previous.json`. A damaged file is set aside as `*.bad.NNNN.json`, and the previous version is used if it is valid.
