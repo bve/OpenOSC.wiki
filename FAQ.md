@@ -7,6 +7,11 @@ No. The device's calibration data is only read. Your own oscilloscope correction
 **Which model do I have, and does it matter?**
 It matters: each model has its own files. See [[Supported Devices]].
 
+**Why are there so many releases?**
+Software development has changed a lot with AI tools: a fix or a new feature that used to take weeks can now be written and checked in hours. Automated tests catch a lot, but real devices, real signals and real users still find problems that no test finds. So OpenOSC is released as soon as a change has passed its checks. Each fix reaches your device quickly, and when something breaks, the cause is easy to find among the few changes since the previous version.
+
+You do not need to install every release. Update when a release fixes something you use or adds something you want. The release notes say what changed and whether Recovery needs an update too.
+
 **Do updates keep my settings?**
 Yes. Settings and calibration files are on the device storage, and updates keep them ([[Updating]]).
 
