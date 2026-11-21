@@ -30,7 +30,7 @@ A file that cannot be read is renamed to `.bad`; settings then come from the pre
 
 ## "Factory calibration unavailable"
 
-The unit's built-in calibration record could not be read. The oscilloscope then uses built-in zero and scale values, and its readings are approximate. [[Calibration]] → Hardware zero and Gain improve them. Please report the unit in an issue, with the output of `SYST:CAL:FACT:FORM?` if you can.
+The unit's built-in calibration record could not be read. The oscilloscope then uses built-in zero and scale values, and its readings are approximate. Please report the unit in an issue, with the output of `SYST:CAL:FACT:FORM?` if you can.
 
 ## The oscilloscope zero is off
 
