@@ -15,7 +15,7 @@ New here? Read these in order.
 
 - [[Oscilloscope]]: channels, timebase, trigger, measurements, cursors, FFT, XY
 - [[Protocol Decoders]]: UART, I²C, SPI, LIN, CAN and CAN FD
-- [[Bode Analyzer]]: gain and phase of a circuit against frequency (ZT703S)
+- [[Bode Analyzer]]: gain and phase of a circuit against frequency
 - [[Multimeter]]: functions, Type K temperature, ranges, HOLD modes, REL, statistics
 - [[Signal Generator]]: waveforms, frequency, output
 

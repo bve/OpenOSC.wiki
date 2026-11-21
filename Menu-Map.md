@@ -170,7 +170,7 @@ Analyze
 ├── Center channels ....................... action
 ├── Reset pan ............................. action
 ├── Trigger 50% ........................... action
-└── Bode (FRA) → (703) .................... see [[Bode Analyzer]]
+└── Bode (FRA) → .......................... see [[Bode Analyzer]]
 ```
 
 ### Decoder (Analyze → Decoder)

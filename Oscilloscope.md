@@ -43,7 +43,7 @@ Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, pl
 | Rearm Single, Save RAW, Save CSV | Actions; files go to `/openosc/CAPTURES` ([[Screenshots and Captures]]) |
 | FFT spectrum | Up to 2048 points; Rectangular, Hann, Hamming or Blackman window; dBFS or linear |
 | Center channels, Reset pan, Trigger 50% | Quick actions |
-| Bode (FRA) | ZT703S: gain and phase of a circuit against frequency ([[Bode Analyzer]]) |
+| Bode (FRA) | Gain and phase of a circuit against frequency ([[Bode Analyzer]]) |
 
 ## Persistence, Glow and History
 
