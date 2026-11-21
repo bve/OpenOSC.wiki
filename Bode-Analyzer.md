@@ -1,6 +1,6 @@
 The Bode analyzer measures the frequency response of a circuit on the device: gain and phase against frequency, without a computer. It drives the circuit with the built-in generator and compares CH2 (the circuit output) with CH1 (its input). It works on the ZT703S and the ZT706S; on the ZT706S it has not been tested on a device yet.
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/bode/sweep.png" width="400" alt="Bode plot: gain in dB above, phase in degrees below, 100 Hz to 100 kHz">
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/bode/sweep.png" width="400" alt="Bode plot of an RC filter: gain in dB above, phase in degrees below, 100 Hz to 200 kHz, cursors A and B">
 
 ## Connecting
 
@@ -28,6 +28,8 @@ CH1 is the live reference, so any change of the generator level with frequency d
 
 At low frequencies one capture can take several seconds.
 
+If the generator stops with a DAC underrun during a sweep, Bode discards the interrupted average and measures the same frequency again after the settle time. A second underrun at the same frequency ends the sweep; the points measured so far stay in the plot, the table and the CSV.
+
 ### Generator limits
 
 | | ZT703S | ZT706S |
@@ -44,17 +46,20 @@ On the ZT706S, set the amplitude on the generator screen before the sweep.
 | --- | --- |
 | **F1** | Start or stop the sweep |
 | **F2** | Setup; **Back** returns to the result |
-| **F3** | Switch between the plot and the table; from Results, back to the plot |
+| **F3** | Cycle the views: both plots, gain at full height, phase at full height, the table. From Results, back to the plot |
 | **F4** | Close the Bode analyzer |
 | **MENU** | Switch the active cursor, A or B |
 | **← / →** | Move the active cursor from point to point |
 | **↑ / ↓** | Jump between markers on the plot; page through the table |
+| **HOLD/SAVE**, long press | Screenshot of the current Bode screen ([[Screenshots and Captures]]) |
 
-The top line shows the frequency, gain and phase at the cursor. The **Δ B−A** line shows the difference between the cursors. Missing values show as `--`.
+When a sweep starts, cursor A stays on the first point and B follows the last measured point. The top line shows the frequency, gain and phase at the active cursor, and the **Δ B−A** line the difference from A to B. Missing values show as `--`.
+
+The gain and phase scales each fit the measured values, so the curves use the full height of their plots.
 
 ## Table and results
 
-- The table lists each point with its signal level and the input range of each channel.
+- The table lists each point by number with its frequency, gain and phase, and below it the signal level and input range of each channel at the active point.
 - *part avg* marks a point with fewer good frames than **Averages** asked for.
 - *low CH2* marks a point where CH2 was too small and the gain is an estimate.
 - **Results** shows the peak, both −3 dB points relative to the peak, the bandwidth between them, and the gain and phase margins with their crossover frequencies. Crossings are interpolated on a log frequency scale between good points. The gain margin uses the −180° phase crossing, the phase margin the 0 dB gain crossing; with several crossings the smallest margin is shown.
