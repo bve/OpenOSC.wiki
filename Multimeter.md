@@ -1,3 +1,6 @@
+> [!CAUTION]
+> The USB port is not isolated from the measurement inputs. Be careful when you measure while the device is connected to a computer: see [[USB and Remote Mode]].
+
 DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resistance, continuity, diode and capacitance, with auto and manual ranges, HOLD modes, REL, statistics, trend and logging.
 
 ## Keys

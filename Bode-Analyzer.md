@@ -11,6 +11,9 @@ The Bode analyzer measures the frequency response of a circuit on the device: ga
 
 CH1 is the live reference, so any change of the generator level with frequency divides out.
 
+> [!CAUTION]
+> The USB port is not isolated from the measurement inputs. Be careful when you measure while the device is connected to a computer: see [[USB and Remote Mode]].
+
 ## Setup
 
 | Row | |

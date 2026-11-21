@@ -1,3 +1,6 @@
+> [!CAUTION]
+> The USB port is not isolated from the measurement inputs. Be careful when you measure while the device is connected to a computer: see [[USB and Remote Mode]].
+
 Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal and Single trigger, measurements, cursors, FFT, XY, MATH and [[Protocol Decoders]].
 
 ## Keys
