@@ -40,6 +40,10 @@ See the reading states on the [[Multimeter]] page. `NO VALUE` during range chang
 
 [[Recovery]] → **CHECK / REPAIR FAT**. Format only as a last resort.
 
+## FAT ERROR in Recovery, for example during BACKUP FACTORY BOOT
+
+The file system on the storage needs a repair. In [[Recovery]], select **CHECK / REPAIR FAT**, choose the repair options it offers and confirm. Then select the action that failed, for example **BACKUP FACTORY BOOT**, again.
+
 ## Reporting a bug
 
 Open a [bug report](https://github.com/bve/OpenOSC/issues/new/choose) with:

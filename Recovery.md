@@ -52,9 +52,19 @@ If the computer still has the drive mounted when you start an operation, Recover
 
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/start-application.png" width="400" alt="START APPLICATION? confirmation with the installed version">
 
+## Backing up the boot block
+
+**BACKUP FACTORY BOOT** writes `/openosc/BACKUP/FACTORY_BOOT_08000000.bin` and a `.txt` file with its address, size and CRC32, then reads the copy back to verify it ([[Installation]]). If a backup is already there, Recovery asks **REPLACE EXISTING FACTORY BACKUP?** first.
+
+| Message | What to do |
+| --- | --- |
+| **FAT ERROR** (*FAT VOLUME OR DIRECTORIES NOT READY*) | Run **CHECK / REPAIR FAT**, apply the repair it offers, then select **BACKUP FACTORY BOOT** again |
+| *NOT ENOUGH SPACE FOR BACKUP* | Free about 130 KiB on the USB drive and try again |
+| *BACKUP WRITE FAILED*, *BACKUP READBACK FAILED* | Run **CHECK / REPAIR FAT** and try again; if it repeats, format the storage after saving your files |
+
 ## Checking and formatting the storage
 
-**CHECK / REPAIR FAT** only reads the disk and shows a report. When it finds problems that it can fix, the bottom line offers **MENU = REPAIR OPTIONS**.
+**CHECK / REPAIR FAT** only reads the disk and shows a report. When it finds problems that it can fix, the bottom line offers **MENU = REPAIR OPTIONS**. Press **MENU**, choose the repair and confirm **REPAIR FAT?**. Use it whenever another Recovery action reports **FAT ERROR**, then repeat that action.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/fat-check.png" width="400" alt="FAT CHECK REPORT">
 

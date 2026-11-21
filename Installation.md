@@ -36,6 +36,8 @@ The backup is a precaution for rare events outside OpenOSC, such as a hardware f
    - `/openosc/BACKUP/FACTORY_BOOT_08000000.txt`: its address, size and CRC32.
 3. Copy both files to your computer and keep them safe.
 
+If Recovery shows **FAT ERROR** instead (for example *FAT VOLUME OR DIRECTORIES NOT READY*), the file system on the storage needs a repair first. Select **CHECK / REPAIR FAT**, choose the repair options it offers and confirm, then select **BACKUP FACTORY BOOT** again. See [[Recovery]] → *Checking and formatting the storage*.
+
 Keep one backup per device and never write one unit's backup to another. Writing a backup back requires an SWD programmer.
 
 ## Step 2: install the firmware
