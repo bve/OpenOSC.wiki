@@ -19,7 +19,7 @@ Look at the label on your device and download the files with that model in the n
 
 Clones of the ZT703S and ZT706S should work too. Install the files for the model the clone is based on; Recovery checks the board model and refuses a file for the other one.
 
-If something does not work on a clone, please [open an issue](https://github.com/bve/OpenOSC/issues/new/choose) and name the device and the version shown on its stock boot screen.
+If something does not work on a clone, please [open an issue](https://github.com/bve/OpenOSC/issues/new/choose) and name the device model from its label.
 
 ## Testing on ZT706S
 
