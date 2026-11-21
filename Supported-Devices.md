@@ -3,7 +3,7 @@ OpenOSC supports two models. Each has its own build; an image for one model is r
 | | ZT703S | ZT706S |
 | --- | --- | --- |
 | Status | Main development and test device | Runs on users' units; many features untested on this model |
-| Oscilloscope | 2 channels | 2 channels; CH1 interleaving at 10 and 25 ns/div |
+| Oscilloscope | 2 channels; CH1 interleave Off/On (experimental) | 2 channels; CH1 interleave Off/On/Auto |
 | Multimeter scale | 25,000 counts | 66,000 counts |
 | Signal generator | Built-in DAC output; square also by PWM | External generator module, up to 10 MHz (sine) |
 | Generator level | DAC level profiles (Low, High, Custom codes) | Amplitude in volts, 0.1 V steps |
@@ -14,6 +14,12 @@ Screen, storage (16 MiB external Flash), keys and most of the hardware are the s
 ## Which file do I need?
 
 Look at the label on your device and download the files with that model in the name. Recovery checks the model before installing and refuses a file for the other model.
+
+## Clones
+
+Clones of the ZT703S and ZT706S should work too. Install the files for the model the clone is based on; Recovery checks the board model and refuses a file for the other one.
+
+If something does not work on a clone, please [open an issue](https://github.com/bve/OpenOSC/issues/new/choose) and name the device and the version shown on its stock boot screen.
 
 ## Testing on ZT706S
 
