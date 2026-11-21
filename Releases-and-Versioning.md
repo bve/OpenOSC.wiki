@@ -8,7 +8,7 @@
 
 ## What a release contains
 
-Every release is a GitHub **pre-release** `vX.Y.Z` with exactly four files:
+Every release is a GitHub release `vX.Y.Z` with exactly four files:
 
 | File | For |
 | --- | --- |
