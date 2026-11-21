@@ -11,6 +11,7 @@ Settings
 ├── Display
 │   ├── Brightness ........................ 10–100 %
 │   ├── Top bar counter ................... [Off | FPS | Sample rate]
+│   ├── Clock indicator ................... [Off | On]  L/M/H profile letter in the scope top bar
 │   ├── Battery ........................... [Icon | Volts | Percent]
 │   ├── Pan direction ..................... [Move view | Move waveform]
 │   ├── Generator layout .................. order of the generator screen's blocks
@@ -168,7 +169,8 @@ Analyze
 ├── FFT spectrum .......................... action  (FFT settings in an FFT view)
 ├── Center channels ....................... action
 ├── Reset pan ............................. action
-└── Trigger 50% ........................... action
+├── Trigger 50% ........................... action
+└── Bode (FRA) → (703) .................... see [[Bode Analyzer]]
 ```
 
 ### Decoder (Analyze → Decoder)
@@ -205,7 +207,8 @@ Measurement panel
 ├── Base colors ........................... color palette
 ├── Base digits ........................... digit typeface
 ├── Appearance →
-│   ├── Preset, Base colors
+│   ├── Preset ............................ [Custom | Hybrid]
+│   ├── Base colors
 │   ├── Element ........................... the screen element to change
 │   ├── Color / Red / Green / Blue
 │   ├── Font, Style

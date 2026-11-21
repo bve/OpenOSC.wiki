@@ -6,6 +6,7 @@ Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel
 | --- | --- |
 | Brightness | 10–100 % |
 | Top bar counter | Off, FPS (default) or the sample rate in the status bar |
+| Clock indicator | Off (default) or On: the letter of the running profile in the oscilloscope top bar, **L** 200/100, **M** 280/140, **H** 360/90 |
 | Battery | Icon, Volts or Percent of the measured battery voltage (100 % at 4.20 V); `CHG` or `+` while charging |
 | Pan direction | What ←/→ move on the oscilloscope: **Move view** (default) or **Move waveform** |
 | Generator layout | Order of the generator screen's blocks |

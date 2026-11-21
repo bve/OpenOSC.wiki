@@ -9,6 +9,7 @@
 **Instruments**
 - [[Oscilloscope]]
 - [[Protocol Decoders]]
+- [[Bode Analyzer]]
 - [[Multimeter]]
 - [[Signal Generator]]
 

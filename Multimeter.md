@@ -33,10 +33,11 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 ## Display
 
 - Digital or analog dial view, rearrangeable (**MENU → Layout**), with custom colors.
+- **MENU → Appearance → Preset**: **Custom** (your own look) or **Hybrid** (dark background, white scale, orange needle, amber digits). Choosing Hybrid keeps your Custom look, and choosing Custom brings it back; changing the look in Hybrid makes that your new Custom look. **Reset element** and **Reset all** confirm with a message.
 - With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
 - The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
 - Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S.
-- Statistics: MIN, MAX, AVG; reset from the panel. Trend chart.
+- Statistics: MIN, MAX, AVG; reset from the panel. Trend chart, drawn from the first reading.
 
 ## Type K temperature
 

@@ -28,6 +28,10 @@ Settings are saved at an orderly power-off, restart or Recovery entry (*Saved at
 
 A file that cannot be read is renamed to `.bad`; settings then come from the previous version or the copy in `/openosc/SETCOPY/`. Compare it with the new file, fix it and use **Reload settings JSON** ([[Files on the Device]]). **Settings → Device → Restore settings** returns to defaults.
 
+## "Factory calibration unavailable"
+
+The unit's built-in calibration record could not be read. The oscilloscope then uses built-in zero and scale values, and its readings are approximate. [[Calibration]] → Hardware zero and Gain improve them. Please report the unit in an issue, with the output of `SYST:CAL:FACT:FORM?` if you can.
+
 ## The oscilloscope zero is off
 
 Run **Hardware zero** with both inputs grounded ([[Calibration]]). **Use factory zero** switches your corrections off.

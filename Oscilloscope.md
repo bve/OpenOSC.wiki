@@ -43,6 +43,13 @@ Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, pl
 | Rearm Single, Save RAW, Save CSV | Actions; files go to `/openosc/CAPTURES` ([[Screenshots and Captures]]) |
 | FFT spectrum | Up to 2048 points; Rectangular, Hann, Hamming or Blackman window; dBFS or linear |
 | Center channels, Reset pan, Trigger 50% | Quick actions |
+| Bode (FRA) | ZT703S: gain and phase of a circuit against frequency ([[Bode Analyzer]]) |
+
+## Persistence, Glow and History
+
+- **Persistence** (**Analyze → Display → History**): earlier frames fade in three brightness steps by age and disappear after the chosen time, in Y-T and X-Y. The trail keeps fading while no new frames arrive. HOLD freezes the accumulated view; **Infinite** keeps the trail until **Clear history and reference**.
+- **Glow** (**Analyze → Display → Capture rendering**): a soft halo around the trace in Y-T and X-Y. It costs some speed, for example 39 instead of 46 frames per second.
+- **Capture CHn reference** and **Clear history and reference** confirm the action with a message. A reference that cannot be taken says why, for example *Reference needs a visible Y-T channel*.
 
 ## Readouts
 
