@@ -44,3 +44,12 @@ Many users have asked for a beep in diode mode. The diode test and the beeper ru
 - It is the same diode function as before: REL, statistics, HOLD, CSV logging and SCPI (`FUNC?` answers `DIOD`) work as usual.
 
 Changing the multimeter chip's firmware can also change its calibration. Save the readings of a few known references before the mod to compare them afterwards. If something does not work after this mod, please [open an issue](https://github.com/bve/OpenOSC/issues/new/choose).
+
+## Faster multimeter: 8 MHz crystal for the multimeter chip
+
+The multimeter chip runs from a 4 MHz crystal, and its own firmware sets how fast it measures. Readings, especially in resistance mode, therefore come slowly, and OpenOSC can only show each reading as it arrives ([#74](https://github.com/bve/OpenOSC/issues/74)). This mod replaces the crystal with an 8 MHz one and adapts the firmware of the multimeter chip to the new clock, to get readings faster.
+
+> [!NOTE]
+> **Work in progress.** The steps and the results will be added here.
+
+The crystal change alone is not enough: the firmware of the multimeter chip has to be changed to match the new clock. As with the diode beep mod, check the readings against known references before and after the mod. If something does not work after this mod, please [open an issue](https://github.com/bve/OpenOSC/issues/new/choose).
