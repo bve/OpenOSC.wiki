@@ -20,7 +20,14 @@
 - [[Screenshots and Captures]]
 - [[Files on the Device]]
 - [[Performance Profiles]]
-- [[Hardware Mods]]
+
+**Hardware Mods**
+- [[Overview|Hardware Mods]]
+- [[Larger NOR Flash|Mod-Larger-NOR-Flash]]
+- [[Diode Beep|Mod-Diode-Beep]]
+- [[Faster Multimeter|Mod-Faster-Multimeter]]
+- [[4.2 V Charger|Mod-Battery-Charger]]
+- [[FPGA and Fast ADC|Mod-FPGA-and-Fast-ADC]]
 
 **PC connection**
 - [[USB and Remote Mode]]

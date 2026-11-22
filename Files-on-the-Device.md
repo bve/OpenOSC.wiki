@@ -1,4 +1,4 @@
-OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips: [[Hardware Mods]]), in a FAT file system, under `/openosc`. The microcontroller's internal Flash holds only the firmware. Open [[Recovery]] to see the storage as a USB drive on a computer.
+OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips: [[Larger NOR Flash|Mod-Larger-NOR-Flash]]), in a FAT file system, under `/openosc`. The microcontroller's internal Flash holds only the firmware. Open [[Recovery]] to see the storage as a USB drive on a computer.
 
 | Folder | Contents |
 | --- | --- |
