@@ -54,6 +54,16 @@ The multimeter chip runs from a 4 MHz crystal, and its own firmware sets how fas
 
 The crystal change alone is not enough: the firmware of the multimeter chip has to be changed to match the new clock. As with the diode beep mod, check the readings against known references before and after the mod. If something does not work after this mod, please [open an issue](https://github.com/bve/OpenOSC/issues/new/choose).
 
+## Charger chip for 4.2 V
+
+The battery charger chip in the device charges the battery to 4.35 V. That end voltage suits high-voltage Li-ion cells; a standard Li-ion cell is made for 4.2 V. Charging a standard cell to 4.35 V shortens its life and is less safe. This mod replaces the charger chip with one that ends the charge at 4.2 V.
+
+> [!NOTE]
+> **Work in progress.** The replacement chip and the steps will be added here.
+
+- The firmware needs no change for this mod. The battery indicator already counts 4.20 V as 100 % (**Settings → Display → Battery**).
+- Until the mod is done, avoid leaving the device on the charger for long after it is full.
+
 ## FPGA and fast LVDS ADC on an add-on board
 
 The most complex mod. The oscilloscope samples with one dual-channel 8-bit ADC, the MXT2088, on a parallel bus that the microcontroller reads by DMA: up to 100, 140 or 90 MS/s per channel depending on the [[performance profile|Performance Profiles]], and up to 280 MS/s on CH1 with interleave. This mod replaces the MXT2088 with a fast ADC with an LVDS interface and an FPGA on an add-on board. The FPGA takes the samples from the ADC, can buffer and trigger on them at full speed, and passes the records to the microcontroller.
