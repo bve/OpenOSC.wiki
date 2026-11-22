@@ -18,7 +18,7 @@ DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resista
 | **REL** | Use the current reading as the reference; press again to clear |
 | **MENU** | Panel: range, display, statistics, HOLD, relative, CSV logging, serial output, layout and colors |
 
-Each key press sends exactly one command to the meter; the function shown is always the one the meter reports. In diode and continuity, AUTO/RANGE is ignored (no ranges).
+Each key press sends exactly one command to the meter; the function shown is always the one the meter reports. In diode and continuity, AUTO/RANGE is ignored (no ranges). Diode mode has no beep; a mod of the multimeter chip can add it ([[Hardware Mods]]).
 
 ## HOLD modes
 

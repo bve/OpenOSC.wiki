@@ -30,7 +30,7 @@ New here? Read these in order.
 - [[Screenshots and Captures]]: BMP screenshots, RAW/CSV waveforms, meter logs
 - [[Files on the Device]]: the `/openosc` folder
 - [[Performance Profiles]]: 200/100, 280/140 and 360/90
-- [[Hardware Mods]]: hardware changes such as a larger NOR flash
+- [[Hardware Mods]]: a larger NOR flash, the beep in diode mode
 
 ## PC connection
 
