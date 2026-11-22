@@ -14,6 +14,8 @@ New here? Read these in order.
 3. [[Controls]]: keys, panels and menus (used everywhere)
 4. [[Updating]]: installing a new release later
 
+OpenOSC 0.21.0 redesigns the [oscilloscope controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys). See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-shortcuts) to choose how AUTO and the F2/F4 holds work.
+
 ## Instruments
 
 - [[Oscilloscope]]: channels, timebase, trigger, measurements, cursors, FFT, XY

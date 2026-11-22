@@ -7,9 +7,9 @@ The same keys work the same way on every screen. Each screen gives F1–F4 its o
 | **MODE** | Next screen: Oscilloscope → Multimeter → Generator. Closes an open panel | — |
 | **MENU** | Opens the panel of the current screen; in a panel or menu, takes the selected row | 1 s: **Settings** |
 | **HOLD / SAVE** | Oscilloscope: Run/Stop. Multimeter: HOLD. Generator: output on/off | 1 s: screenshot of the screen |
-| **AUTO / RANGE** | Oscilloscope: reset the pan. Multimeter: manual range / next range | 2 s: oscilloscope Auto Setup, multimeter auto range |
+| **AUTO / RANGE** | Oscilloscope Quick: Auto Setup or cancel. Classic: reset pan or cancel. Multimeter: manual range / next range | 2 s: oscilloscope Quick opens Zoom & Pan; Classic starts Auto Setup. Multimeter: auto range |
 | **REL / Power** | Multimeter: relative measurement on/off | From 0.5 s a "Hold to power off" bar; after the **Power-off hold** time (1, 1.5 or 2 s, default 2 s) the device switches off and saves the settings. Release earlier to cancel |
-| **F1–F4** | Screen-specific, see each instrument page | Oscilloscope F2: center channels; F3: trigger level to 50 % |
+| **F1–F4** | Screen-specific, see each instrument page | Oscilloscope: F1 opens Probe; F2 resets the view; F3 sets trigger level to 50%; F4 opens a configurable panel. See [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys) |
 | **Arrows** | Change the selected parameter; in panels, move between rows | Repeat (after 0.4 s, every 80 ms) |
 
 A hold never also triggers the short-press action. Keys held while the device starts must be released first.

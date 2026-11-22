@@ -29,14 +29,14 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | --- | --- |
 | `RUN`, `STOP`, `SING`, `TFORce` | Capture control |
 | `TRIG:STAT?` | `RUN`, `WAIT`, `STOP`; `TD` for a triggered frame, `AUTO` for a free-running one |
-| `CHAN<n>:DISP`, `:COUP`, `:PROB`, `:SCAL`, `:OFFS` | Channel settings |
+| `CHAN<n>:DISP`, `:COUP`, `:PROB`, `:SCAL`, `:OFFS` | Channel settings. Probe ratios: 1, 10, 50, 100, 500, 1000, 10000. For example, `CHAN1:PROB 10000`; `CHAN1:PROB?` reads the ratio |
 | `TIM:SCAL`, `TIM:OFFS` | Timebase (rounded to the nearest step) and horizontal position |
 | `ACQ:MDEP`, `ACQ:SRAT?`, `ACQ:ROLL` | Record depth, sample rate, Roll |
 | `ACQ:INTerleave ON\|OFF\|AUTO`, `ACQ:INTerleave?` | The Interleave CH1 option, saved like the menu choice; answers `1`, `0` or `AUTO`. `AUTO` exists on the ZT706S only ([[Performance Profiles]]) |
 | `ACQ:INTerleave:MATCh?` | ZT703S: `1` when a gain and timing profile is in use for the configured capture ([[Calibration]]) |
 | `ACQ:INTerleave:STATe?` | `<active>,<blockers>`: 1 when interleave is in force; blocker bits 1 board, 2 run mode, 4 timebase, 8 channels, 16 Roll, 32 Auto Setup or trial, 64 generator DAC, 128 option off. The rate is in `ACQ:SRAT?` |
 | `TRIG:SWE AUTO\|NORM\|SING`, `TRIG:EDGE:SOUR`, `:SLOP`, `:LEV`, `:NREJ`, `TRIG:POS` | Trigger |
-| `AUToscale` | Auto Setup |
+| `AUToscale` | Start Auto Setup; works with either physical AUTO key mapping |
 | `CHAN<n>:FCNT?`, `MEAS:FCNT?`, `MEAS:FCNT:QUAL?` | Hardware frequency counter and its quality |
 | `WAV:SOUR`, `WAV:MODE RAW`, `WAV:FORM BYTE`, `WAV:STAR`, `WAV:STOP`, `WAV:PRE?`, `WAV:DATA?` | Read waveforms (up to 524,288 points per channel) |
 | `WAV:POINts <n>` | Return at most n points: every Nth point of START..STOP; the preamble matches |
@@ -59,7 +59,7 @@ Decoder settings are changed on the device ([[Protocol Decoders]]).
 | --- | --- |
 | `CONF:VOLT:DC\|AC`, `CONF:CURR:DC\|AC`, `CONF:MVOL:…`, `CONF:MCUR:…`, `CONF:RES`, `CONF:CAP`, `CONF:CONT`, `CONF:DIOD`, `CONF:TEMP` | Select the function; `CONF:TEMP` selects Type K |
 | `FUNC?` | Current function (`TEMP` for Type K) |
-| `SYST:DMM:TEMP:CJUN <°C>\|NONE`, `SYST:DMM:TEMP:CJUN?` | Type K cold junction, −50.0 … 100.0 °C in 0.1 °C steps; `NONE` returns to DC mV |
+| `SYST:DMM:TEMP:CJUN <°C>\|NONE`, `SYST:DMM:TEMP:CJUN?` | Reads the stored manual Type K junction value. A write selects Manual with the supplied value (−50.0 … 100.0 °C in 0.1 °C steps); `NONE` clears it and returns to DC mV. Select MCU at startup or MCU live from the device menu |
 | `SYST:DMM:TEMP:UNIT C\|F`, `SYST:DMM:TEMP:UNIT?` | Display unit; readings over SCPI are always in °C |
 | `MEAS?`, `FETCH?` | Latest reading (respects HOLD and REL) |
 | `READ?` | Next new reading (waits up to 2 s) |

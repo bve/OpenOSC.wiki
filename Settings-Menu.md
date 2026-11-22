@@ -6,12 +6,25 @@ Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel
 | --- | --- |
 | Brightness | 10–100 % |
 | Top bar counter | Off, FPS (default) or the sample rate in the status bar |
-| Clock indicator | Off (default) or On: the letter of the running profile in the oscilloscope top bar, **L** 200/100, **M** 280/140, **H** 360/90 |
 | Battery | Icon, Volts or Percent of the measured battery voltage (100 % at 4.20 V); `CHG` or `+` while charging |
+| Clock indicator | Off (default) or On: the letter of the running profile in the oscilloscope top bar, **L** 200/100, **M** 280/140, **H** 360/90 |
 | Pan direction | What ←/→ move on the oscilloscope: **Move view** (default) or **Move waveform** |
+| Scope shortcuts | AUTO mapping and the panels or actions opened by holding F2 or F4 |
 | Generator layout | Order of the generator screen's blocks |
 | Appearance → Reload theme JSON | Re-read `/openosc/UI/theme.json` after editing it on a computer |
 | Appearance → Use built-in theme | Back to the built-in look |
+
+### Scope shortcuts
+
+These choices work with either soft-key layout and are saved in the device settings.
+
+| Row | Default | Other choices |
+| --- | --- | --- |
+| AUTO key | **Quick**: tap for Auto Setup, hold 2 s for Zoom & Pan | **Classic**: tap to reset pan, hold 2 s for Auto Setup. A tap in either mode cancels a running Auto Setup |
+| F2 hold | **Home view**: center both channels and reset zoom and pan | **Reset zoom & pan**: keep the channel zero positions |
+| F4 hold | **Cursor settings** | **Measurements**, **Acquisition**, **Record memory** or **Interleave CH1** where available |
+
+**Acquisition** opens the timebase and sample rate controls. See [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys) for the full shortcuts.
 
 ## Files & USB
 

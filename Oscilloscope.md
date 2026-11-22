@@ -5,23 +5,40 @@ Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal an
 
 ## Keys
 
-| Key | Action |
-| --- | --- |
-| **F1 Scale** | Arrows change V/div (↑/↓) and time/div (←/→). Press again to switch CH1/CH2 |
-| **F2 Position** | ↑/↓ move the channel's zero, ←/→ the horizontal position. Press again to switch CH1/CH2. **Hold F2:** center both channels |
-| **F3 Trigger** | ↑/↓ move the trigger level up to the edge of the grid (*Trigger upper limit* / *Trigger lower limit*); holding speeds the step up to 8×. Each press steps the trigger mode Auto → Normal → Single, shown on the trigger card; the source is set in the trigger panel. **Hold F3:** level to 50 % of the signal |
-| **F4 Analyze / Cursor** | Opens **Analyze**. With cursors on, F4 steps through the cursor lines and the arrows move the active one; MENU then opens Analyze |
-| **MENU** | Channel panel: enable, coupling, probe, invert, position |
-| **HOLD** | Run / Stop |
-| **AUTO** | Short press: reset the pan. **Hold 2 s:** Auto Setup for both channels (a bar shows the progress); with no signal it reports this at once |
+| Key | Short press | Hold |
+| --- | --- | --- |
+| **F1 Scale** | Select Scale. ↑/↓ change V/div, ←/→ change time/div. Press F1 again to switch between enabled channels | Open **Probe** for the selected Scale channel |
+| **F2 Position** | Select Position. ↑/↓ move the selected channel's zero, ←/→ pan. Press F2 again to switch between enabled channels | **Home view** by default: center both channel zero levels and reset zoom and pan. Can be set to **Reset zoom & pan** to keep the channel zero positions |
+| **F3 Trigger** | Select Trigger. Press F3 again to cycle **Auto → Normal → Single**. ↑/↓ adjust the trigger level; hold an arrow to step faster, up to 8× | Set the level halfway between the measured low and high of the trigger source |
+| **F4 Analyze / Cursor** | Open **Analyze**. If cursors are enabled, select a cursor or step to the next one. Use the arrows to move it and MENU to open Analyze | Open the configured panel, **Cursor settings** by default |
+| **MENU** | Open the panel for the selected control: Channel from Scale or Position, Trigger from Trigger, Analyze from Cursor | Settings |
+| **HOLD** | Run / Stop | Save a screenshot |
+| **AUTO** | **Quick** (default): start Auto Setup. **Classic:** reset pan. In either mode a tap cancels Auto Setup while it is running | **Quick:** open Zoom & Pan. **Classic:** start Auto Setup. Hold until the 2 s progress bar completes |
 
-←/→ move the view in steps of one division or one pixel of the shown window; a held key doubles the step every 8 repeats. **Settings → Display → Pan direction** chooses whether the arrows move the view or the waveform.
+See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-shortcuts) for the AUTO, F2 and F4 settings. The trigger source is selected in the Trigger panel. If you change trigger mode while stopped, it takes effect on the next RUN and the held record stays on screen.
 
-In **HOLD**, ↑/↓ scale the held frame and ←/→ choose the time/div of the next capture; the held frame is redrawn at that scale at once. A held capture stays on screen until you press HOLD again.
+**Pan direction** in **Settings → Display** chooses whether ←/→ move the view or the waveform. Pan steps are one division or one pixel, according to the selected step size. A held key doubles the pan step every eight repeats, up to 8×.
+
+In **HOLD**, use Scale to set the next V/div and time/div. A calibrated held trace is redrawn at the chosen scale with the same samples. If Normal or Single is in WAIT and still showing the previous trace, the Scale card shows the next settings in the title and the displayed scale below it.
+
+### Auto Setup
+
+In **Quick**, tap AUTO and release to start. In **Classic**, hold AUTO until the 2 s progress bar completes. Releasing during the progress bar cancels the hold action. While Auto Setup is running, a tap cancels it and restores the previous acquisition settings and any held record. Changing V/div or time/div from Scale also cancels Auto Setup, then applies the requested step.
+
+### Zoom & Pan
+
+With a captured record in **Y-T** or **Y-T+FFT**, hold AUTO in **Quick** mode to open **Zoom & Pan**. ↑/↓ change the size of the visible window around the reference point, and ←/→ move it according to **Pan direction**. The zoom factor can be below 1× (for example, `1/2x`). The acquisition timebase stays at its selected value.
+
+- **F4** returns to the previous control and keeps your work on the current view. **F1**, **F2** and **F3** select their respective controls. MENU opens the previous control's panel.
+- **Hold F2** to apply your configured reset. The view returns to 1× at the selected time/div and the horizontal position returns to the trigger reference.
+- Zoom and pan changes made while stopped apply to the held record. RUN restores the working view from before HOLD. An explicit F2 reset also updates the working view.
+- X-Y, standalone FFT, Roll and the decoder table have their own controls.
 
 ## Channel panel (MENU)
 
-Enable, coupling (DC/AC), probe (×1, ×10, ×50, ×100, ×500, ×1000), invert and position, per channel. The probe factor is used for V/div, trigger levels, measurements and cursors.
+Select Scale or Position, then press MENU to open the channel panel. Each channel has enable, DC/AC coupling, V/div, analog zero, inversion, probe and density settings. **Hold F1** to open the probe picker directly.
+
+The probe ratios are **1:1, 10:1, 50:1, 100:1, 500:1, 1000:1 and 10000:1**. The Position card abbreviates the last one as **X10K**. The factor scales V/div, trigger levels, measurements and cursors. The hardware input limits still apply.
 
 ## Trigger
 
@@ -33,6 +50,8 @@ Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, pl
 - **Auto on a flat signal.** Auto accepts an edge only close to the real trigger event. A noise crossing far from it leaves the frame free-running, so a flat trace stays still.
 
 ## Analyze (F4)
+
+When F4 shows **Cursor**, press MENU from the Cursor card to open Analyze.
 
 | Row | What it does |
 | --- | --- |
@@ -48,11 +67,14 @@ Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, pl
 | Center channels, Reset pan, Trigger 50% | Quick actions |
 | Bode (FRA) | Gain and phase of a circuit against frequency ([[Bode Analyzer]]) |
 
-## Persistence, Glow and History
+## Persistence, Density, Glow and History
 
 - **Persistence** (**Analyze → Display → History**): earlier frames fade in three brightness steps by age and disappear after the chosen time, in Y-T and X-Y. The trail keeps fading while no new frames arrive. HOLD freezes the accumulated view; **Infinite** keeps the trail until **Clear history and reference**.
+- **Density** (per-channel **Channel panel**): **Colors** maps more frequent hits to different colors, and **Mono** varies the brightness of a single color. **Density color** picks that color or uses the channel color. Density works in Y-T and Y-T+FFT. With Persistence off it keeps a 1 s history. Infinite persistence retains the history until you clear it or change acquisition settings that reset it. HOLD freezes it. Use **Clear history and reference** to clear it manually.
 - **Glow** (**Analyze → Display → Capture rendering**): a soft halo around the trace in Y-T and X-Y. It costs some speed, for example 39 instead of 46 frames per second.
 - **Capture CHn reference** and **Clear history and reference** confirm the action with a message. A reference that cannot be taken says why, for example *Reference needs a visible Y-T channel*.
+
+**Digital gain** in **Analyze → Display → View** sets per-channel trace gain, with presets of 1%, 25%, 50%, 75%, then 25% steps from 100% to 6400%. 100% is unity. If a custom theme has an in-between value, stepping snaps to the next preset in the direction you pressed.
 
 ## Readouts
 

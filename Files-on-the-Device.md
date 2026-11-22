@@ -24,6 +24,16 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips:
 - OpenOSC keeps recent writes in a 4 KiB RAM cache and writes them out on an orderly power-off, when a file is closed and after a quiet period. Data files (`.RAW`, `.CSV`, multimeter logs) keep their `.TMP` name after a write error; the multimeter log is synced every 60 s.
 - Writes are atomic: the previous version is kept as `*.previous.json` until the new one is complete.
 
+The oscilloscope shortcuts are in `settings.json` under `scope.keys`:
+
+| Key | Values |
+| --- | --- |
+| `auto` | `quick`, `classic` |
+| `f2_hold` | `home_view`, `reset_zoom_pan` |
+| `f4_hold` | `cursor_settings`, `measurements`, `acquisition`, `record_memory`, `interleave_ch1` where available |
+
+For a 10000:1 probe, the selected channel under `scope.channels` has `probe_numerator: 10000` and `probe_denominator: 1`. The working zoom in `theme.json` is stored as the ratio of `plot.zoom` to `plot.zoom_out`, and the horizontal position as `plot.pan_ppb`. View changes made only to a held record are temporary.
+
 ## If the file system is damaged
 
 [[Recovery]] can check and repair FAT (**CHECK / REPAIR FAT**) and, as a last resort, format the storage (**FORMAT EXTERNAL DISK**, which deletes all files including your calibration files).

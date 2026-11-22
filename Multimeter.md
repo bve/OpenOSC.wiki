@@ -46,8 +46,16 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 
 1. Connect a Type K thermocouple to **COM** and **V/Ω**.
 2. Press **F4** until the function shows the thermometer sign (DC mV → AC mV → Type K).
-3. Set **MENU → Measurement → Cold junction** to the temperature where the thermocouple wires meet the copper leads, 25.0 °C by default (←/→ by 0.1 °C, ↑/↓ by 1 °C, −50.0 … 100.0 °C).
+3. In **MENU → Measurement → Junction source**, choose how to estimate the cold-junction temperature.
 4. **Temp units** picks °C or °F.
+
+| Junction source | Temperature used |
+| --- | --- |
+| **Manual** (default) | **Manual junction**, initially 25.0 °C. Enter the temperature where the thermocouple wires meet the copper leads. ←/→ step by 0.1 °C and ↑/↓ by 1 °C, from −50.0 to 100.0 °C |
+| **MCU at startup** | The STM32 die temperature captured when the firmware starts |
+| **MCU live** | The current STM32 die temperature, updated about once a second |
+
+The die temperature can differ from the temperature at the terminals as the instrument warms up. The manual value and the chosen source are saved independently.
 
 OpenOSC measures the thermocouple voltage in DC mV, adds the EMF of the cold junction and converts the sum with the NIST ITS-90 tables.
 

@@ -174,4 +174,6 @@ A preview that you leave without **Save** stays until **Cancel**, **Reload calib
 - **Use factory zero** and **Use factory gain** write `"enabled": false` and keep the values. A new run switches the correction on again.
 - After editing a file on a computer, use **Reload calibration JSON**.
 
-[[Recovery]] shows the built-in calibration data (**VIEW CALIBRATION**), read only.
+The firmware recognizes Long, Compact and MKR factory calibration records. Compact records use the factory offset tables and the default gain for both channels. The firmware and Recovery included in 0.20.0 and later recognize Compact records with extra bytes after the offset-table CRC.
+
+[[Recovery]] shows the built-in calibration data (**VIEW CALIBRATION**), read only. Update Recovery itself to refresh its calibration viewer.

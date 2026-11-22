@@ -14,6 +14,7 @@ Current operating systems need no driver for the serial port; USBTMC uses your V
 
 - USB data works only in the **200/100** [[profile|Performance Profiles]].
 - Connect directly to a computer port. Disconnects are known, especially through USB hubs.
+- USBTMC accepts large read limits from host software such as ngscopeclient on Linux. It returns the available reply and ends the transfer when the reply is complete.
 - For files, open [[Recovery]]: it shows the storage as a USB drive.
 
 ## Two command profiles

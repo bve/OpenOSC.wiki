@@ -11,9 +11,14 @@ Settings
 ├── Display
 │   ├── Brightness ........................ 10–100 %
 │   ├── Top bar counter ................... [Off | FPS | Sample rate]
-│   ├── Clock indicator ................... [Off | On]  L/M/H profile letter in the scope top bar
 │   ├── Battery ........................... [Icon | Volts | Percent]
+│   ├── Clock indicator ................... [Off | On]  L/M/H profile letter in the scope top bar
 │   ├── Pan direction ..................... [Move view | Move waveform]
+│   ├── Scope shortcuts →
+│   │   ├── AUTO key ...................... [Quick | Classic]
+│   │   ├── F2 hold ....................... [Home view | Reset zoom & pan]
+│   │   └── F4 hold ....................... [Cursor settings | Measurements | Acquisition |
+│   │                                        Record memory | Interleave CH1 (where available)]
 │   ├── Generator layout .................. order of the generator screen's blocks
 │   └── Appearance →
 │       ├── Reload theme JSON ............. action
@@ -72,20 +77,26 @@ Details: [[Settings Menu]], [[Performance Profiles]], [[Calibration]], [[USB and
 
 ## Oscilloscope
 
-### Channel panel (MENU)
+### Channel panel (F1 or F2, then MENU)
+
+Hold F1 to open the **Probe** picker directly.
 
 ```
 Channel panel
 ├── Channel ............................... [CH1 | CH2]
 ├── Enabled ............................... [Off | On]
 ├── Coupling .............................. [DC | AC]
-├── Probe ................................. [1:1 | 10:1 | 50:1 | 100:1 | 500:1 | 1000:1]
+├── Probe ................................. [1:1 | 10:1 | 50:1 | 100:1 | 500:1 | 1000:1 | 10000:1]
 ├── Scale / div ........................... 20 mV … 10 V
 ├── Analog zero ........................... position, 0–160
-└── Invert ................................ [Off | On]
+├── Invert ................................ [Off | On]
+├── Density ............................... [Off | Colors | Mono]
+└── Density color ......................... [Channel | color swatches]
 ```
 
 ### Trigger panel (F3, then MENU)
+
+The first F3 press selects Trigger. Further presses cycle Auto, Normal and Single. Holding F3 sets the level to 50%.
 
 ```
 Trigger panel
@@ -99,7 +110,11 @@ Trigger panel
 └── Set level to 50% ...................... action
 ```
 
-### Analyze (F4)
+### Zoom & Pan (hold AUTO in Quick mode)
+
+In Y-T or Y-T+FFT with a captured record, ↑/↓ zoom the visible window and ←/→ pan. F4 returns to the previous control. Hold F2 to reset the view.
+
+### Analyze (F4, or MENU from the Cursor card)
 
 ```
 Analyze
@@ -109,12 +124,12 @@ Analyze
 │       ├── View
 │       │   ├── View ...................... [Y-T | X-Y | FFT | Y-T+FFT]
 │       │   ├── Channel ................... [CH1 | CH2]
-│       │   ├── Zoom ...................... [1x | 2x | 4x … 256x]
+│       │   ├── Zoom ...................... [1x | 2x | 4x … 256x]; Zoom & Pan can also show factors below 1x
 │       │   ├── Horizontal position ....... 0–1000 of the record (←/→ 1, ↑/↓ 25)
 │       │   ├── Center trigger ............ action
 │       │   ├── CHn visible ............... [Off | On]
 │       │   ├── CHn invert ................ [Off | On]
-│       │   ├── CHn digital gain .......... %
+│       │   ├── CHn digital gain .......... [1% | 25% | 50% | 75% | 100% … 6400%]
 │       │   ├── CHn digital offset ........ number
 │       │   ├── Grid ...................... [Full | Major | Axes | None]
 │       │   └── MATH ...................... [Off | CH1+CH2 | CH1-CH2]
@@ -228,7 +243,8 @@ Measurement panel
 │   └── Min readings ...................... Stable and Auto
 ├── Reset statistics ...................... action
 ├── CSV logging ........................... [Off | On]
-├── Cold junction ......................... Type K: −50.0 … 100.0 °C, 25.0 by default
+├── Junction source ....................... Type K: [Manual | MCU at startup | MCU live]
+├── Manual junction ....................... Type K: −50.0 … 100.0 °C, 25.0 by default
 ├── Temp units ............................ Type K: [°C | °F]
 └── Serial 115200 ......................... [Off | On]  (GEN on while the generator uses the jack)
 ```

@@ -1,6 +1,6 @@
 ## Screenshots
 
-**Hold HOLD/SAVE for 1 s** on any screen. The screen is saved as a 320×240 BMP in `/openosc/SCREENSHOTS/SCRnnnnn.BMP`. Existing files are never overwritten. Not available in USB Remote mode.
+**Hold HOLD/SAVE for 1 s** on any screen. The screen is saved as a 320×240 BMP in `/openosc/SCREENSHOTS/SCRnnnnn.BMP`. The device confirms success with a notice such as **Image saved as SCR00001.BMP**. When you take another screenshot, the previous confirmation is cleared before capture. Existing files are never overwritten. Screenshots from the keys are available in local mode.
 
 **Viewer:** **Settings → Files & USB → Screenshots**.
 
