@@ -53,3 +53,12 @@ The multimeter chip runs from a 4 MHz crystal, and its own firmware sets how fas
 > **Work in progress.** The steps and the results will be added here.
 
 The crystal change alone is not enough: the firmware of the multimeter chip has to be changed to match the new clock. As with the diode beep mod, check the readings against known references before and after the mod. If something does not work after this mod, please [open an issue](https://github.com/bve/OpenOSC/issues/new/choose).
+
+## FPGA and fast LVDS ADC on an add-on board
+
+The most complex mod. The oscilloscope samples with two 8-bit ADCs on a parallel bus that the microcontroller reads by DMA: up to 100, 140 or 90 MS/s per channel depending on the [[performance profile|Performance Profiles]], and up to 280 MS/s on CH1 with interleave. This mod replaces the ADCs with a fast ADC with an LVDS interface and an FPGA on an add-on board. The FPGA takes the samples from the ADC, can buffer and trigger on them at full speed, and passes the records to the microcontroller.
+
+> [!NOTE]
+> **Early stage.** This mod is being designed. The board, the firmware changes and the results will be described here.
+
+It needs changes to the device hardware, a new board and its FPGA design, and a new capture path in OpenOSC.
