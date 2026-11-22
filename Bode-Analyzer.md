@@ -7,7 +7,8 @@ The Bode analyzer measures the frequency response of a circuit on the device: ga
 1. Connect the generator output to the circuit input **and** to CH1.
 2. Connect the circuit output to CH2.
 3. On the oscilloscope, in RUN, enable both channels.
-4. Open **Analyze → Bode (FRA)**.
+4. With firmware through 0.20.1, set **Coupling** to **AC** for both CH1 and CH2 in the channel menu (**F1 → MENU**).
+5. Open **Analyze → Bode (FRA)**.
 
 CH1 is the live reference, so any change of the generator level with frequency divides out.
 
@@ -73,6 +74,7 @@ The gain and phase scales each fit the measured values, so the curves use the fu
 
 ## During a sweep
 
+- Firmware builds with [#87](https://github.com/bve/OpenOSC/issues/87) select AC coupling for both channels when the sweep starts. The original couplings return when the sweep completes, stops, or is closed.
 - The capture uses 64K points, 32K per channel.
 - The generator and capture commands over SCPI wait until the sweep ends.
 - When the sweep ends, or you stop it or leave, the capture depth and the generator settings come back as they were.
