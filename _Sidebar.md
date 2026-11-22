@@ -20,6 +20,7 @@
 - [[Screenshots and Captures]]
 - [[Files on the Device]]
 - [[Performance Profiles]]
+- [[Hardware Mods]]
 
 **PC connection**
 - [[USB and Remote Mode]]
