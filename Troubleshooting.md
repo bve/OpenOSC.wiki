@@ -32,6 +32,10 @@ A file that cannot be read is renamed to `.bad`; settings then come from the pre
 
 The unit's built-in calibration record could not be read. The oscilloscope then uses built-in zero and scale values, and its readings are approximate. Please report the unit in an issue, with the output of `SYST:CAL:FACT:FORM?` if you can.
 
+## CH1 and CH2 read the same signal differently
+
+The zero calibrations do not change the gain. Use [[Calibration]] → *Matching the two channels*.
+
 ## The oscilloscope zero is off
 
 Run **Hardware zero** with both inputs grounded ([[Calibration]]). **Use factory zero** switches your corrections off.

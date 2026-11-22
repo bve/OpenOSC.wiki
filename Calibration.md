@@ -7,6 +7,7 @@
 | **Hardware zero (PWM)** | Adjusts the analog offset of both channels so that a grounded input sits exactly on zero, on every range and position | **Ground both inputs** |
 | **Software zero** | Adds a small software correction to the zero of both channels | **Disconnect** both inputs |
 | **Gain** (sub-page) | Corrects the scale of one range of one channel against a DC voltage you know | Ground, then a DC reference on the probe tip |
+| **Gain → Match to other channel** | Matches the gain of one channel to the other on a common signal | Both probes on one stable square wave |
 | **Interleave offset** (ZT703S) | Measures the DC offset between the two ADCs for CH1 interleave, per profile | **Ground CH1** |
 | **Interleave gain & timing** (ZT703S) | Measures the gain and timing match of the two ADCs for CH1 interleave | A clean sine from a generator on CH1 |
 | **Interleave offset** (sub-page, ZT706S) | Matches the two interleaved ADC halves of CH1 | A signal on CH1 |
@@ -68,6 +69,8 @@ The **Gain** page:
 | **Expected span** | How many ADC codes the reference gives at the built-in scale |
 | **Gain in force** | The correction now active for this range (1.000 = none) |
 | **Start measurement** | Starts the procedure |
+| **Factory gain** | Shown: the factory gain of CH1 and CH2 from the built-in calibration record |
+| **Match to other channel** | Matches the selected channel to the other one, see below |
 | **Use factory gain** | Switches the gain correction off; the measured values stay in the file |
 
 **Expected span** must be between 40 and 110 codes, roughly 1.5 to 4 divisions. Otherwise **Start measurement** is refused: choose another V/div or another reference.
@@ -81,6 +84,28 @@ The **Gain** page:
 The gain is the ratio between the voltage you entered and the voltage measured with the built-in scale, and must be between 0.8 and 1.25. It is measured from the difference between the reference and ground, so a zero offset does not affect it. Running it again replaces the value; nothing accumulates. The probe ratio is used once, so you can calibrate with a ×10 probe.
 
 A new gain applies to new captures; a held capture keeps the scale it was taken with. Each of the 11 ranges of each channel has its own value, stored in `scope_gain.json`.
+
+## Matching the two channels
+
+The two channels can read the same signal slightly differently because their gain differs. **Hardware zero** and **Software zero** correct only the zero, so they cannot align the channels: a zero shift changes Vrms, and Vpp stays the same. **Match to other channel** corrects the gain of one channel so that it reads the same as the other.
+
+1. Connect both probes to one stable square wave, for example the 1 kHz calibration output ([[Signal Generator]]). Set the correct probe ratio on both channels.
+2. Enable both channels, DC coupling and RUN, and set the same V/div on both. With ×10 probes on the calibration output, start with 1 V/div, 500 µs/div and 64K. The signal must span at least 60 ADC codes and stay inside the ADC range.
+3. Open **Settings → Device → Scope calibration → Gain**, set **Channel** to the channel to correct and select **Match to other channel → Measure**.
+4. The review shows:
+   - **Correction**: the new gain of the channel;
+   - **Resolution**: how much the ADC steps can affect the result;
+   - **Edge delta CH1/CH2**: how far each channel deviates near the edges, a hint for probe compensation.
+5. With equal probe ratios, **Swap probes** asks you to swap the probes between the channels and measures again. The two measurements together remove the difference between the probes.
+6. **Save** stores the correction of the selected channel for the current range and applies it to new records.
+
+- The measurement uses your own RUN records; the calibration output and the generator keep running.
+- A signal that is still moving, too small, clipped or gives a correction outside 0.8–1.25 is refused with a hint. A change of the position, probe, V/div or the saved gain stops the measurement.
+- The correction is per range: repeat it on the ranges you use.
+- After **Use factory gain**, Save is refused when it would switch other saved ranges back on.
+- **Match to other channel** aligns the channels with each other. For an absolute gain, use **Start measurement** with a known DC voltage.
+
+On a ZT703S with both ×10 probes on the calibration output, the difference between the channels dropped from 0.47 % to 0.09 %.
 
 ## Interleave offset (ZT703S)
 

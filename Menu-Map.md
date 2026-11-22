@@ -53,6 +53,8 @@ Settings
         │   ├── Expected span ............. shown
         │   ├── Gain in force ............. shown
         │   ├── Start measurement ......... action
+        │   ├── Factory gain .............. shown: CH1 / CH2
+        │   ├── Match to other channel .... wizard: both channels on one square wave
         │   └── Use factory gain .......... action
         ├── Interleave offset (703) ....... action: measure with CH1 grounded
         ├── Interleave gain & timing (703)  wizard: sine tones on CH1, Save profile
