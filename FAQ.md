@@ -7,6 +7,9 @@ No. The device's calibration data is only read. Your own oscilloscope correction
 **Which model do I have, and does it matter?**
 It matters: each model has its own files. See [[Supported Devices]].
 
+**Will OpenOSC be available for other devices?**
+OpenOSC currently targets the ZT703S and ZT706S. I also own a FNIRSI 2C53T and an ALIENTEK DM40, and I may experiment with hardware and firmware modifications on both for my own use. If you have either device and would like to help test, please get in touch in [Discussions](https://github.com/bve/OpenOSC/discussions).
+
 **Why are there so many releases?**
 Software development has changed a lot with AI tools: a fix or a new feature that used to take weeks can now be written and checked in hours. Automated tests catch a lot, but real devices, real signals and real users still find problems that no test finds. So OpenOSC is released as soon as a change has passed its checks. Each fix reaches your device quickly, and when something breaks, the cause is easy to find among the few changes since the previous version.
 
