@@ -20,6 +20,13 @@ Settings
 │   │   └── F4 hold ....................... [Cursor settings | Measurements | Acquisition |
 │   │                                        Record memory | Interleave CH1 (where available)]
 │   ├── Generator layout .................. order of the generator screen's blocks
+│   ├── Tooltips →
+│   │   ├── Usage tips .................... [Off | On]
+│   │   ├── Action unavailable ............ [Off | On]
+│   │   ├── Progress ...................... [Off | On]
+│   │   ├── Completions ................... [Off | On]
+│   │   ├── Advisory warnings ............. [Off | On]
+│   │   └── Critical alerts ............... always on
 │   └── Appearance →
 │       ├── Reload theme JSON ............. action
 │       └── Use built-in theme ............ action
@@ -44,7 +51,9 @@ Settings
     │   ├── Idle backlight ................ [Off | 5 | 10 | 15 | 20 | 25 %]
     │   ├── Auto power off ................ [Off | 15 | 30 | 60 min]
     │   ├── Power-off hold ................ [1 s | 1.5 s | 2 s]
-    │   └── Generator at startup .......... [Off | Restore last]
+    │   ├── Generator at startup .......... [Off | Restore last]
+    │   ├── Battery gain .................. −10.0 to +10.0 %, in 0.1 % steps
+    │   └── Battery offset ................ −250 to +250 mV, in 5 mV steps
     ├── Restore settings .................. action (asks first)
     └── Scope calibration →
         ├── Hardware zero (PWM) ........... action
@@ -113,7 +122,7 @@ Trigger panel
 
 ### Zoom & Pan (hold AUTO in Quick mode)
 
-In Y-T or Y-T+FFT with a captured record, ↑/↓ zoom the visible window and ←/→ pan. F4 returns to the previous control. Hold F2 to reset the view.
+In Y-T or Y-T+FFT with a captured record, ↑/↓ zoom the visible window and ←/→ pan. Zoom-out requires the full requested span to fit in the record. F4 returns to the previous control and keeps the adjusted view, with `ZOOM` or `PAN` shown on the plot. Hold F2 to reset the view.
 
 ### Analyze (F4, or MENU from the Cursor card)
 

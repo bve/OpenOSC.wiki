@@ -23,15 +23,19 @@ See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-sh
 
 In **HOLD**, use Scale to set the next V/div and time/div. A calibrated held trace is redrawn at the chosen scale with the same samples. If Normal or Single is in WAIT and still showing the previous trace, the Scale card shows the next settings in the title and the displayed scale below it.
 
+In RUN, if acquisition reuses the only record slot (for example, at 512K points on the ZT703S), panning applies to the next frame. In WAIT, panning a previous trace requires its record to still be available.
+
 ### Auto Setup
 
-In **Quick**, tap AUTO and release to start. In **Classic**, hold AUTO until the 2 s progress bar completes. Releasing during the progress bar cancels the hold action. While Auto Setup is running, a tap cancels it and restores the previous acquisition settings and any held record. Changing V/div or time/div from Scale also cancels Auto Setup, then applies the requested step.
+In **Quick**, tap AUTO and release to start. In **Classic**, hold AUTO until the 2 s progress bar completes. Releasing during the progress bar cancels the hold action. Successful Auto Setup resets zoom and pan. While Auto Setup is running, a tap cancels it and restores the previous acquisition settings, view and any held record. Changing V/div or time/div from Scale also cancels Auto Setup, then applies the requested step.
 
 ### Zoom & Pan
 
 With a captured record in **Y-T** or **Y-T+FFT**, hold AUTO in **Quick** mode to open **Zoom & Pan**. ↑/↓ change the size of the visible window around the reference point, and ←/→ move it according to **Pan direction**. The zoom factor can be below 1× (for example, `1/2x`). The acquisition timebase stays at its selected value.
 
 - **F4** returns to the previous control and keeps your work on the current view. **F1**, **F2** and **F3** select their respective controls. MENU opens the previous control's panel.
+- The plot continues to show `ZOOM` or `PAN` after you leave the Zoom & Pan controls while the view is adjusted.
+- A zoom-out step requires the full requested span to fit in the record. If a later capture is shorter than the active zoomed-out view, `ZOOM all` indicates that the whole record is visible.
 - **Hold F2** to apply your configured reset. The view returns to 1× at the selected time/div and the horizontal position returns to the trigger reference.
 - Zoom and pan changes made while stopped apply to the held record. RUN restores the working view from before HOLD. An explicit F2 reset also updates the working view.
 - X-Y, standalone FFT, Roll and the decoder table have their own controls.

@@ -13,7 +13,7 @@ DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resista
 | **F4** | V/Ω jack: DC mV → AC mV → Type K. mA jack: DC mA → AC mA |
 | **AUTO / RANGE** | Short press: manual range, then the next range. Hold 2 s: auto range |
 | **↑ / ↓** | Change the manual range |
-| **← / →** | Primary / statistics / trend view |
+| **← / →** | Primary / statistics / trend / analog dial view |
 | **HOLD** | Hold, according to the HOLD mode below |
 | **REL** | Use the current reading as the reference; press again to clear |
 | **MODE** | Tap to open the generator. Hold for 1 s to go to the oscilloscope |
@@ -40,7 +40,7 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - **MENU → Appearance → Preset**: **Custom** (your own look) or **Hybrid** (dark background, white scale, orange needle, amber digits). Choosing Hybrid keeps your Custom look, and choosing Custom brings it back; changing the look in Hybrid makes that your new Custom look. **Reset element** and **Reset all** confirm with a message.
 - With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
 - The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
-- Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S.
+- Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S. Analog dial labels sit clear of the arc and tick marks, including on wide Type K ranges.
 - Statistics: MIN, MAX, AVG; reset from the panel. Trend chart, drawn from the first reading.
 
 ## Type K temperature

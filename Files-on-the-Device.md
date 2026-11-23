@@ -34,6 +34,8 @@ The oscilloscope shortcuts are in `settings.json` under `scope.keys`:
 
 For a 10000:1 probe, the selected channel under `scope.channels` has `probe_numerator: 10000` and `probe_denominator: 1`. The working zoom in `theme.json` is stored as the ratio of `plot.zoom` to `plot.zoom_out`, and the horizontal position as `plot.pan_ppb`. View changes made only to a held record are temporary.
 
+The battery display correction is stored in `settings.json` as `power.battery_gain_permille` (−100 to 100) and `power.battery_offset_mv` (−250 to 250). Both default to 0. `display.tooltips_off` is a mask of the hidden tooltip categories. A value of 0, the default, shows all categories. The category switches are available in [[Settings Menu]].
+
 ## If the file system is damaged
 
 [[Recovery]] can check and repair FAT (**CHECK / REPAIR FAT**) and, as a last resort, format the storage (**FORMAT EXTERNAL DISK**, which deletes all files including your calibration files).

@@ -24,6 +24,13 @@ USB data is only supported in the 200/100 profile ([[Performance Profiles]]).
 **Why does USB disconnect when I switch between oscilloscope and multimeter?**
 The device changes its instrument profile and reconnects ([[USB and Remote Mode]]).
 
+<a name="battery-charging"></a>
+
+**Why does the battery indicator show CHG?**
+`CHG` appears while the firmware detects active charging from the board's status lines. The firmware samples a voltage, but it has no battery current reading to track how much charge has been added. During the constant-voltage phase, the cell can reach 4.20 V while it is still taking charge. A percentage calculated from that voltage alone can reach 100 % early. [Texas Instruments battery gauging overview](https://www.ti.com/lit/an/slua684/slua684.pdf)
+
+The **Battery gain** and **Battery offset** settings correct the displayed voltage and the estimate derived from it. A live voltage display during charging would require confirming that the voltage sampled by the firmware tracks the cell terminals while external power is connected. [Battery display settings](https://github.com/bve/OpenOSC/wiki/Settings-Menu#battery-display), [feature request #110](https://github.com/bve/OpenOSC/issues/110)
+
 **Can I edit settings on a computer?**
 Yes, they are JSON files in `/openosc/SETTINGS` and `/openosc/UI` ([[Files on the Device]]).
 
