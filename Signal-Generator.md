@@ -8,6 +8,7 @@ Six waveforms with digit-by-digit frequency entry. The generator keeps running i
 | **F2 Frequency** | Frequency editor |
 | **F3 Params** | Parameters panel: duty, level, presets, layout |
 | **F4 Output** / **HOLD** | Output on/off |
+| **MODE** | Tap or hold for 1 s to return to the oscilloscope. In the scope, hold MODE to return to the generator |
 
 On the generator screen, **←/→** step the frequency on the grid 1, 2 … 9 × 10ⁿ (… 900 Hz, 1 kHz, 2 kHz … 9 kHz, 10 kHz …). A step right and a step left return to the same value. A frequency off the grid moves to its nearest grid neighbour, and the top limit of the waveform is the last step. **↑/↓** change duty, level or amplitude, as labelled.
 

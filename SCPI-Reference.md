@@ -14,7 +14,7 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `*IDN?` | `OpenOSC,<profile>,<serial>,<version>`; the profile name is a compatibility alias |
 | `*CLS`, `SYST:ERR?`, `*ESR?`, `*STB?` | Status and error queue |
 | `*OPC?`, `*WAI` | Wait for multimeter commands and single captures |
-| `SYST:MODE SCOPe\|DMM\|GENerator` | Same as the MODE key |
+| `SYST:MODE SCOPe\|DMM\|GENerator` | Select the Oscilloscope, Multimeter or Generator screen directly |
 | `SYST:REM ON\|OFF` | Remote mode |
 | `SYST:CLOC:MODE 200\|280\|360` | [[Performance Profiles]] |
 | `SYST:REC` | Restart into [[Recovery]] |

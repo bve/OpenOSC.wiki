@@ -90,6 +90,7 @@ Channel panel
 ├── Scale / div ........................... 20 mV … 10 V
 ├── Analog zero ........................... position, 0–160
 ├── Invert ................................ [Off | On]
+├── Trace brightness ...................... [10–100%]
 ├── Density ............................... [Off | Colors | Mono]
 └── Density color ......................... [Channel | color swatches]
 ```
@@ -132,6 +133,7 @@ Analyze
 │       │   ├── CHn digital gain .......... [1% | 25% | 50% | 75% | 100% … 6400%]
 │       │   ├── CHn digital offset ........ number
 │       │   ├── Grid ...................... [Full | Major | Axes | None]
+│       │   ├── Grid brightness ........... [0–100%]
 │       │   └── MATH ...................... [Off | CH1+CH2 | CH1-CH2]
 │       ├── Capture rendering
 │       │   ├── Samples ................... [Peak | HD mean | Auto (HD/Peak)]

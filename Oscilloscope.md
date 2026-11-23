@@ -15,6 +15,8 @@ Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal an
 | **HOLD** | Run / Stop | Save a screenshot |
 | **AUTO** | **Quick** (default): start Auto Setup. **Classic:** reset pan. In either mode a tap cancels Auto Setup while it is running | **Quick:** open Zoom & Pan. **Classic:** start Auto Setup. Hold until the 2 s progress bar completes |
 
+Hold **MODE** for 1 s to open the generator. Hold it again to return to the scope. See [[Controls]] for the full MODE cycle.
+
 See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-shortcuts) for the AUTO, F2 and F4 settings. The trigger source is selected in the Trigger panel. If you change trigger mode while stopped, it takes effect on the next RUN and the held record stays on screen.
 
 **Pan direction** in **Settings → Display** chooses whether ←/→ move the view or the waveform. Pan steps are one division or one pixel, according to the selected step size. A held key doubles the pan step every eight repeats, up to 8×.
@@ -36,13 +38,17 @@ With a captured record in **Y-T** or **Y-T+FFT**, hold AUTO in **Quick** mode to
 
 ## Channel panel (MENU)
 
-Select Scale or Position, then press MENU to open the channel panel. Each channel has enable, DC/AC coupling, V/div, analog zero, inversion, probe and density settings. **Hold F1** to open the probe picker directly.
+Select Scale or Position, then press MENU to open the channel panel. Each channel has enable, DC/AC coupling, V/div, analog zero, inversion, trace brightness, probe and density settings. **Hold F1** to open the probe picker directly.
 
 The probe ratios are **1:1, 10:1, 50:1, 100:1, 500:1, 1000:1 and 10000:1**. The Position card abbreviates the last one as **X10K**. The factor scales V/div, trigger levels, measurements and cursors. The hardware input limits still apply.
+
+**Trace brightness** is adjustable from 10–100% for each channel. Use **Analyze → Display → View → Grid brightness** to adjust the grid from 0–100%. Both controls step by 10% and default to 100%. Trace brightness also applies to Density, Glow, Persistence, Peak Hold and the XY trace (CH1). Channel labels and trigger markers keep their contrast.
 
 ## Trigger
 
 Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, plus **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger position (pre/post-trigger) is adjustable. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** (or holding F3) on a signal centred on zero gives exactly 0 V.
+
+From 0.21.4, reaching either trigger level limit pulses the level arrow at the right edge for 0.5 s. A small warning triangle stays next to it until you move away from the limit. A fresh press against the limit repeats the pulse. The Trigger panel's **Level** row shows `(min)` or `(max)` at the corresponding limit.
 
 **Center trigger** (trigger panel, or **Analyze → Display → View**) puts the trigger mark in the middle of the grid, clears the pan and sets Pretrigger to 50 %. In HOLD the held record is centred, and the next capture uses the new Pretrigger. **Horizontal position** in View counts whole thousandths of the record: ←/→ step by 1, ↑/↓ by 25, and holding ←/→ speeds up to 25.
 

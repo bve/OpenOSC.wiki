@@ -48,7 +48,7 @@ These choices work with either soft-key layout and are saved in the device setti
 | Performance → Record memory | Total record points of the enabled channels |
 | Performance → Restart device | Restart |
 | Power → Backlight timeout, Idle backlight | Dim the screen when idle |
-| Power → Auto power off | Switch off after a period without use |
+| Power → Auto power off | Switch off after 15, 30 or 60 min of inactivity. An active USB host, generator output or recording keeps the device on. Charging from a supply without a data host allows the timer to run |
 | Power → Power-off hold | How long to hold REL/Power to switch off: 1 s, 1.5 s or 2 s (default) |
 | Power → Generator at startup | Off, or restore the last output state |
 | Restore settings | Back to default settings (asks first) |

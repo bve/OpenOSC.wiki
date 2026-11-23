@@ -4,7 +4,7 @@ The same keys work the same way on every screen. Each screen gives F1–F4 its o
 
 | Key | Short press | Hold |
 | --- | --- | --- |
-| **MODE** | Next screen: Oscilloscope → Multimeter → Generator. Closes an open panel | — |
+| **MODE** | Oscilloscope → Multimeter → Generator → Oscilloscope. Closes an open panel | Hold for 1 s to switch between Oscilloscope and Generator. From Multimeter, go to Oscilloscope |
 | **MENU** | Opens the panel of the current screen; in a panel or menu, takes the selected row | 1 s: **Settings** |
 | **HOLD / SAVE** | Oscilloscope: Run/Stop. Multimeter: HOLD. Generator: output on/off | 1 s: screenshot of the screen |
 | **AUTO / RANGE** | Oscilloscope Quick: Auto Setup or cancel. Classic: reset pan or cancel. Multimeter: manual range / next range | 2 s: oscilloscope Quick opens Zoom & Pan; Classic starts Auto Setup. Multimeter: auto range |
@@ -12,7 +12,7 @@ The same keys work the same way on every screen. Each screen gives F1–F4 its o
 | **F1–F4** | Screen-specific, see each instrument page | Oscilloscope: F1 opens Probe; F2 resets the view; F3 sets trigger level to 50%; F4 opens a configurable panel. See [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys) |
 | **Arrows** | Change the selected parameter; in panels, move between rows | Repeat (after 0.4 s, every 80 ms) |
 
-A hold never also triggers the short-press action. Keys held while the device starts must be released first.
+A hold never also triggers the short-press action. Keys held while the device starts must be released first. The MODE shortcut is available from OpenOSC 0.21.4 and uses the same panel-closing behavior as a tap. USB Remote locks MODE.
 
 ## Panels and menus
 

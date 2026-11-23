@@ -16,6 +16,7 @@ DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resista
 | **← / →** | Primary / statistics / trend view |
 | **HOLD** | Hold, according to the HOLD mode below |
 | **REL** | Use the current reading as the reference; press again to clear |
+| **MODE** | Tap to open the generator. Hold for 1 s to go to the oscilloscope |
 | **MENU** | Panel: range, display, statistics, HOLD, relative, CSV logging, serial output, layout and colors |
 
 Each key press sends exactly one command to the meter; the function shown is always the one the meter reports. In diode and continuity, AUTO/RANGE is ignored (no ranges). Diode mode has no beep; a mod of the multimeter chip can add it ([[Diode Beep|Mod-Diode-Beep]]).
