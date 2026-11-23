@@ -32,7 +32,7 @@ OpenOSC 0.21.0 redesigns the [oscilloscope controls](https://github.com/bve/Open
 - [[Screenshots and Captures]]: BMP screenshots, RAW/CSV waveforms, meter logs
 - [[Files on the Device]]: the `/openosc` folder
 - [[Performance Profiles]]: 200/100, 280/140 and 360/90
-- [[Hardware Mods]]: a larger NOR flash, the beep in diode mode, a faster multimeter, a 4.2 V charger, an FPGA with a fast ADC
+- [[Hardware Mods]]: a larger NOR flash, the beep in diode mode, a 4.2 V charger, an FPGA with a fast ADC
 
 ## PC connection
 
