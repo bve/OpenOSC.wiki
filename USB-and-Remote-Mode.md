@@ -20,8 +20,9 @@ Current operating systems need no driver for the serial port; USBTMC uses your V
 
 ## Web control panel
 
-Fyfar built OpenOSC Panel to control the oscilloscope, multimeter, signal generator and Bode analyzer
-from a browser over USB using Web Serial. [Open the web app](https://fyfar.github.io/openosc-panel/) ·
+[Fyfar](https://github.com/Fyfar) built OpenOSC Panel to control the oscilloscope, multimeter, signal
+generator and Bode analyzer from a browser over USB using Web Serial.
+[Open the web app](https://fyfar.github.io/openosc-panel/) ·
 [OpenOSC Panel repository](https://github.com/Fyfar/openosc-panel)
 
 ## Two command profiles
