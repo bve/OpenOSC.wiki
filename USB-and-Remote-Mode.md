@@ -18,6 +18,12 @@ Current operating systems need no driver for the serial port; USBTMC uses your V
 - The SCPI `MMEM` commands can list, download and delete finished data files from the running application. [SCPI file commands](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#files-and-idle-settings)
 - For access to the whole drive, including settings and update files, open [[Recovery]].
 
+## Web control panel
+
+Fyfar built OpenOSC Panel to control the oscilloscope, multimeter, signal generator and Bode analyzer
+from a browser over USB using Web Serial. [Open the web app](https://fyfar.github.io/openosc-panel/) ·
+[OpenOSC Panel repository](https://github.com/Fyfar/openosc-panel)
+
 ## Two command profiles
 
 The instrument identity follows the active screen:
