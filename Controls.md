@@ -8,8 +8,8 @@ The same keys work the same way on every screen. Each screen gives F1–F4 its o
 | **MENU** | Opens the panel of the current screen; in a panel or menu, takes the selected row | 1 s: **Settings** |
 | **HOLD / SAVE** | Oscilloscope: Run/Stop. Multimeter: HOLD. Generator: output on/off | 1 s: screenshot of the screen |
 | **AUTO / RANGE** | Oscilloscope Quick: Auto Setup or cancel. Classic: reset pan or cancel. Multimeter: manual range / next range | 2 s: oscilloscope Quick opens Zoom & Pan; Classic starts Auto Setup. Multimeter: auto range |
-| **REL / Power** | Multimeter: relative measurement on/off | From 0.5 s a "Hold to power off" bar; after the **Power-off hold** time (1, 1.5 or 2 s, default 2 s) the device switches off and saves the settings. Release earlier to cancel |
-| **F1–F4** | Screen-specific, see each instrument page | Oscilloscope: F1 opens Probe; F2 resets the view; F3 sets trigger level to 50%; F4 opens a configurable panel. See [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys) |
+| **REL / Power** | Oscilloscope changes the measurements page. Multimeter toggles relative measurement | The "Hold to power off" bar starts at 0.5 s. The device switches off and saves settings at the configured hold time (1, 1.5 or 2 s, default 2 s). Release earlier to cancel |
+| **F1–F4** | Screen-specific, see each instrument page | In the oscilloscope, F1 opens Probe, F2 resets the view, F3 sets pretrigger to 50% and centres the trigger level on the signal, and F4 opens a configurable panel. [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys) |
 | **Arrows** | Change the selected parameter; in panels, move between rows | Repeat (after 0.4 s, every 80 ms) |
 
 A hold never also triggers the short-press action. Keys held while the device starts must be released first. The MODE shortcut is available from OpenOSC 0.21.4 and uses the same panel-closing behavior as a tap. USB Remote locks MODE.
@@ -20,14 +20,15 @@ The instrument panels (MENU on a screen) and **Settings** (hold MENU) work the s
 
 | You are on | Keys |
 | --- | --- |
-| The rows | ↑/↓ select a row. **MENU** opens a list, flips a switch, starts editing a number, runs an action or opens a sub-page. → opens a sub-page. **F4** or ← goes back (closes the panel at the top level) |
+| The rows | ↑/↓ select a row. **MENU** opens a list, flips a switch, starts editing a number, runs an action or opens a sub-page. → also opens a sub-page, selects the next choice or flips a switch. Choices and switches take one step per press. **F4** or ← goes back one level |
 | An open list | ↑/↓ choose (the current value is marked with `<`). **MENU** takes it. **F4** or ← closes without a change |
 | A number being edited | ←/→ (and ↑/↓) step the value. **MENU** keeps it. **F4** restores the value it had before you started |
 
 **When a change takes effect:**
 
 - **Oscilloscope and generator panels:** field by field. A list choice or a switch applies at once; a number applies when you press MENU. Stepping a number does not restart the capture or the generator.
-- **Multimeter panel and Settings:** every change applies at once.
+- **Multimeter panel:** changes apply at once.
+- **Settings:** choices apply when selected, and numbers are kept with MENU. **Brightness** previews as you step. F4 restores the original value.
 - Settings and the theme are written to the storage when you switch the device off, restart it or enter Recovery. A battery pull, a crash or a reset loses the changes made since then.
 - If the device refuses a change (for example, switching off the last enabled channel), the row shows the value actually in use and a message explains why.
 

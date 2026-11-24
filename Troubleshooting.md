@@ -20,9 +20,11 @@ The storage appears as a USB drive in [[Recovery]]. The running firmware appears
 - Connect directly to a computer port.
 - After switching between oscilloscope and multimeter, reopen the connection.
 
-## AUTO and F3 behave differently after updating to 0.21.0
+## AUTO, F3 and F4 after an update
 
-A tap of AUTO starts Auto Setup by default. To return to the previous tap-to-reset and hold-to-auto behavior, choose **Classic** under **Settings → Display → Scope shortcuts**. The first F3 press selects the Trigger card; press it again to cycle the trigger mode. See [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys) for the full controls.
+- A tap of AUTO starts Auto Setup by default. Choose **Classic** under **Settings → Display → Scope shortcuts** for tap-to-reset and hold-to-auto.
+- From 0.21.7, ←/→ on the Trigger card change how much history is captured before the trigger. For panning an existing record, use **F2 Position**. [Trigger controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger)
+- After using **Back** from the **F4 hold** cursor shortcut, use the arrows to move the selected cursor. Tap F4 to select the next enabled line. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
 ## Settings were lost after a reset
 

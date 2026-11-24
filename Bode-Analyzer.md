@@ -27,10 +27,12 @@ CH1 is the live reference, so any change of the generator level with frequency d
 | **Custom low code**, **Custom high code** | ZT703S, Custom: DAC codes 0–4095, low below high. ←/→ step by 1, ↑/↓ by 100 |
 | **Run sweep** | Starts the sweep |
 | **Show plot** | Back to the plot |
-| **Results** | Peak, both −3 dB points, bandwidth, gain and phase margins |
+| **Results** | Peak or notch, the available −3 dB crossings, bandwidth, gain and phase margins |
 | **Save CSV** | Saves the sweep |
 
 At low frequencies one capture can take several seconds.
+
+From 0.21.7, confirmed setup values are saved with the device settings at an orderly power-off, restart or Recovery entry. You can set up the next sweep and switch off without running it first. If a drive or profile lowers the generator limit, frequencies above it are limited at run time. The saved choices are available again when the generator can reach them.
 
 If the generator stops with a DAC underrun during a sweep, Bode discards the interrupted average and measures the same frequency again after the settle time. A second underrun at the same frequency ends the sweep; the points measured so far stay in the plot, the table and the CSV.
 
@@ -49,7 +51,7 @@ On the ZT706S, set the amplitude on the generator screen before the sweep.
 | Key | Action |
 | --- | --- |
 | **F1** | Start or stop the sweep |
-| **F2** | Setup; **Back** returns to the result |
+| **F2** | Open Setup once the sweep ends or stops. **Back** returns to the result |
 | **F3** | Cycle the views: both plots, gain at full height, phase at full height, the table. From Results, back to the plot |
 | **F4** | Close the Bode analyzer |
 | **MENU** | Switch the active cursor, A or B |
@@ -66,7 +68,9 @@ The gain and phase scales each fit the measured values, so the curves use the fu
 - The table lists each point by number with its frequency, gain and phase, and below it the signal level and input range of each channel at the active point.
 - *part avg* marks a point with fewer good frames than **Averages** asked for.
 - *low CH2* marks a point where CH2 was too small and the gain is an estimate.
-- **Results** shows the peak, both −3 dB points relative to the peak, the bandwidth between them, and the gain and phase margins with their crossover frequencies. Crossings are interpolated on a log frequency scale between good points. The gain margin uses the −180° phase crossing, the phase margin the 0 dB gain crossing; with several crossings the smallest margin is shown.
+- For a band-pass response, **f1** and **f2** are the −3 dB crossings around the peak. For a notch, each cutoff is 3 dB below the passband level on its side of the notch. When both cutoffs are available, **fc** labels the measured peak or notch. Labels appear where they fit on the plot.
+- **Results** lists the available cutoffs and shows bandwidth when both are in the sweep. Crossings are interpolated on a log frequency scale between valid points.
+- Gain margin uses the −180° phase crossing. Phase margin uses the 0 dB gain crossing. With several crossings, the smallest margin is shown.
 
 ## CSV files
 

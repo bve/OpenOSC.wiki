@@ -9,17 +9,18 @@ Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal an
 | --- | --- | --- |
 | **F1 Scale** | Select Scale. ↑/↓ change V/div, ←/→ change time/div. Press F1 again to switch between enabled channels | Open **Probe** for the selected Scale channel |
 | **F2 Position** | Select Position. ↑/↓ move the selected channel's zero, ←/→ pan. Press F2 again to switch between enabled channels | **Home view** by default: center both channel zero levels and reset zoom and pan. Can be set to **Reset zoom & pan** to keep the channel zero positions |
-| **F3 Trigger** | Select Trigger. Press F3 again to cycle **Auto → Normal → Single**. ↑/↓ adjust the trigger level; hold an arrow to step faster, up to 8× | Set the level halfway between the measured low and high of the trigger source |
-| **F4 Analyze / Cursor** | Open **Analyze**. If cursors are enabled, select a cursor or step to the next one. Use the arrows to move it and MENU to open Analyze | Open the configured panel, **Cursor settings** by default |
+| **F3 Trigger** | Select Trigger. Press F3 again to cycle **Auto → Normal → Single**. ↑/↓ adjust the level and ←/→ adjust pretrigger | Set pretrigger to 50% and set the level to the signal midpoint when a completed capture is available |
+| **F4 Analyze / Cursor** | Open **Analyze** when cursors are off. With cursors enabled, select a cursor or step to the next one | Open the configured panel, **Cursor settings** by default |
 | **MENU** | Open the panel for the selected control: Channel from Scale or Position, Trigger from Trigger, Analyze from Cursor | Settings |
 | **HOLD** | Run / Stop | Save a screenshot |
 | **AUTO** | **Quick** (default): start Auto Setup. **Classic:** reset pan. In either mode a tap cancels Auto Setup while it is running | **Quick:** open Zoom & Pan. **Classic:** start Auto Setup. Hold until the 2 s progress bar completes |
+| **REL** | Cycle the available footer pages | Power off |
 
 Hold **MODE** for 1 s to open the generator. Hold it again to return to the scope. See [[Controls]] for the full MODE cycle.
 
 See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-shortcuts) for the AUTO, F2 and F4 settings. The trigger source is selected in the Trigger panel. If you change trigger mode while stopped, it takes effect on the next RUN and the held record stays on screen.
 
-**Pan direction** in **Settings → Display** chooses whether ←/→ move the view or the waveform. Pan steps are one division or one pixel, according to the selected step size. A held key doubles the pan step every eight repeats, up to 8×.
+**Pan direction** in **Settings → Display** chooses whether ←/→ move the view or the waveform in time views. In Position and Zoom & Pan, a tap moves the visible window by one division. A held key doubles the step every eight repeats, up to 8×.
 
 In **HOLD**, use Scale to set the next V/div and time/div. A calibrated held trace is redrawn at the chosen scale with the same samples. If Normal or Single is in WAIT and still showing the previous trace, the Scale card shows the next settings in the title and the displayed scale below it.
 
@@ -50,14 +51,24 @@ The probe ratios are **1:1, 10:1, 50:1, 100:1, 500:1, 1000:1 and 10000:1**. The 
 
 ## Trigger
 
-Source, edge, level and mode **Auto / Normal / Single** in the trigger panel, plus **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger position (pre/post-trigger) is adjustable. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** (or holding F3) on a signal centred on zero gives exactly 0 V.
+With Trigger selected, press **MENU** to choose the source, edge, level and mode (**Auto / Normal / Single**) or change **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** on a signal centred on zero gives exactly 0 V. Hold ↑ or ↓ on the Trigger card to accelerate the level step up to 8×.
+
+**Pretrigger** is the percentage of the record captured before the trigger. With the Trigger card selected, ←/→ change it by one percentage point per press and five per held repeat, within 0–100%. Right reserves more samples before the trigger in either **Pan direction** setting. In HOLD or after a completed Single, the new value applies to the next acquisition. Roll has its own continuous capture.
 
 From 0.21.4, reaching either trigger level limit pulses the level arrow at the right edge for 0.5 s. A small warning triangle stays next to it until you move away from the limit. A fresh press against the limit repeats the pulse. The Trigger panel's **Level** row shows `(min)` or `(max)` at the corresponding limit.
 
-**Center trigger** (trigger panel, or **Analyze → Display → View**) puts the trigger mark in the middle of the grid, clears the pan and sets Pretrigger to 50 %. In HOLD the held record is centred, and the next capture uses the new Pretrigger. **Horizontal position** in View counts whole thousandths of the record: ←/→ step by 1, ↑/↓ by 25, and holding ←/→ speeds up to 25.
+**Center trigger** (trigger panel, or **Analyze → Display → View**) puts the trigger mark in the middle of the grid, clears the pan and sets Pretrigger to 50%. In HOLD it centres the displayed record and prepares the next capture. To adjust the pan numerically, use **Horizontal position** in View. The value is in thousandths of the record, from −1000 to +1000. ←/→ step by 1, ↑/↓ by 25, and holding ←/→ speeds up to 25.
 
 - **Between samples.** When the trace is drawn between samples (Y-T or Y-T+FFT, zoomed in), it is placed where the drawn curve crosses the trigger level, between two samples. Fast signals such as 20 MHz at 100 MS/s then stay still from frame to frame. The samples and the exported data are unchanged.
 - **Auto on a flat signal.** Auto accepts an edge only close to the real trigger event. A noise crossing far from it leaves the frame free-running, so a flat trace stays still.
+
+## Cursors
+
+1. Hold **F4** with the default **Cursor settings** shortcut. Select the channel and enable **Time cursors**, **Voltage cursors** or both.
+2. Press **F4** for **Back**. The Cursor card opens on **Time A**, or **Level a** when only voltage cursors are on.
+3. Use ←/→ to move time or frequency cursors and ↑/↓ to move level cursors. Tap **F4** to select the next enabled line. **MENU** opens Analyze.
+
+Standalone FFT labels the first frequency cursor **Freq A**.
 
 ## Analyze (F4)
 
@@ -88,7 +99,7 @@ When F4 shows **Cursor**, press MENU from the Cursor card to open Analyze.
 
 ## Readouts
 
-The footer shows two measurements per channel (by default frequency and Vpp); with one channel on, its readouts fill both panels. Each value keeps its place, and the unit prefix changes only after a clear change of the value.
+The footer shows two measurements per channel by default, frequency and Vpp. With two channels on, tap **REL** to reach readouts 3–4 if configured. With one channel on, it can show all four readouts on one page. Each value keeps its place, and the unit prefix changes only after a clear change of the value.
 
 - **FC** is the live hardware frequency counter. It keeps updating in HOLD. `FCf` means the count was filtered (bounce or narrow pulses removed); `FC?` means the count is not confirmed.
 - **f~ / T~** are estimated from the spectrum of the record when there are fewer than eight points per period.
@@ -108,7 +119,9 @@ The number of digits follows the averaging, up to 7 digits.
 
 ## Roll mode and record depth
 
-Timebases of 200 ms/div and slower run in continuous **Roll** mode. Record memory is set in **Settings → Device → Performance → Record memory**. A record always fills the selected depth; a bar at the top shows where the visible part lies.
+With **Rolling → Auto** in Acquisition and **Auto** trigger selected, timebases of 200 ms/div and slower run in continuous **Roll** mode. The newest samples fill the rightmost part of the plot. Completed columns keep their samples as the trace scrolls.
+
+Set the record memory budget in **Settings → Device → Performance → Record memory**. The overview bar in the top row shows which part of the record is visible.
 
 ## Performance profile
 

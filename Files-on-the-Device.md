@@ -11,6 +11,7 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips:
 | `CAPTURES/` | `CAPnnnnn.RAW` / `.CSV` waveforms |
 | `LOGS/` | `DMMnnnnn.CSV` multimeter logs |
 | `DECODE/` | `DECnnnnn.CSV` decoded events |
+| `FRA/` | `FRAnnnnn.CSV` Bode sweeps |
 | `BACKUP/` | The boot block backup made in Recovery |
 
 ## Editing JSON files
@@ -33,6 +34,8 @@ The oscilloscope shortcuts are in `settings.json` under `scope.keys`:
 | `f4_hold` | `cursor_settings`, `measurements`, `acquisition`, `record_memory`, `interleave_ch1` where available |
 
 For a 10000:1 probe, the selected channel under `scope.channels` has `probe_numerator: 10000` and `probe_denominator: 1`. The working zoom in `theme.json` is stored as the ratio of `plot.zoom` to `plot.zoom_out`, and the horizontal position as `plot.pan_ppb`. View changes made only to a held record are temporary.
+
+From 0.21.7, a customized Bode setup is stored under `scope.bode` in `settings.json`. Frequency choices are in Hz, with `"limit"` for the generator's current limit. With no Bode section, OpenOSC uses the default sweep setup. [[Bode Analyzer]]
 
 The battery display correction is stored in `settings.json` as `power.battery_gain_permille` (−100 to 100) and `power.battery_offset_mv` (−250 to 250). Both default to 0. `display.tooltips_off` is a mask of the hidden tooltip categories. A value of 0, the default, shows all categories. The category switches are available in [[Settings Menu]].
 

@@ -106,7 +106,7 @@ Channel panel
 
 ### Trigger panel (F3, then MENU)
 
-The first F3 press selects Trigger. Further presses cycle Auto, Normal and Single. Holding F3 sets the level to 50%.
+The first F3 press selects Trigger. Further presses cycle Auto, Normal and Single. On the Trigger card, ↑/↓ adjust the level and ←/→ adjust pretrigger. Holding F3 sets pretrigger to 50% and sets the level to the signal midpoint if a completed capture is available.
 
 ```
 Trigger panel
@@ -135,7 +135,7 @@ Analyze
 │       │   ├── View ...................... [Y-T | X-Y | FFT | Y-T+FFT]
 │       │   ├── Channel ................... [CH1 | CH2]
 │       │   ├── Zoom ...................... [1x | 2x | 4x … 256x]; Zoom & Pan can also show factors below 1x
-│       │   ├── Horizontal position ....... 0–1000 of the record (←/→ 1, ↑/↓ 25)
+│       │   ├── Horizontal position ....... −1000 to +1000 thousandths of the record (←/→ 1, ↑/↓ 25)
 │       │   ├── Center trigger ............ action
 │       │   ├── CHn visible ............... [Off | On]
 │       │   ├── CHn invert ................ [Off | On]
@@ -200,6 +200,8 @@ Analyze
 ├── Trigger 50% ........................... action
 └── Bode (FRA) → .......................... see [[Bode Analyzer]]
 ```
+
+With the default shortcut, hold **F4** to open the Cursors section directly. Press **Back** to return to the Cursor card with Time A selected, or Level a if only voltage cursors are on. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
 ### Decoder (Analyze → Decoder)
 

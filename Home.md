@@ -16,6 +16,8 @@ New here? Read these in order.
 
 OpenOSC 0.21.0 redesigns the [oscilloscope controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys). See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-shortcuts) to choose how AUTO and the F2/F4 holds work.
 
+In 0.21.7, the Trigger card's left and right arrows adjust pretrigger, and Back from the F4 cursor shortcut selects the first enabled cursor. [Trigger controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger) · [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
+
 ## Instruments
 
 - [[Oscilloscope]]: channels, timebase, trigger, measurements, cursors, FFT, XY

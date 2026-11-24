@@ -1,4 +1,4 @@
-Hold **MENU** for 1 s to open Settings. Navigation is the same as in every panel ([[Controls]]); every change applies at once. Settings are saved when you switch the device off, restart it or enter Recovery; while changes wait to be saved, the status line of Settings shows *Saved at power-off*, or the problem if the storage is missing, full or faulty.
+Hold **MENU** for 1 s to open Settings. Choices apply when selected. Press **MENU** to keep a numeric edit or **F4** to cancel it. Settings are saved when you switch the device off, restart it or enter Recovery. While changes wait to be saved, the status line shows *Saved at power-off* or explains a storage problem. [[Controls]]
 
 ## Display
 
@@ -25,7 +25,7 @@ These choices work with either soft-key layout and are saved in the device setti
 | F2 hold | **Home view**: center both channels and reset zoom and pan | **Reset zoom & pan**: keep the channel zero positions |
 | F4 hold | **Cursor settings** | **Measurements**, **Acquisition**, **Record memory** or **Interleave CH1** where available |
 
-**Acquisition** opens the timebase and sample rate controls. See [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys) for the full shortcuts.
+**Acquisition** opens the timebase and sample rate controls. With **Cursor settings**, pressing **Back** returns to the oscilloscope with the first enabled cursor selected. [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys)
 
 ### Tooltips
 

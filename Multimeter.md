@@ -41,6 +41,7 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
 - The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
 - Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S. Analog dial labels sit clear of the arc and tick marks, including on wide Type K ranges.
+- In diode test, the dial and bar use a 0–3.3 V scale on both models from 0.21.6. The scale appears on the first reading or `OL`.
 - Statistics: MIN, MAX, AVG; reset from the panel. Trend chart, drawn from the first reading.
 
 ## Type K temperature
