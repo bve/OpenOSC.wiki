@@ -20,6 +20,8 @@ In 0.21.7, the Trigger card's left and right arrows adjust pretrigger, and Back 
 
 [OpenOSC 0.21.10](https://github.com/bve/OpenOSC/releases/tag/v0.21.10) adds a [DC charge counter](https://github.com/bve/OpenOSC/wiki/Multimeter#dc-charge-counter), [uptime in Settings](https://github.com/bve/OpenOSC/wiki/Settings-Menu#uptime), and a [scope memory label](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth) that marks captures shorter than their budget. See the [desktop SCPI reference](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#desktop-waveforms-and-measurements) for waveform, measurement, and file commands added in 0.21.9.
 
+[OpenOSC 0.21.11](https://github.com/bve/OpenOSC/releases/tag/v0.21.11) adds range labels to the [multimeter bar graph](https://github.com/bve/OpenOSC/wiki/Multimeter), keeps the [record memory label](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth) at a fixed font size, and clarifies [Bode cutoff and notch markers](https://github.com/bve/OpenOSC/wiki/Bode-Analyzer#table-and-results).
+
 ## Instruments
 
 - [[Oscilloscope]]: channels, timebase, trigger, measurements, cursors, FFT, XY

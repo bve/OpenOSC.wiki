@@ -40,9 +40,12 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - **MENU → Appearance → Preset**: **Custom** (your own look) or **Hybrid** (dark background, white scale, orange needle, amber digits). Choosing Hybrid keeps your Custom look, and choosing Custom brings it back; changing the look in Hybrid makes that your new Custom look. **Reset element** and **Reset all** confirm with a message.
 - With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
 - The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
-- Bar graph and dial scaled to the meter: 25,000 counts on ZT703S, 66,000 on ZT706S. Analog dial labels sit clear of the arc and tick marks, including on wide Type K ranges.
+- From 0.21.11, the digital bar graph labels follow the active measurement range and show its unit. For example, the 2.5 V range is labeled from 0 to 2.5 V in 0.5 V steps. The bar fill and the labels use the same scale.
+- Analog dial labels use the reading's unit and sit clear of the arc and tick marks, including on wide Type K ranges.
 - In diode test, the dial and bar use a 0–3.3 V scale on both models from 0.21.6. The scale appears on the first reading or `OL`.
 - Statistics: MIN, MAX, AVG; reset from the panel. Trend chart, drawn from the first reading.
+
+![Digital multimeter bar graph with 0.5 V divisions on the 2.5 V range](https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/multimeter-range.png)
 
 ## DC charge counter
 

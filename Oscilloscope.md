@@ -128,7 +128,7 @@ Set the budget with **Analyze → Acquisition → Record memory** or **Settings 
 - **Longer record** (default) captures a longer time span at the selected time/div so you can pan farther. A longer capture takes more time to complete.
 - **Higher sample rate** uses the extra memory to increase sample rate where possible, up to the hardware limit.
 
-The status bar shows the displayed capture's budget. A label such as `<512K` means the record used fewer points than the 512K budget. At fast timebases, the capture plan can reserve some memory for DMA. **Analyze → Acquisition → Captured** shows the exact sample count per channel and the number of channels. **Sample rate** shows the rate of that capture. Roll and imported records show their stored length in the status bar.
+The status bar shows the displayed capture's budget. A label such as `<512K` means the record used fewer points than the 512K budget. From 0.21.11, the label keeps the same font size when the prefix appears or disappears. At fast timebases, the capture plan can reserve some memory for DMA. **Analyze → Acquisition → Captured** shows the exact sample count per channel and the number of channels. **Sample rate** shows the rate of that capture. Roll and imported records show their stored length in the status bar.
 
 The strip beside the label shows the portion of the record on screen and the trigger position. In HOLD, the label and strip follow the held record even if you change the budget for the next acquisition.
 

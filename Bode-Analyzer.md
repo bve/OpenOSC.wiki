@@ -1,6 +1,8 @@
 The Bode analyzer measures the frequency response of a circuit on the device: gain and phase against frequency, without a computer. It drives the circuit with the built-in generator and compares CH2 (the circuit output) with CH1 (its input). It works on the ZT703S and the ZT706S; on the ZT706S it has not been tested on a device yet.
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/bode/sweep.png" width="400" alt="Bode plot of an RC filter: gain in dB above, phase in degrees below, 100 Hz to 200 kHz, cursors A and B">
+<img src="https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/bode.png" width="400" alt="Bode plot of a twin-T notch with f1 and f2 cutoffs and an f0 marker beneath the notch and on the phase plot">
+
+Recorded twin-T sweep replayed in the current interface.
 
 ## Connecting
 
@@ -67,9 +69,13 @@ The gain and phase scales each fit the measured values, so the curves use the fu
 
 - The table lists each point by number with its frequency, gain and phase, and below it the signal level and input range of each channel at the active point.
 - *part avg* marks a point with fewer good frames than **Averages** asked for.
-- *low CH2* marks a point where CH2 was too small and the gain is an estimate.
-- For a band-pass response, **f1** and **f2** are the −3 dB crossings around the peak. For a notch, each cutoff is 3 dB below the passband level on its side of the notch. When both cutoffs are available, **fc** labels the measured peak or notch. Labels appear where they fit on the plot.
-- **Results** lists the available cutoffs and shows bandwidth when both are in the sweep. Crossings are interpolated on a log frequency scale between valid points.
+- *low CH2* marks a point where the response was too small to report phase. The gain is an estimate and the phase cell shows `--`.
+- In 0.21.11 and later, **fc** labels the single −3 dB corner of a low-pass or high-pass response when the other side has a continuous passband through the end of the sweep. A gap or a falling second flank can leave a single bound labeled **f1** or **f2**.
+- For band-pass and notch responses, **f1** is the lower cutoff and **f2** the upper cutoff. Band-pass cutoffs are 3 dB below the peak. Notch cutoffs are 3 dB below the passband on each side. When both bounds are available, **f0** marks the measured peak or minimum.
+- The notch's **f0** label sits below its minimum. A dotted **f0** guide on the phase pane marks the frequency of a notch when the response is too small there and reliable phase samples show a jump on either side. The trace and the table leave the unavailable phase blank. The table can show **f0 low CH2** together.
+- **Results** lists the available cutoffs and shows bandwidth when both are in the sweep. Cutoff frequencies are interpolated on a log frequency scale between valid points.
+
+<img src="https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/bode-notch-table.png" width="400" alt="Bode table with f0 low CH2 and a missing phase value at the notch">
 - Gain margin uses the −180° phase crossing. Phase margin uses the 0 dB gain crossing. With several crossings, the smallest margin is shown.
 
 ## CSV files
