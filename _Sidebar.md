@@ -24,7 +24,6 @@
 **Hardware Mods**
 - [[Overview|Hardware Mods]]
 - [[Larger NOR Flash|Mod-Larger-NOR-Flash]]
-- [[Diode Beep|Mod-Diode-Beep]]
 - [[4.2 V Charger|Mod-Battery-Charger]]
 - [[FPGA and Fast ADC|Mod-FPGA-and-Fast-ADC]]
 
