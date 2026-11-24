@@ -25,6 +25,8 @@ On the generator screen, **←/→** step the frequency on the grid 1, 2 … 9 �
 | Positive sine | 294 kHz | 2 MHz |
 | Sawtooth (ramp) | 100 kHz | 200 kHz |
 
+The ZT703S DAC updates at up to **6.25 MS/s** in the **200/100** profile. The Sine and Positive sine limits in this profile are **223.2 kHz**. Near the limit the timer's steps are coarser. For example, a 200 kHz request produces about 198.4 kHz. [OpenOSC 0.21.8](https://github.com/bve/OpenOSC/releases/tag/v0.21.8)
+
 Duty is set for square waves.
 
 ## Level

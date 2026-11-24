@@ -17,10 +17,10 @@
 
 | Model | Choices | Default |
 | --- | --- | --- |
-| **ZT703S** (experimental) | **Off**, **On: CH1 alone** | Off |
+| **ZT703S** (experimental) | **Off**, **On: CH1 alone**, **Auto: MKR rules** | Off |
 | **ZT706S** | **Off**, **On: CH1 alone**, **Auto: factory rules** | Auto |
 
-The manufacturer's firmware for the ZT703S does not use interleave; OpenOSC adds it as a new capability of this model. On the ZT706S, **Auto** keeps the built-in rules: interleave at 280 MHz and 10 or 25 ns/div.
+The manufacturer's firmware for the ZT703S does not use interleave. OpenOSC adds it for this model. On the ZT703S, **Auto** uses the MKR rule with CH1 alone at 10 or 25 ns/div in the 200 and 280 MHz profiles. On the ZT706S, **Auto** follows the factory rule with CH1 alone at 10 or 25 ns/div in the 280 MHz profile. Automatic interleaving waits during Roll, internal acquisitions and DAC streaming.
 
 **On** works whenever CH1 is the only enabled channel, in every profile and on every timebase, Roll included. CH2 stays on until you switch it off. The fastest rates:
 

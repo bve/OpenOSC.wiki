@@ -20,7 +20,7 @@ Hold **MODE** for 1 s to open the generator. Hold it again to return to the scop
 
 See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-shortcuts) for the AUTO, F2 and F4 settings. The trigger source is selected in the Trigger panel. If you change trigger mode while stopped, it takes effect on the next RUN and the held record stays on screen.
 
-**Pan direction** in **Settings → Display** chooses whether ←/→ move the view or the waveform in time views. In Position and Zoom & Pan, a tap moves the visible window by one division. A held key doubles the step every eight repeats, up to 8×.
+**Pan direction** in **Settings → Display** chooses whether ←/→ move the view or the waveform in time views. In Position and Zoom & Pan, a tap moves the visible window by one division. A held key doubles the step every eight repeats, up to 8×. Panning back from either end can return to the original trigger position. The **PAN** label clears when the view returns to that position.
 
 In **HOLD**, use Scale to set the next V/div and time/div. A calibrated held trace is redrawn at the chosen scale with the same samples. If Normal or Single is in WAIT and still showing the previous trace, the Scale card shows the next settings in the title and the displayed scale below it.
 
@@ -51,7 +51,7 @@ The probe ratios are **1:1, 10:1, 50:1, 100:1, 500:1, 1000:1 and 10000:1**. The 
 
 ## Trigger
 
-With Trigger selected, press **MENU** to choose the source, edge, level and mode (**Auto / Normal / Single**) or change **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** on a signal centred on zero gives exactly 0 V. Hold ↑ or ↓ on the Trigger card to accelerate the level step up to 8×.
+With Trigger selected, press **MENU** to choose the source, edge, level and mode (**Auto / Normal / Single**) or change **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** on a signal centred on zero gives exactly 0 V. Hold ↑ or ↓ on the Trigger card to accelerate the level step up to 8×. An explicitly selected 0 V stays aligned as you change the channel position or V/div. SCPI reports the calibrated comparator threshold.
 
 **Pretrigger** is the percentage of the record captured before the trigger. With the Trigger card selected, ←/→ change it by one percentage point per press and five per held repeat, within 0–100%. Right reserves more samples before the trigger in either **Pan direction** setting. In HOLD or after a completed Single, the new value applies to the next acquisition. Roll has its own continuous capture.
 
@@ -121,7 +121,18 @@ The number of digits follows the averaging, up to 7 digits.
 
 With **Rolling → Auto** in Acquisition and **Auto** trigger selected, timebases of 200 ms/div and slower run in continuous **Roll** mode. The newest samples fill the rightmost part of the plot. Completed columns keep their samples as the trace scrolls.
 
-Set the record memory budget in **Settings → Device → Performance → Record memory**. The overview bar in the top row shows which part of the record is visible.
+Set the budget with **Analyze → Acquisition → Record memory** or **Settings → Device → Performance → Record memory**. The choices are 64K, 128K, 256K and 512K points across all enabled channels. Two enabled channels share the budget equally.
+
+**Analyze → Acquisition → Deep memory** controls how extra memory beyond 64K is used:
+
+- **Longer record** (default) captures a longer time span at the selected time/div so you can pan farther. A longer capture takes more time to complete.
+- **Higher sample rate** uses the extra memory to increase sample rate where possible, up to the hardware limit.
+
+The status bar shows the displayed capture's budget. A label such as `<512K` means the record used fewer points than the 512K budget. At fast timebases, the capture plan can reserve some memory for DMA. **Analyze → Acquisition → Captured** shows the exact sample count per channel and the number of channels. **Sample rate** shows the rate of that capture. Roll and imported records show their stored length in the status bar.
+
+The strip beside the label shows the portion of the record on screen and the trigger position. In HOLD, the label and strip follow the held record even if you change the budget for the next acquisition.
+
+![Scope record overview showing a capture shorter than its 512K budget](https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/scope.png)
 
 ## Performance profile
 

@@ -1,5 +1,11 @@
 Hold **MENU** for 1 s to open Settings. Choices apply when selected. Press **MENU** to keep a numeric edit or **F4** to cancel it. Settings are saved when you switch the device off, restart it or enter Recovery. While changes wait to be saved, the status line shows *Saved at power-off* or explains a storage problem. [[Controls]]
 
+## Uptime
+
+The header shows `Up HH:MM:SS` from 0.21.10. It counts the time since the firmware started and updates every second while you read the menu. A restart starts the count again.
+
+![Settings header showing the time since startup](https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/settings-uptime.png)
+
 ## Display
 
 | Row | |
@@ -49,8 +55,8 @@ In **Settings → Display → Tooltips**, switch **Usage tips**, **Action unavai
 | About | Firmware version, model, library versions |
 | Storage | External Flash size, file system state, free space |
 | Performance → Run mode | [[Performance Profiles]]: 200/100, 280/140, 360/90 |
-| Performance → Interleave CH1 | Doubles the CH1 sample rate: Off or On on the ZT703S (experimental), Off, On or Auto on the ZT706S ([[Performance Profiles]]) |
-| Performance → Record memory | Total record points of the enabled channels |
+| Performance → Interleave CH1 | Off, On or Auto. Doubles the CH1 sample rate when active. See [[Performance Profiles]] for the automatic rules on each model |
+| Performance → Record memory | Budget in total points across the enabled channels. [Actual captured length](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth) |
 | Performance → Restart device | Restart |
 | Power → Backlight timeout, Idle backlight | Dim the screen when idle |
 | Power → Auto power off | Switch off after 15, 30 or 60 min of inactivity. An active USB host, generator output or recording keeps the device on. Charging from a supply without a data host allows the timer to run |

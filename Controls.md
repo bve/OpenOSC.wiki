@@ -38,4 +38,6 @@ MODE, entering USB Remote mode or powering off while a number is being edited wo
 
 The top line shows the run state, trigger, the FPS or sample rate (**Settings → Display → Top bar counter**), record memory, USB and battery. On the oscilloscope the run state reads **STOP** in HOLD, **TRIG'D** while frames trigger and **AUTO** while Auto mode runs free; the multimeter shows **LIVE**, **HOLD** and **REC** while CSV logging runs.
 
-When a menu continues on another page, **More ↓** appears under the rows.
+The scope's memory label follows the displayed record. For example, `<512K` means the record used fewer points than its 512K budget. **Analyze → Acquisition → Captured** shows its exact length per channel. [Record depth](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth)
+
+When a menu continues on another page, **More ↓** appears under the rows. Settings shows `Up HH:MM:SS` in its header.

@@ -44,6 +44,16 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - In diode test, the dial and bar use a 0–3.3 V scale on both models from 0.21.6. The scale appears on the first reading or `OL`.
 - Statistics: MIN, MAX, AVG; reset from the panel. Trend chart, drawn from the first reading.
 
+## DC charge counter
+
+From 0.21.10, select **DC A** or **DC mA** to see the signed charge beside the range in the digital and analog layouts. Small totals are shown in **mAh**, and larger totals in **Ah**. A negative current subtracts charge.
+
+- Switching DMM functions or entering the multimeter starts a new total. Range changes and repeated selections of the same function keep the total.
+- Local HOLD and REL affect the displayed current. The counter still uses live readings before those display changes.
+- Overload, invalid or missing readings, readings frozen or zeroed within the meter chip, and gaps longer than two seconds pause the calculation. The accumulated total is kept.
+
+![DC milliamp screen with the mAh counter beside the range](https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/multimeter-charge.png)
+
 ## Type K temperature
 
 1. Connect a Type K thermocouple to **COM** and **V/Ω**.

@@ -187,9 +187,10 @@ Analyze
 ├── Acquisition →
 │   ├── Time / div ........................ 10 ns … 20 s
 │   ├── Record memory ..................... total points
-│   ├── Captured .......................... shown
+│   ├── Captured .......................... exact sample count per channel
 │   ├── Sample rate ....................... shown
-│   └── Rolling ........................... [Auto | Off]
+│   ├── Rolling ........................... [Auto | Off]
+│   └── Deep memory ....................... [Longer record | Higher sample rate]
 ├── Decoder → ............................. see below
 ├── Rearm Single .......................... action
 ├── Save RAW .............................. action

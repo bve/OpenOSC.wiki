@@ -26,6 +26,10 @@ The storage appears as a USB drive in [[Recovery]]. The running firmware appears
 - From 0.21.7, ←/→ on the Trigger card change how much history is captured before the trigger. For panning an existing record, use **F2 Position**. [Trigger controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger)
 - After using **Back** from the **F4 hold** cursor shortcut, use the arrows to move the selected cursor. Tap F4 to select the next enabled line. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
+## The scope shows <512K in the status bar
+
+The displayed capture used fewer points than its 512K memory budget. Fast acquisitions can reserve some memory for DMA. See **Analyze → Acquisition → Captured** for the exact length per channel. [Record depth](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth)
+
 ## Settings were lost after a reset
 
 Settings are saved at an orderly power-off, restart or Recovery entry (*Saved at power-off* in Settings). Switch the device off with REL/Power before you remove the battery or reset it.

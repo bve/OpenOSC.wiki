@@ -26,4 +26,6 @@
 
 A file appears under its final name only when it is complete, so an interrupted save never leaves a half-written file with a real name.
 
-To copy files to a computer, open [[Recovery]] (it shows the storage as a USB drive).
+Use `MMEM:CAT?` and `MMEM:DATA?` to list and copy finished data files over USB from the running application. [SCPI file commands](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#files-and-idle-settings)
+
+Open [[Recovery]] to access the whole storage drive.

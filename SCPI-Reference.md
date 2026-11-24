@@ -31,8 +31,9 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `TRIG:STAT?` | `RUN`, `WAIT`, `STOP`; `TD` for a triggered frame, `AUTO` for a free-running one |
 | `CHAN<n>:DISP`, `:COUP`, `:PROB`, `:SCAL`, `:OFFS` | Channel settings. Probe ratios: 1, 10, 50, 100, 500, 1000, 10000. For example, `CHAN1:PROB 10000`; `CHAN1:PROB?` reads the ratio |
 | `TIM:SCAL`, `TIM:OFFS` | Timebase (rounded to the nearest step) and horizontal position |
-| `ACQ:MDEP`, `ACQ:SRAT?`, `ACQ:ROLL` | Record depth, sample rate, Roll |
-| `ACQ:INTerleave ON\|OFF\|AUTO`, `ACQ:INTerleave?` | The Interleave CH1 option, saved like the menu choice; answers `1`, `0` or `AUTO`. `AUTO` exists on the ZT706S only ([[Performance Profiles]]) |
+| `ACQ:MDEP <points>`, `ACQ:MDEP?` | Request a depth per enabled channel. OpenOSC picks the smallest matching total budget. Query the planned sample count per channel. For the actual captured count, read `WAV:PRE?` with a full record window and point reduction off |
+| `ACQ:SRAT?`, `ACQ:ROLL` | Planned sample rate and Roll |
+| `ACQ:INTerleave ON\|OFF\|AUTO`, `ACQ:INTerleave?` | The Interleave CH1 option, saved like the menu choice. Queries return `1`, `0` or `AUTO`. The automatic rule depends on the model ([[Performance Profiles]]) |
 | `ACQ:INTerleave:MATCh?` | ZT703S: `1` when a gain and timing profile is in use for the configured capture ([[Calibration]]) |
 | `ACQ:INTerleave:STATe?` | `<active>,<blockers>`: 1 when interleave is in force; blocker bits 1 board, 2 run mode, 4 timebase, 8 channels, 16 Roll, 32 Auto Setup or trial, 64 generator DAC, 128 option off. The rate is in `ACQ:SRAT?` |
 | `TRIG:SWE AUTO\|NORM\|SING`, `TRIG:EDGE:SOUR`, `:SLOP`, `:LEV`, `:NREJ`, `TRIG:POS` | Trigger |
@@ -41,6 +42,32 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `WAV:SOUR`, `WAV:MODE RAW`, `WAV:FORM BYTE`, `WAV:STAR`, `WAV:STOP`, `WAV:PRE?`, `WAV:DATA?` | Read waveforms (up to 524,288 points per channel) |
 | `WAV:POINts <n>` | Return at most n points: every Nth point of START..STOP; the preamble matches |
 | `WAV:SNAP`, `WAV:SEQ?`, `ACQ:FRAMe?` | Frame handling: release the held frame, frame numbers |
+
+## Desktop waveforms and measurements
+
+These extensions are available from 0.21.9. Both USBTMC and CDC support them. The [desktop command reference](https://github.com/bve/OpenOSC/blob/v0.21.10/docs/SCPI_DESKTOP.md) defines the binary blocks, preambles, measurement fields, and timeout behavior.
+
+| Command | Result |
+| --- | --- |
+| `WAV:FRAM?` | Enabled calibrated channels from one acquisition, in one block |
+| `WAV:POIN:MODE STR` or `PEAK` | Choose stride sampling (default) or min/max pairs when `WAV:POIN` requests point reduction |
+| `WAV:ENV? [buckets]` | Min/max pairs over the full acquisition, with 1500 buckets by default |
+| `WAV:MEAS? SCR` or `REC` | Measurements for the selected sample window or the full record on the selected channel |
+
+In RUN, `WAV:FRAM?` and `WAV:ENV?` wait for a fresh capture. Set the host read timeout above the configured record duration plus one second. In HOLD and after a completed Single, they return the held record.
+
+## Files and idle settings
+
+| Command | Result |
+| --- | --- |
+| `MMEM:CAT? "FOLDER"[,start]` | List finished files and their sizes, with pagination |
+| `MMEM:DATA? "FOLDER/FILENAME"` | Download a finished file as a binary block |
+| `MMEM:DEL "FOLDER/FILENAME"` | Delete a finished file. A file in use returns `-221` |
+| `SYST:POW:TIM[?]` | Read or set auto power-off in minutes |
+| `SYST:DISP:TIM[?]` | Read or set backlight timeout in seconds |
+| `SYST:DISP:DIM[?]` | Read or set dimmed backlight brightness in percent |
+
+Files are available in `SCREENSHOTS`, `LOGS`, `CAPTURES`, `DECODE` and `FRA` under `/openosc`. See the [desktop command reference](https://github.com/bve/OpenOSC/blob/v0.21.10/docs/SCPI_DESKTOP.md#files) for pagination, exact choices and the binary block format.
 
 ## Protocol decoder
 
@@ -71,7 +98,7 @@ Decoder settings are changed on the device ([[Protocol Decoders]]).
 | `SYST:DMM:STAT?`, `SYST:DMM:STAT:RES` | Statistics, reset |
 | `SYST:DMM:PACK?` | The newest raw packet from the meter chip, in hex |
 
-`SYST:DMM:RES?` fields: function, value, status, secondary value, secondary quantity, range index, range mode (1 auto, 0 manual, −1 unknown), HOLD, REL, sequence, timestamp in µs. Status 14 means the meter showed no number.
+`SYST:DMM:RES?` fields: function, value, status, secondary value, secondary quantity, range index, range mode (1 auto, 0 manual, −1 unknown), HOLD, REL, sequence, timestamp in µs. Status 14 means the meter showed no number. The DC charge counter is a local display feature.
 
 ## Signal generator
 

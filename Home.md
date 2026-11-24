@@ -18,6 +18,8 @@ OpenOSC 0.21.0 redesigns the [oscilloscope controls](https://github.com/bve/Open
 
 In 0.21.7, the Trigger card's left and right arrows adjust pretrigger, and Back from the F4 cursor shortcut selects the first enabled cursor. [Trigger controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger) · [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
+[OpenOSC 0.21.10](https://github.com/bve/OpenOSC/releases/tag/v0.21.10) adds a [DC charge counter](https://github.com/bve/OpenOSC/wiki/Multimeter#dc-charge-counter), [uptime in Settings](https://github.com/bve/OpenOSC/wiki/Settings-Menu#uptime), and a [scope memory label](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth) that marks captures shorter than their budget. See the [desktop SCPI reference](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#desktop-waveforms-and-measurements) for waveform, measurement, and file commands added in 0.21.9.
+
 ## Instruments
 
 - [[Oscilloscope]]: channels, timebase, trigger, measurements, cursors, FFT, XY
