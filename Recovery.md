@@ -30,7 +30,7 @@ The bottom lines show the size of the device storage, whether the USB drive is a
 | **POWER OFF** | Switches the device off |
 | **FORMAT EXTERNAL DISK** | Creates a new empty file system. **All files are lost**, including settings and calibration files |
 
-If the computer still has the drive mounted when you start an operation, Recovery asks **DISCONNECT USB DISK?** and detaches the drive itself; the cable can stay connected. Finish copying files on the computer before you confirm.
+If the computer still has the drive mounted when you start an operation, Recovery asks **DISCONNECT USB DISK?** and detaches the drive itself; the cable can stay connected. Finish copying files on the computer before you confirm. The drive reconnects when you return to the Recovery menu.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/disconnect-usb.png" width="400" alt="DISCONNECT USB DISK? confirmation">
 
@@ -54,7 +54,7 @@ If the computer still has the drive mounted when you start an operation, Recover
 
 ## Backing up the boot block
 
-**BACKUP FACTORY BOOT** writes `/openosc/BACKUP/FACTORY_BOOT_08000000.bin` and a `.txt` file with its address, size and CRC32, then reads the copy back to verify it ([[Installation]]). If a backup is already there, Recovery asks **REPLACE EXISTING FACTORY BACKUP?** first.
+**BACKUP FACTORY BOOT** writes `/openosc/BACKUP/FACTORY_BOOT_08000000.bin` and a `.txt` file with its address, size and CRC32, then reads the copy back to verify it ([[Installation]]). After **BACKUP COMPLETE**, press **MENU** to return to the menu, where the USB drive appears again, and copy both files from `openosc/BACKUP/`. If a backup is already there, Recovery asks **REPLACE EXISTING FACTORY BACKUP?** first.
 
 | Message | What to do |
 | --- | --- |

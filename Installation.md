@@ -14,13 +14,14 @@ Files for the other model are rejected, so a mix-up cannot install the wrong ima
 
 ## Step 1: install Recovery
 
-1. Put the device into its built-in USB update mode and connect it to a computer. A USB drive appears.
-2. Copy the `.ZTK` file for your model into the `firmware` folder on that drive. The name may be changed, but the extension must stay upper-case `.ZTK`.
-3. Wait until the file has been installed. It is deleted from the drive when done.
-4. The device restarts into **OpenOSC Recovery**. Restart it manually if it does not.
+1. Put the device into its built-in USB update mode: switch it off, hold **F1** and switch it on. Release **F1** when the screen shows **USB: Disk Driver**. These keys were checked on the ZT703S.
+2. Connect the device to a computer. A USB drive appears (on the ZT703S it is named `FLASH`).
+3. Copy the `.ZTK` file for your model into the `firmware` folder on that drive. The name may be changed, but the extension must stay upper-case `.ZTK`.
+4. Wait until the file has been installed. It is deleted from the drive when done.
+5. The device restarts into **OpenOSC Recovery**. Restart it manually if it does not.
 
 > [!IMPORTANT]
-> **If Recovery does not install** (the file disappears from the drive, but Recovery does not start), rename the file to `ZOYI-703S-FW-V143.ZTK` and copy it again. Some ZT703S units (Boot v1.0.15) install only files with this kind of name ([#16](https://github.com/bve/OpenOSC/issues/16)).
+> **If Recovery does not install** (the file disappears from the drive, but Recovery does not start), rename the file to `ZOYI-703S-FW-V143.ZTK` and copy it again. Some ZT703S units (Boot v1.0.15) install only files with this kind of name ([#16](https://github.com/bve/OpenOSC/issues/16)). Units with later boot versions install it too, so you can also use this name from the start if you do not know your unit's boot version.
 
 ## Optional: back up the boot block
 
@@ -34,7 +35,8 @@ The backup is a precaution for rare events outside OpenOSC, such as a hardware f
 2. Recovery writes and verifies two files on the USB drive:
    - `/openosc/BACKUP/FACTORY_BOOT_08000000.bin`: the backup;
    - `/openosc/BACKUP/FACTORY_BOOT_08000000.txt`: its address, size and CRC32.
-3. Copy both files to your computer and keep them safe.
+3. Press **MENU** to return to the Recovery menu. The USB drive appears on the computer again in the menu.
+4. Copy both files from the `openosc/BACKUP/` folder on the drive to your computer and keep them safe.
 
 If Recovery shows **FAT ERROR** instead (for example *FAT VOLUME OR DIRECTORIES NOT READY*), the file system on the storage needs a repair first. Select **CHECK / REPAIR FAT**, choose the repair options it offers and confirm, then select **BACKUP FACTORY BOOT** again. See [[Recovery]] → *Checking and formatting the storage*.
 
