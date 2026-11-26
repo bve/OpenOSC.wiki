@@ -22,10 +22,12 @@ In 0.21.7, the Trigger card's left and right arrows adjust pretrigger, and Back 
 
 [OpenOSC 0.21.11](https://github.com/bve/OpenOSC/releases/tag/v0.21.11) adds range labels to the [multimeter bar graph](https://github.com/bve/OpenOSC/wiki/Multimeter), keeps the [record memory label](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth) at a fixed font size, and clarifies [Bode cutoff and notch markers](https://github.com/bve/OpenOSC/wiki/Bode-Analyzer#table-and-results).
 
+[OpenOSC 0.21.18](https://github.com/bve/OpenOSC/releases/tag/v0.21.18) adds [RS-485 and DMX512 decoding](https://github.com/bve/OpenOSC/wiki/Protocol-Decoders#rs-485-and-dmx512) and [high-contrast menus](https://github.com/bve/OpenOSC/wiki/Settings-Menu#menu-contrast).
+
 ## Instruments
 
 - [[Oscilloscope]]: channels, timebase, trigger, measurements, cursors, FFT, XY
-- [[Protocol Decoders]]: UART, I²C, SPI, LIN, CAN and CAN FD
+- [[Protocol Decoders]] covers UART (TTL), RS-232, RS-485, DMX512, I²C, SPI, LIN, CAN and CAN FD
 - [[Bode Analyzer]]: gain and phase of a circuit against frequency
 - [[Multimeter]]: functions, Type K temperature, ranges, HOLD modes, REL, statistics
 - [[Signal Generator]]: waveforms, frequency, output
@@ -35,10 +37,10 @@ In 0.21.7, the Trigger card's left and right arrows adjust pretrigger, and Back 
 - [[Menu Map]]: every menu and panel on one page, as a tree
 - [[Settings Menu]]: every page of the Settings menu
 - [[Calibration]]: oscilloscope zero and gain
-- [[Screenshots and Captures]]: BMP screenshots, RAW/CSV waveforms, meter logs
+- [[Screenshots and Captures]]: PNG screenshots, RAW/CSV waveforms, meter logs
 - [[Files on the Device]]: the `/openosc` folder
 - [[Performance Profiles]]: 200/100, 280/140 and 360/90
-- [[Hardware Mods]]: a larger NOR flash, the beep in diode mode, a 4.2 V charger, an FPGA with a fast ADC
+- [[Hardware Mods]]: a larger NOR flash, a 4.2 V charger, an FPGA with a fast ADC
 
 ## PC connection
 

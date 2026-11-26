@@ -15,9 +15,12 @@ The header shows `Up HH:MM:SS` from 0.21.10. It counts the time since the firmwa
 | Battery | Icon, estimated voltage (**Volts**) or estimated charge (**Percent**). See [Battery display](#battery-display) |
 | Clock indicator | Off (default) or On: the letter of the running profile in the oscilloscope top bar, **L** 200/100, **M** 280/140, **H** 360/90 |
 | Pan direction | What ←/→ move on the oscilloscope: **Move view** (default) or **Move waveform** |
+| Left key in menus | **Back** (default) or **Step** |
+| Swap CH1/CH2 | Swap how the two channels appear on the scope screen. Defaults to Off |
 | Scope shortcuts | AUTO mapping and the panels or actions opened by holding F2 or F4 |
 | Generator layout | Order of the generator screen's blocks |
 | Tooltips | Choose which types of pop-up notices to show |
+| Menu contrast | **Theme** (default) or **High contrast** |
 | Appearance → Reload theme JSON | Re-read `/openosc/UI/theme.json` after editing it on a computer |
 | Appearance → Use built-in theme | Back to the built-in look |
 
@@ -32,6 +35,12 @@ These choices work with either soft-key layout and are saved in the device setti
 | F4 hold | **Cursor settings** | **Measurements**, **Acquisition**, **Record memory** or **Interleave CH1** where available |
 
 **Acquisition** opens the timebase and sample rate controls. With **Cursor settings**, pressing **Back** returns to the oscilloscope with the first enabled cursor selected. [Oscilloscope keys](https://github.com/bve/OpenOSC/wiki/Oscilloscope#keys)
+
+### Menu contrast
+
+Choose **Settings → Display → Menu contrast → High contrast** for black menus, white text and an outlined selection. **Theme** uses the theme colors. This option applies to instrument menus, choice lists and the screenshot browser.
+
+<img src="https://raw.githubusercontent.com/bve/OpenOSC/v0.21.18/.github/images/menu-high-contrast.png" width="320" alt="High-contrast menu with a black background, white text and a cyan selection outline">
 
 ### Tooltips
 

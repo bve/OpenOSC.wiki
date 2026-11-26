@@ -24,6 +24,8 @@ The instrument panels (MENU on a screen) and **Settings** (hold MENU) work the s
 | An open list | ↑/↓ choose (the current value is marked with `<`). **MENU** takes it. **F4** or ← closes without a change |
 | A number being edited | ←/→ (and ↑/↓) step the value. **MENU** keeps it. **F4** restores the value it had before you started |
 
+In **Settings → Display → Left key in menus**, choose **Step** to use ← for the previous choice or to switch a setting off. In this mode, ←/→ also move the selection within an open list without wrapping. **F4** goes back or cancels. **Back** is the default.
+
 **When a change takes effect:**
 
 - **Oscilloscope and generator panels:** field by field. A list choice or a switch applies at once; a number applies when you press MENU. Stepping a number does not restart the capture or the generator.

@@ -33,7 +33,7 @@ OpenOSC/
 | `storage/` | External Flash driver, FAT, directories, atomic JSON files |
 | `calibration/` | Oscilloscope zero, gain and interleave corrections |
 | `data/` | CSV/RAW writers, units, number formatting |
-| `screenshot/` | BMP writer, reader and viewer support |
+| `screenshot/` | PNG and BMP screenshot support |
 | `display/` | Low-level display for Recovery |
 | `input/` | Key gestures (press, hold, repeat) |
 

@@ -16,6 +16,7 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `*OPC?`, `*WAI` | Wait for multimeter commands and single captures |
 | `SYST:MODE SCOPe\|DMM\|GENerator` | Select the Oscilloscope, Multimeter or Generator screen directly |
 | `SYST:REM ON\|OFF` | Remote mode |
+| `SYST:KEY <key>[,<ms>]` | Press a panel key. For example, `SYST:KEY F1,1200` holds F1 for 1.2 s. `*OPC?` waits for release and handling |
 | `SYST:CLOC:MODE 200\|280\|360` | [[Performance Profiles]] |
 | `SYST:REC` | Restart into [[Recovery]] |
 | `SYST:CAL:FACT?`, `SYST:CAL:FACT:FORM?` | The calibration record as read at boot, and its format |
@@ -73,12 +74,12 @@ Files are available in `SCREENSHOTS`, `LOGS`, `CAPTURES`, `DECODE` and `FRA` und
 
 | Command | |
 | --- | --- |
-| `DECode:STATe?`, `DECode:PROTocol?` | Is the decoder on, which protocol |
+| `DECode:STATe?`, `DECode:PROTocol?` | Is the decoder on, and which protocol: `OFF`, `UART`, `I2C`, `SPI`, `LIN`, `CAN`, `RS232`, `RS485` or `DMX512` |
 | `DECode:RESult?` | Summary of the latest result: status, events, lost events, sample rate … |
 | `DECode:DATA?` | The decoded events as CSV |
 | `DECode:SAVE`, `DECode:SAVE?` | Save the CSV on the device; path of the last file |
 
-Decoder settings are changed on the device ([[Protocol Decoders]]).
+Change decoder settings on the device ([[Protocol Decoders]]). The `ac_coupled` result status asks you to set the RS-485 or DMX512 input to DC. DMX512 CSV v3 includes data slot numbers and BREAK and MAB duration. [Serial decoder results](https://github.com/bve/OpenOSC/blob/v0.21.18/docs/SCPI_DESKTOP.md#serial-decoder-results)
 
 ## Multimeter
 

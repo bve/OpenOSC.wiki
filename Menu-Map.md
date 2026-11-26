@@ -14,6 +14,8 @@ Settings
 │   ├── Battery ........................... [Icon | Volts | Percent]
 │   ├── Clock indicator ................... [Off | On]  L/M/H profile letter in the scope top bar
 │   ├── Pan direction ..................... [Move view | Move waveform]
+│   ├── Left key in menus ................. [Back | Step]
+│   ├── Swap CH1/CH2 ...................... [Off | On]
 │   ├── Scope shortcuts →
 │   │   ├── AUTO key ...................... [Quick | Classic]
 │   │   ├── F2 hold ....................... [Home view | Reset zoom & pan]
@@ -27,6 +29,7 @@ Settings
 │   │   ├── Completions ................... [Off | On]
 │   │   ├── Advisory warnings ............. [Off | On]
 │   │   └── Critical alerts ............... always on
+│   ├── Menu contrast ..................... [Theme | High contrast]
 │   └── Appearance →
 │       ├── Reload theme JSON ............. action
 │       └── Use built-in theme ............ action
@@ -210,7 +213,7 @@ The rows after **Update** depend on the protocol.
 
 ```
 Decoder
-├── Protocol .............................. [Off | UART | I2C | SPI | LIN | CAN]
+├── Protocol .............................. [Off | UART (TTL) | I2C | SPI | LIN | CAN | RS-232 | RS-485 | DMX512]
 ├── View .................................. [Wave + annotations | Split | Decoder only]
 ├── Update ................................ [Complete | Live (unavailable)]
 ├── UART: RX line, Baud, Detect baud, Data bits [5–9], Parity [None | Even | Odd | Mark | Space],
@@ -221,7 +224,11 @@ Decoder
 ├── LIN:  LIN line, Baud, Checksum [Classic | Enhanced], Length of ID, ID 0xNN bytes
 ├── CAN:  Source [RXD on CH1 | RXD on CH2 | CANH CH1 - CANL CH2], Bit rate, Sample point,
 │         FD data rate, FD data SP
-├── Threshold of each line ................ (CANH-CANL thr for a CAN difference)
+├── RS-232: RX line, Baud, Detect baud, Data bits, Parity, Stop bits, Bit order, RS-232 threshold
+├── RS-485: Source [Data+ CH1 - Data- CH2 | Receiver RO on CH1/CH2], RO line (receiver only),
+│           Baud, Detect baud, Data bits, Parity, Stop bits, Bit order, Polarity
+├── DMX512: same source and polarity choices as RS-485, with fixed 250 kbaud 8N2 timing
+├── Threshold of each line ................ (CANH-CANL thr / CH1-CH2 thr in differential modes)
 ├── Hysteresis ............................ [Auto | Manual (mV)], then Hysteresis mV
 ├── Min pulse ............................. number
 └── Save CSV .............................. action (when a decoder is on)

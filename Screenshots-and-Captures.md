@@ -1,6 +1,8 @@
 ## Screenshots
 
-**Hold HOLD/SAVE for 1 s** on any screen. The screen is saved as a 320×240 BMP in `/openosc/SCREENSHOTS/`. New names include a pixel checksum, for example `SCR00001-644DF03C.BMP`, so different screenshots get different names when a sequence number is reused after clearing. The viewer still opens older `SCRnnnnn.BMP` files. The device confirms success with an **Image saved as** notice. When you take another screenshot, the previous confirmation is cleared before capture. Existing files are never overwritten. Screenshots from the keys are available in local mode.
+**Hold HOLD/SAVE for 1 s** on any screen. The screen is saved as a lossless 320×240 PNG in `/openosc/SCREENSHOTS/`. Names include a pixel checksum, for example `SCR00001-644DF03C.PNG`, so different screenshots get different names when a sequence number is reused after clearing. The viewer also opens earlier BMP files. The device confirms success with an **Image saved as** notice. When you take another screenshot, the previous confirmation is cleared before capture. Existing files are never overwritten. Screenshots from the keys are available in local mode.
+
+Use `MMEM:CAT? "SCREENSHOTS"` and `MMEM:DATA?` to retrieve saved PNG files over SCPI. `DISP:DATA?` and `HCOP:DATA?` return the live screen as a BMP block.
 
 **Viewer:** **Settings → Files & USB → Screenshots**.
 

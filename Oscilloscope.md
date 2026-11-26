@@ -45,6 +45,8 @@ With a captured record in **Y-T** or **Y-T+FFT**, hold AUTO in **Quick** mode to
 
 Select Scale or Position, then press MENU to open the channel panel. Each channel has enable, DC/AC coupling, V/div, analog zero, inversion, trace brightness, probe and density settings. **Hold F1** to open the probe picker directly.
 
+**Settings → Display → Swap CH1/CH2** exchanges the on-screen channel labels, colors and measurement columns. The Channel and Trigger menus show both the display and physical input numbers while swapped. Captures, SCPI, calibration and decoder wiring use the physical input numbers.
+
 The probe ratios are **1:1, 10:1, 50:1, 100:1, 500:1, 1000:1 and 10000:1**. The Position card abbreviates the last one as **X10K**. The factor scales V/div, trigger levels, measurements and cursors. The hardware input limits still apply.
 
 **Trace brightness** is adjustable from 10–100% for each channel. Use **Analyze → Display → View → Grid brightness** to adjust the grid from 0–100%. Both controls step by 10% and default to 100%. Trace brightness also applies to Density, Glow, Persistence, Peak Hold and the XY trace (CH1). Channel labels and trigger markers keep their contrast.

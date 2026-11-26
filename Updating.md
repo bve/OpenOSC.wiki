@@ -14,7 +14,7 @@ New releases are installed through Recovery. You do not need to repeat step 1 of
 
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/install-confirm.png" width="320" alt="INSTALL FIRMWARE? confirmation">
 
-6. Wait for **UPDATE COMPLETE**, press **MENU** and select **START APPLICATION**.
+6. Wait for **UPDATE COMPLETE**, press **MENU** and select **START APPLICATION**. Recent Recovery versions show a **START APPLICATION?** confirmation after the update. Press **MENU** or **F3** to confirm, or **F2** to return to the menu.
 
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/update-complete.png" width="320" alt="UPDATE COMPLETE">
 

@@ -7,7 +7,7 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips:
 | `SETCOPY/` | A copy of `settings.json`, written when the settings are saved |
 | `UI/` | `theme.json` and its icons |
 | `CALIBRATION/` | Your oscilloscope corrections ([[Calibration]]) |
-| `SCREENSHOTS/` | `SCRnnnnn-XXXXXXXX.BMP` screenshots. The viewer also opens older `SCRnnnnn.BMP` files |
+| `SCREENSHOTS/` | `SCRnnnnn-XXXXXXXX.PNG` screenshots. The viewer also opens earlier BMP files |
 | `CAPTURES/` | `CAPnnnnn.RAW` / `.CSV` waveforms |
 | `LOGS/` | `DMMnnnnn.CSV` multimeter logs |
 | `DECODE/` | `DECnnnnn.CSV` decoded events |
