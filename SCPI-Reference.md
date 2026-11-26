@@ -44,9 +44,11 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `WAV:POINts <n>` | Return at most n points: every Nth point of START..STOP; the preamble matches |
 | `WAV:SNAP`, `WAV:SEQ?`, `ACQ:FRAMe?` | Frame handling: release the held frame, frame numbers |
 
+Since 0.21.19, qualified trigger commands set the trigger type, levels, polarity or slope and time condition. [Trigger SCPI commands](https://github.com/bve/OpenOSC/blob/v0.21.19/docs/SCOPE_TRIGGERS.md#scpi)
+
 ## Desktop waveforms and measurements
 
-These extensions are available from 0.21.9. Both USBTMC and CDC support them. The [desktop command reference](https://github.com/bve/OpenOSC/blob/v0.21.10/docs/SCPI_DESKTOP.md) defines the binary blocks, preambles, measurement fields, and timeout behavior.
+These extensions are available from 0.21.9. Both USBTMC and CDC support them. The command reference defines the binary blocks, preambles, measurement fields and timeout behavior. [Desktop commands](https://github.com/bve/OpenOSC/blob/v0.22.0/docs/SCPI_DESKTOP.md)
 
 | Command | Result |
 | --- | --- |
@@ -56,6 +58,8 @@ These extensions are available from 0.21.9. Both USBTMC and CDC support them. Th
 | `WAV:MEAS? SCR` or `REC` | Measurements for the selected sample window or the full record on the selected channel |
 
 In RUN, `WAV:FRAM?` and `WAV:ENV?` wait for a fresh capture. Set the host read timeout above the configured record duration plus one second. In HOLD and after a completed Single, they return the held record.
+
+In the 0.22.0 pre-release, with **Short window f/T → From the counter** selected, the final `frequency_source` field of `WAV:MEAS?` may be `CNT` or `CNT?`. Both indicate frequency and period from the hardware counter. `CNT?` is the approximate case. The other sources are `NONE`, `EDGE` and `SPEC`. The **Trace f (~)** display option leaves `CHAN<n>:FCNT?` and `MEAS:FCNT?` reporting the hardware counter. [Measurement fields](https://github.com/bve/OpenOSC/blob/v0.22.0/docs/SCPI_DESKTOP.md#measurements)
 
 ## Files and idle settings
 
@@ -68,7 +72,7 @@ In RUN, `WAV:FRAM?` and `WAV:ENV?` wait for a fresh capture. Set the host read t
 | `SYST:DISP:TIM[?]` | Read or set backlight timeout in seconds |
 | `SYST:DISP:DIM[?]` | Read or set dimmed backlight brightness in percent |
 
-Files are available in `SCREENSHOTS`, `LOGS`, `CAPTURES`, `DECODE` and `FRA` under `/openosc`. See the [desktop command reference](https://github.com/bve/OpenOSC/blob/v0.21.10/docs/SCPI_DESKTOP.md#files) for pagination, exact choices and the binary block format.
+Files are available in `SCREENSHOTS`, `LOGS`, `CAPTURES`, `DECODE` and `FRA` under `/openosc`. In the 0.22.0 pre-release, list `CAPTURES` to find `.CSV.GZ` and `.RAW.GZ` archives and download their gzip bytes using `MMEM:DATA?`. [File commands and binary format](https://github.com/bve/OpenOSC/blob/v0.22.0/docs/SCPI_DESKTOP.md#files)
 
 ## Protocol decoder
 

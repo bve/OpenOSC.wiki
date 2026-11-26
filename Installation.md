@@ -3,7 +3,7 @@ Installation has two steps: first the **Recovery** bootloader, then the **OpenOS
 ## What you need
 
 - A ZT703S or ZT706S and a USB cable.
-- The files for **your model** from the [latest release](https://github.com/bve/OpenOSC/releases):
+- The files for **your model** from the latest [stable release](https://github.com/bve/OpenOSC/releases/latest). The [0.22.0 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.0) is also available for testing.
 
 | Model | Step 1: Recovery | Step 2: firmware |
 | --- | --- | --- |

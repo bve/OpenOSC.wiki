@@ -53,7 +53,9 @@ The probe ratios are **1:1, 10:1, 50:1, 100:1, 500:1, 1000:1 and 10000:1**. The 
 
 ## Trigger
 
-With Trigger selected, press **MENU** to choose the source, edge, level and mode (**Auto / Normal / Single**) or change **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** on a signal centred on zero gives exactly 0 V. Hold ↑ or ↓ on the Trigger card to accelerate the level step up to 8×. An explicitly selected 0 V stays aligned as you change the channel position or V/div. SCPI reports the calibrated comparator threshold.
+With Trigger selected, press **MENU** to choose the type, source, level and mode (**Auto / Normal / Single**) or change **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** on a signal centred on zero gives exactly 0 V. Hold ↑ or ↓ on the Trigger card to accelerate the level step up to 8×. An explicitly selected 0 V stays aligned as you change the channel position or V/div. SCPI reports the calibrated comparator threshold.
+
+Since 0.21.19, **Type** offers Edge, Pulse width, Runt and Rise/fall time. Qualified triggers let you set pulse polarity or transition slope, voltage levels and a time condition. A complete pulse or transition must be present in the capture. Normal and Single rearm after a rejected candidate. [Trigger setup and SCPI](https://github.com/bve/OpenOSC/blob/v0.21.19/docs/SCOPE_TRIGGERS.md)
 
 **Pretrigger** is the percentage of the record captured before the trigger. With the Trigger card selected, ←/→ change it by one percentage point per press and five per held repeat, within 0–100%. Right reserves more samples before the trigger in either **Pan direction** setting. In HOLD or after a completed Single, the new value applies to the next acquisition. Roll has its own continuous capture.
 
@@ -85,10 +87,12 @@ When F4 shows **Cursor**, press MENU from the Cursor card to open Analyze.
 | Colors | Color schemes: Current, High contrast, Daylight, Amber, or custom RGB per element |
 | Acquisition | Record depth and sample rate |
 | Decoder | [[Protocol Decoders]] |
-| Rearm Single, Save RAW, Save CSV | Actions; files go to `/openosc/CAPTURES` ([[Screenshots and Captures]]) |
+| Rearm Single, Save waveform RAW, Save waveform CSV | The save actions write the current record to `/openosc/CAPTURES`. The 0.22.0 pre-release also offers CSV.gz and RAW.gz. [[Screenshots and Captures]] |
 | FFT spectrum | Up to 2048 points; Rectangular, Hann, Hamming or Blackman window; dBFS or linear |
 | Center channels, Reset pan, Trigger 50% | Quick actions |
 | Bode (FRA) | Gain and phase of a circuit against frequency ([[Bode Analyzer]]) |
+
+In the 0.22.0 pre-release, **Analyze → Display → View → MATH** identifies its trace on the plot, for example **MATH 1+2** or **MATH 1-2**. The label uses the displayed channel numbers and sits below the frequency counter overlay when visible. **MATH N/A** means the trace is unavailable, for example when an input is off.
 
 ## Persistence, Density, Glow and History
 
@@ -107,6 +111,8 @@ The footer shows two measurements per channel by default, frequency and Vpp. Wit
 - **f~ / T~** are estimated from the spectrum of the record when there are fewer than eight points per period.
 - A value that cannot be measured is shown as missing.
 
+In the 0.22.0 pre-release, **Analyze → Measurements → Short window f/T → From the counter** can fill in frequency and period when a window contains fewer than four periods and cannot measure its own frequency. It needs a settled hardware count close to the time of the record. A less certain count is marked with `~`. Duty and pulse count still come from the waveform. The default is **Off**. [SCPI measurement fields](https://github.com/bve/OpenOSC/blob/v0.22.0/docs/SCPI_DESKTOP.md#measurements)
+
 ## Frequency counter overlay
 
 **Analyze → Display → Frequency counter** shows the hardware counter over the waveform:
@@ -118,6 +124,13 @@ The footer shows two measurements per channel by default, frequency and Vpp. Wit
 | **Clock correction** | ±1000 ppm, to match the counter to a reference |
 
 The number of digits follows the averaging, up to 7 digits.
+
+The 0.22.0 pre-release adds two options in this section.
+
+| Row | Behavior |
+| --- | --- |
+| **No edges counted** | **No signal** (default) or **Trace f (~)**. If a clean hardware count reports zero edges, a recent waveform sampled at 80 MS/s or more can supply its edge-derived frequency to the overlay and the FC readout. The estimate is marked `~` and uses the waveform's timebase. SCPI counter commands still return the hardware reading. |
+| **CH1 below 5 kHz** | **Gate** (default) or **Timed edges**. Timed edges measures the interval between edges for slow signals on the physical CH1 input, improving resolution. It returns to gated counting for fast, missing or noisy edges. CH2 uses gated counting. With **Swap CH1/CH2** on, the menu shows the label assigned to the physical CH1 input. |
 
 ## Roll mode and record depth
 

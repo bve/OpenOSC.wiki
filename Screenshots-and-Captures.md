@@ -16,11 +16,24 @@ Use `MMEM:CAT? "SCREENSHOTS"` and `MMEM:DATA?` to retrieve saved PNG files over 
 
 ## Waveforms
 
-**Analyze → Save RAW** or **Save CSV** saves the record on screen to `/openosc/CAPTURES/CAPnnnnn.RAW` or `.CSV`.
+The **Analyze** menu saves the current waveform record under `/openosc/CAPTURES/`.
+
+| Menu action | File |
+| --- | --- |
+| Save waveform RAW | `CAPnnnnn.RAW` |
+| Save waveform CSV | `CAPnnnnn.CSV` |
+| Save waveform CSV.gz (0.22.0 pre-release) | `CAPnnnnn.CSV.GZ` |
+| Save waveform RAW.gz (0.22.0 pre-release) | `CAPnnnnn.RAW.GZ` |
+
+Since 0.21.19, a plain CSV save counts the exact size when its initial estimate exceeds free space. The device reports the required and free space if the file will not fit.
+
+The gzip actions stream through a shared 16 KiB workspace. An action may be temporarily unavailable while another task, such as PNG encoding, uses that memory. If storage fills, the device removes the temporary archive and reports the space error. Decompress the finished archive on a computer to recover the original export bytes.
+
+List captures with `MMEM:CAT? "CAPTURES"` and download the file using its listed name, for example `MMEM:DATA? "CAPTURES/CAP00001.CSV.GZ"`. [SCPI file commands](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#files-and-idle-settings)
 
 ## Multimeter log
 
-**CSV logging** in the multimeter panel writes readings to `/openosc/LOGS/DMMnnnnn.CSV`.
+**CSV logging** in the multimeter panel writes readings to `/openosc/LOGS/DMMnnnnn.CSV`. **Session log** saves interval statistics or events in `/openosc/LOGS/SESnnnnn.CSV` and can open them as trends on the device. [Multimeter logging](https://github.com/bve/OpenOSC/wiki/Multimeter#logging)
 
 ## Decoded data
 

@@ -8,8 +8,8 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips:
 | `UI/` | `theme.json` and its icons |
 | `CALIBRATION/` | Your oscilloscope corrections ([[Calibration]]) |
 | `SCREENSHOTS/` | `SCRnnnnn-XXXXXXXX.PNG` screenshots. The viewer also opens earlier BMP files |
-| `CAPTURES/` | `CAPnnnnn.RAW` / `.CSV` waveforms |
-| `LOGS/` | `DMMnnnnn.CSV` multimeter logs |
+| `CAPTURES/` | `CAPnnnnn.RAW` and `.CSV` waveforms. Gzip variants `.RAW.GZ` and `.CSV.GZ` are available in the 0.22.0 pre-release |
+| `LOGS/` | `DMMnnnnn.CSV` live logs and `SESnnnnn.CSV` session logs |
 | `DECODE/` | `DECnnnnn.CSV` decoded events |
 | `FRA/` | `FRAnnnnn.CSV` Bode sweeps |
 | `BACKUP/` | The boot block backup made in Recovery |
@@ -22,7 +22,7 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips:
 - Settings and the theme are saved when you switch the device off, restart it or enter Recovery.
 - A damaged `settings.json` is renamed to `.bad`. OpenOSC then loads its previous version, the copy in `SETCOPY/` or that copy's previous version, and uses defaults only when none of them is valid. A storage error stops the load, and the file stays as it is.
 - A damaged `theme.json` is renamed to `.bad` and replaced with defaults.
-- OpenOSC keeps recent writes in a 4 KiB RAM cache and writes them out on an orderly power-off, when a file is closed and after a quiet period. Data files (`.RAW`, `.CSV`, multimeter logs) keep their `.TMP` name after a write error; the multimeter log is synced every 60 s.
+- OpenOSC keeps recent writes in a 4 KiB RAM cache and writes them out on an orderly power-off, when a file is closed and after a quiet period. Plain waveform captures and multimeter logs can keep their `.TMP` name after a write error. Compressed waveform saves remove the temporary archive if they run out of space. Multimeter logs sync every 60 s.
 - Writes are atomic: the previous version is kept as `*.previous.json` until the new one is complete.
 
 The oscilloscope shortcuts are in `settings.json` under `scope.keys`:
@@ -38,6 +38,18 @@ For a 10000:1 probe, the selected channel under `scope.channels` has `probe_nume
 From 0.21.7, a customized Bode setup is stored under `scope.bode` in `settings.json`. Frequency choices are in Hz, with `"limit"` for the generator's current limit. With no Bode section, OpenOSC uses the default sweep setup. [[Bode Analyzer]]
 
 The battery display correction is stored in `settings.json` as `power.battery_gain_permille` (−100 to 100) and `power.battery_offset_mv` (−250 to 250). Both default to 0. `display.tooltips_off` is a mask of the hidden tooltip categories. A value of 0, the default, shows all categories. The category switches are available in [[Settings Menu]].
+
+### Settings added in the 0.22.0 pre-release
+
+| File | Key | Values |
+| --- | --- | --- |
+| `settings.json` | `scope.measure_short_window_counter` | Boolean. Default `false` |
+| `settings.json` | `power.wake` | `"off"` (default), `"dmm"`, `"scope"`, `"both"` |
+| `settings.json` | `usb.controller` | `"disabled"`, `"enabled"` (default), `"auto"` |
+| `theme.json` | `plot.counter.estimate` | `0` for No signal (default), `1` for Trace f (~) |
+| `theme.json` | `plot.counter.timed` | `0` for Gate (default), `1` for Timed edges |
+
+Before loading older firmware, save an **Enabled** or **Disabled** USB controller choice if you have been using **Auto**. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
 
 ## If the file system is damaged
 

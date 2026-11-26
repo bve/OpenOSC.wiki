@@ -5,6 +5,11 @@
 > [!CAUTION]
 > **The USB port is not isolated from the measurement inputs.** While the device is connected to a computer, the probe ground and the inputs are tied to the computer's USB ground. Measuring a circuit with another ground potential, such as mains-powered equipment, a car or anything not floating, can short that potential through the device and the computer: it can damage both and is dangerous. For such measurements, unplug the USB cable and run on battery, or use a USB isolator. Never measure mains voltages with the USB cable connected.
 
+## Current versions
+
+- **Stable** [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) adds pulse width, runt and rise/fall triggers, on-device DMM session logging and exact free-space checks for waveform CSV. [Scope triggers](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger) · [DMM logging](https://github.com/bve/OpenOSC/wiki/Multimeter#logging)
+- **Preview** [0.22.0 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.0) makes substantial changes to the scope, multimeter, USB and idle power management. It adds gzip waveform exports, new frequency counter options, measurement wake and automatic USB host detection. Hardware testing for this build used ZT703S. ZT706S packages were checked through builds and host tests. [Update instructions](https://github.com/bve/OpenOSC/wiki/Updating)
+
 ## Getting started
 
 New here? Read these in order.

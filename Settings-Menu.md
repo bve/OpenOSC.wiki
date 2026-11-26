@@ -52,7 +52,7 @@ In **Settings → Display → Tooltips**, switch **Usage tips**, **Action unavai
 | --- | --- |
 | Reload settings JSON | Re-read `settings.json` after editing it on a computer |
 | Recovery / USB files | Restart into [[Recovery]], which shows the storage as a USB drive |
-| USB controller | Enabled or Disabled; USB works only in the 200/100 profile |
+| USB controller | Enabled (default), Disabled or Auto (0.22.0 pre-release). Data requires the 200/100 profile. [[USB and Remote Mode]] |
 | USB Remote | Let a computer control the device ([[USB and Remote Mode]]) |
 | Screenshots | Built-in screenshot viewer ([[Screenshots and Captures]]) |
 | Clear screenshots | Delete all screenshots (asks first) |
@@ -69,12 +69,21 @@ In **Settings → Display → Tooltips**, switch **Usage tips**, **Action unavai
 | Performance → Restart device | Restart |
 | Power → Backlight timeout, Idle backlight | Dim the screen when idle |
 | Power → Auto power off | Switch off after 15, 30 or 60 min of inactivity. An active USB host, generator output or recording keeps the device on. Charging from a supply without a data host allows the timer to run |
+| Power → Wake on measurement | Off (default), DMM, Scope or Both (0.22.0 pre-release). [Wake criteria](https://github.com/bve/OpenOSC/wiki/Settings-Menu#wake-on-measurement) |
 | Power → Power-off hold | How long to hold REL/Power to switch off: 1 s, 1.5 s or 2 s (default) |
 | Power → Generator at startup | Off, or restore the last output state |
 | Power → Battery gain | Correct the slope of the displayed battery voltage by −10.0 to +10.0 %, in 0.1 % steps |
 | Power → Battery offset | Add −250 to +250 mV to the displayed battery voltage, in 5 mV steps |
 | Restore settings | Back to default settings (asks first) |
 | Scope calibration | [[Calibration]] |
+
+### Wake on measurement
+
+In the 0.22.0 pre-release, **Settings → Device → Power → Wake on measurement** can treat certain measurements as activity. A qualifying event restores the working backlight level and restarts the idle power-off timer while the instrument is on.
+
+- **DMM** uses a confirmed, live reading that changes by at least 10% of the current range. A range change sets a new reference. The dedicated mV modes are excluded.
+- **Scope** uses a genuine trigger that produces a new record in Auto, Normal or Single. An Auto timeout, a forced capture or Roll does not count.
+- **Both** selects these rules for the instrument currently on screen.
 
 ### Battery display
 

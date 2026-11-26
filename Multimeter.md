@@ -40,6 +40,7 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - **MENU → Appearance → Preset**: **Custom** (your own look) or **Hybrid** (dark background, white scale, orange needle, amber digits). Choosing Hybrid keeps your Custom look, and choosing Custom brings it back; changing the look in Hybrid makes that your new Custom look. **Reset element** and **Reset all** confirm with a message.
 - With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
 - The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
+- In the 0.22.0 pre-release, the resistance and capacitance prefixes follow the measurement resolution in the main reading, REL and statistics. Examples are 670.0 kΩ, 90 pF and 22000 µF. CSV and SCPI keep their existing base units.
 - The digital display right-aligns numeric values and centers `OL`.
 - From 0.21.11, the digital bar graph labels follow the active measurement range and show its unit. For example, the 2.5 V range is labeled from 0 to 2.5 V in 0.5 V steps. The bar fill and the labels use the same scale.
 - Analog dial labels use the reading's unit and sit clear of the arc and tick marks, including on wide Type K ranges.
@@ -97,4 +98,8 @@ If the meter chip stops answering, OpenOSC restarts its serial link up to 3 time
 
 ## Logging
 
-**CSV logging** in the panel writes readings to `/openosc/LOGS/DMMnnnnn.CSV` ([[Screenshots and Captures]]).
+**CSV logging** in the Measurement panel writes live readings to `/openosc/LOGS/DMMnnnnn.CSV`. [[Screenshots and Captures]]
+
+Since 0.21.19, **MENU → Measurement → Session log** can also record a timed session on the instrument. Choose **Interval** to record statistics for each time bucket or **Event** to log readings that leave a configurable band. Set a **Duration**, then select **Start session**. Sessions record elapsed time and save to `/openosc/LOGS/SESnnnnn.CSV`.
+
+Open **Saved sessions** in the same menu to view a trend with a cursor, zoom and pan. Unfinished sessions remain viewable with the data written so far. [Session logging guide](https://github.com/bve/OpenOSC/blob/v0.21.19/docs/DMM_SESSION_LOGGING.md)

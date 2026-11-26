@@ -3,6 +3,7 @@ Every menu and panel of OpenOSC on one page. Each branch shows how you get there
 - `→` marks a sub-page.
 - `(703)` and `(706)` mark rows that exist on one model only.
 - Rows marked *action* run when you press **MENU**.
+- Options marked `(0.22.0 pre-release)` require that version or newer.
 
 ## Settings (hold MENU for 1 s)
 
@@ -36,7 +37,7 @@ Settings
 ├── Files & USB
 │   ├── Reload settings JSON .............. action
 │   ├── Recovery / USB files .............. action: restart into Recovery
-│   ├── USB controller .................... [Disabled | Enabled (200 MHz only)]
+│   ├── USB controller .................... [Disabled | Enabled | Auto (0.22.0 pre-release)]  (200/100 only)
 │   ├── USB Remote ........................ action
 │   ├── Screenshots ....................... screenshot viewer
 │   └── Clear screenshots ................. action (asks first)
@@ -53,6 +54,7 @@ Settings
     │   ├── Backlight timeout ............. [Off | 30 s | 60 s | 120 s]
     │   ├── Idle backlight ................ [Off | 5 | 10 | 15 | 20 | 25 %]
     │   ├── Auto power off ................ [Off | 15 | 30 | 60 min]
+    │   ├── Wake on measurement ........... [Off | DMM | Scope | Both]  (0.22.0 pre-release)
     │   ├── Power-off hold ................ [1 s | 1.5 s | 2 s]
     │   ├── Generator at startup .......... [Off | Restore last]
     │   ├── Battery gain .................. −10.0 to +10.0 %, in 0.1 % steps
@@ -113,9 +115,13 @@ The first F3 press selects Trigger. Further presses cycle Auto, Normal and Singl
 
 ```
 Trigger panel
+├── Type .................................. [Edge | Pulse width | Runt | Rise/fall time]
 ├── Source ................................ [CH1 | CH2]
-├── Edge .................................. [Rising | Falling]
-├── Level ................................. number
+├── Edge / Polarity / Slope ................ depends on Type
+├── Level or High level ................... number
+├── Low level ............................. number (Runt or Rise/fall time)
+├── Time .................................. [Less than | More than | Between | Outside | Any (Runt)]  (qualified types)
+├── Lower limit / Upper limit ............. number (when required by Time)
 ├── Mode .................................. [Auto | Normal | Single]
 ├── Pretrigger ............................ number, %
 ├── Center trigger ........................ action: mark to the centre, Pretrigger 50 %
@@ -172,13 +178,16 @@ Analyze
 │       └── Frequency counter
 │           ├── Counter ................... [Off | CH1 | CH2]
 │           ├── Readings averaged ......... [1 | 3 | 10]
-│           └── Clock correction .......... ±1000 ppm
+│           ├── Clock correction .......... ±1000 ppm
+│           ├── No edges counted ........... [No signal | Trace f (~)]  (0.22.0 pre-release)
+│           └── CH1 below 5 kHz ............ [Gate | Timed edges]  (0.22.0 pre-release)
 ├── Measurements →
-│   ├── Measure over ...................... [Screen (visible window, fast) | Full record (every point)]
-│   └── CH1 readout 1–4, CH2 readout 1–4 .. [Frequency | Peak to peak | RMS | Period | Mean |
+│   ├── CH1 readout 1–4, CH2 readout 1–4 .. [Frequency | Peak to peak | RMS | Period | Mean |
 │                                            Minimum | Maximum | AC RMS | Duty | Pulses (rising edges) |
 │                                            Hardware frequency / FCNT | Amplitude (Top - Bottom) |
 │                                            Top (robust high) | Bottom (robust low) | Off]
+│   ├── Measure over ...................... [Screen (visible window, fast) | Full record (every point)]
+│   └── Short window f/T .................. [Off | From the counter]  (0.22.0 pre-release)
 ├── Cursors ............................... [Off | Time | Level | Time+Level]  (Frequency in FFT)
 ├── Layout → .............................. Position 1, 2 …: order of the waveform, the readouts and the soft keys
 ├── Colors →
@@ -196,8 +205,10 @@ Analyze
 │   └── Deep memory ....................... [Longer record | Higher sample rate]
 ├── Decoder → ............................. see below
 ├── Rearm Single .......................... action
-├── Save RAW .............................. action
-├── Save CSV .............................. action
+├── Save waveform RAW ..................... action
+├── Save waveform CSV ..................... action
+├── Save waveform CSV.gz .................. action (0.22.0 pre-release)
+├── Save waveform RAW.gz .................. action (0.22.0 pre-release)
 ├── FFT spectrum .......................... action  (FFT settings in an FFT view)
 ├── Center channels ....................... action
 ├── Reset pan ............................. action
@@ -264,6 +275,14 @@ Measurement panel
 │   └── Min readings ...................... Stable and Auto
 ├── Reset statistics ...................... action
 ├── CSV logging ........................... [Off | On]
+├── Session log →
+│   ├── Start session / Stop session ....... action
+│   ├── Mode .............................. [Interval | Event]
+│   ├── Interval .......................... 1 s … 10 min (Interval mode)
+│   ├── Duration .......................... 1 min … 7 days
+│   ├── Event band ......................... 0.1 … 50 % (Event mode)
+│   ├── Estimate .......................... projected file size
+│   └── Saved sessions → ................... browse and view recorded sessions
 ├── Junction source ....................... Type K: [Manual | MCU at startup | MCU live]
 ├── Manual junction ....................... Type K: −50.0 … 100.0 °C, 25.0 by default
 ├── Temp units ............................ Type K: [°C | °F]

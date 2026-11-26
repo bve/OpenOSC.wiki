@@ -18,6 +18,20 @@ Current operating systems need no driver for the serial port; USBTMC uses your V
 - The SCPI `MMEM` commands can list, download and delete finished data files from the running application. [SCPI file commands](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#files-and-idle-settings)
 - For access to the whole drive, including settings and update files, open [[Recovery]].
 
+## USB controller
+
+Choose **Settings → Files & USB → USB controller**.
+
+| Choice | Behavior |
+| --- | --- |
+| **Enabled** (default) | USB data is available in the 200/100 profile. |
+| **Disabled** | Turns off the application's USB data controller. The cable still connects power and ground. |
+| **Auto** (0.22.0 pre-release) | Tries to connect at startup and when USB power appears. If no host appears within 5 s after the controller joins the bus, it turns the controller off. |
+
+When USB power remains present after an unsuccessful Auto attempt, the controller retries after 30 s, then 60 s, then every 2 min. An active host or USB Remote session keeps the link on. After detecting a host, Auto also keeps the link on while USB power remains present, including host suspend. When both host activity and USB power are gone for 5 s, the controller turns off.
+
+If a host cannot see the device on Auto, select **Enabled** to keep USB data available at 200/100. Save this setting before downgrading to an earlier version. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
+
 ## Web control panel
 
 [Fyfar](https://github.com/Fyfar) built OpenOSC Panel to control the oscilloscope, multimeter, signal
@@ -40,7 +54,7 @@ Both profiles use command sets compatible with common PC software for bench osci
 
 - The computer has control; the local keys are locked.
 - The screen stays on and keeps showing live data.
-- Entering Remote switches to the 200/100 profile if needed.
+- With **Enabled**, entering Remote switches to the 200/100 profile if needed. With **Auto**, open Remote once the USB link is active.
 - **To leave:** hold **MENU** (the notice reads *USB Remote off*), or send `SYST:REM OFF`. Holding REL/Power still switches the device off.
 - After power-on the device is always in local (standalone) mode.
 

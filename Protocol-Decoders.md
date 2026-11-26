@@ -13,6 +13,8 @@
 
 Adjust the threshold for the selected input, **Auto** or **Manual** hysteresis, and the minimum pulse width in the decoder menu.
 
+Since 0.21.19, **F1 (Protocol)** opens the protocol picker in the decoder panel. RS-232 **Auto** hysteresis reduces noise at the default 0 V threshold during decoding and baud detection.
+
 ## RS-485 and DMX512
 
 Select a protocol under **Analyze → Decoder → Protocol**. In differential mode, connect Data+ to the physical CH1 input and Data− to CH2. Put both ground clips on the same verified signal common and set both channels to **DC**. The default CH1−CH2 threshold is 0 V. If the difference is negative during idle, select **Polarity → Inverted**.
@@ -43,4 +45,4 @@ The status column shows `ok`, or why an event is doubtful: `?` (timing uncertain
 
 ## Saving
 
-**Save CSV** in the decoder panel writes the decoded events to `/openosc/DECODE/DECnnnnn.CSV`. Over USB the same data is available with the `DECode:` commands ([[SCPI Reference]]). DMX512 uses CSV v3 to include slot numbers, BREAK and MAB duration. Other protocols use CSV v2. [CSV fields](https://github.com/bve/OpenOSC/blob/v0.21.18/docs/DECODER_RS485_DMX512.md#csv-and-scpi)
+**Save CSV** in the decoder panel writes the decoded events to `/openosc/DECODE/DECnnnnn.CSV`. If there is no completed decode, the device shows the reason, such as a disabled source channel. Over USB the same data is available with the `DECode:` commands ([[SCPI Reference]]). DMX512 uses CSV v3 to include slot numbers, BREAK and MAB duration. Other protocols use CSV v2. [CSV fields](https://github.com/bve/OpenOSC/blob/v0.21.18/docs/DECODER_RS485_DMX512.md#csv-and-scpi)
