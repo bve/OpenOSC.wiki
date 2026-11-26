@@ -39,6 +39,13 @@ generator and Bode analyzer from a browser over USB using Web Serial.
 [Open the web app](https://fyfar.github.io/openosc-panel/) ·
 [OpenOSC Panel repository](https://github.com/Fyfar/openosc-panel)
 
+## Desktop app
+
+[Flavio Morsoletto (fletto2)](https://github.com/fletto2) built zoyi_gui, a desktop app for Windows,
+macOS and Linux. It shows a live oscilloscope view with multimeter and signal generator panels and
+uses OpenOSC's desktop SCPI extensions over USB.
+[zoyi_gui repository](https://github.com/fletto2/zoyi_gui)
+
 ## Two command profiles
 
 The instrument identity follows the active screen:
