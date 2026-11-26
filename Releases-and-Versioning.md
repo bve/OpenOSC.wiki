@@ -1,7 +1,7 @@
 ## Current versions
 
 - [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) is the latest stable release.
-- [0.22.0 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.0) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
+- [0.22.2 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.2) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
 
 ## Version numbers
 
@@ -26,7 +26,7 @@ The release notes list what is new, whether Recovery changed (and whether updati
 
 ## Compatibility
 
-- New firmware reads settings files from earlier versions and uses defaults for missing options. Before returning from 0.22.0 to an earlier version, save the USB controller setting as **Enabled** or **Disabled**. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
+- New firmware reads settings files from earlier versions and uses defaults for missing options. Before downgrading to a version earlier than 0.22.0, save the USB controller setting as **Enabled** or **Disabled**. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
 - Recovery and firmware are versioned together, but a firmware release usually works with the previous Recovery; the release notes say when it does not.
 
 ## Making a release (maintainers)

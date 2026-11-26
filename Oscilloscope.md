@@ -87,12 +87,13 @@ When F4 shows **Cursor**, press MENU from the Cursor card to open Analyze.
 | Colors | Color schemes: Current, High contrast, Daylight, Amber, or custom RGB per element |
 | Acquisition | Record depth and sample rate |
 | Decoder | [[Protocol Decoders]] |
-| Rearm Single, Save waveform RAW, Save waveform CSV | The save actions write the current record to `/openosc/CAPTURES`. The 0.22.0 pre-release also offers CSV.gz and RAW.gz. [[Screenshots and Captures]] |
+| Rearm Single | Arm the trigger for a new single capture |
+| Save waveform CSV.gz, Save waveform RAW.gz | In the 0.22.2 pre-release, stream the current record to `/openosc/CAPTURES` as gzip. See [[Screenshots and Captures]] for the file browser and the formats in earlier versions |
 | FFT spectrum | Up to 2048 points; Rectangular, Hann, Hamming or Blackman window; dBFS or linear |
 | Center channels, Reset pan, Trigger 50% | Quick actions |
 | Bode (FRA) | Gain and phase of a circuit against frequency ([[Bode Analyzer]]) |
 
-In the 0.22.0 pre-release, **Analyze → Display → View → MATH** identifies its trace on the plot, for example **MATH 1+2** or **MATH 1-2**. The label uses the displayed channel numbers and sits below the frequency counter overlay when visible. **MATH N/A** means the trace is unavailable, for example when an input is off.
+From 0.22.0, **Analyze → Display → View → MATH** identifies its trace on the plot, for example **MATH 1+2** or **MATH 1-2**. The label uses the displayed channel numbers and sits below the frequency counter overlay when visible. **MATH N/A** means the trace is unavailable, for example when an input is off. From 0.22.1, the default palette uses green for the MATH trace and label.
 
 ## Persistence, Density, Glow and History
 

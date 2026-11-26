@@ -1,6 +1,6 @@
 New releases are installed through Recovery. You do not need to repeat step 1 of the [[Installation]] unless a release says so.
 
-1. Download the `.OSC` file for your model from [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) (stable) or [0.22.0 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.0) (testing). Each release lists SHA-256 checksums if you want to verify the download.
+1. Download the `.OSC` file for your model from the [stable release](https://github.com/bve/OpenOSC/releases/latest) or the [0.22.2 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.2). Each release lists SHA-256 checksums.
 2. Hold **F2** while the device starts to open [[Recovery]].
 
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/menu.png" width="320" alt="Recovery main menu">
@@ -24,7 +24,7 @@ You can also enter Recovery from the running firmware: **Settings → Files & US
 
 Settings, themes and calibration files live on the device storage, and an update keeps them. New options start with their defaults. A file that the new version cannot read is renamed to `.bad` and replaced with defaults.
 
-**Before downgrading from 0.22.0 with USB Auto enabled**, open **Settings → Files & USB → USB controller**, select **Enabled** or **Disabled** and use **Settings → Device → Performance → Restart device** to save the change. Older firmware may reject a settings file containing Auto.
+**Before downgrading to a version earlier than 0.22.0 with USB Auto enabled**, open **Settings → Files & USB → USB controller**, select **Enabled** or **Disabled** and use **Settings → Device → Performance → Restart device** to save the change. Older firmware may reject a settings file containing Auto.
 
 ## Recovery updates
 

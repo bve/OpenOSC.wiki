@@ -8,10 +8,11 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips:
 | `UI/` | `theme.json` and its icons |
 | `CALIBRATION/` | Your oscilloscope corrections ([[Calibration]]) |
 | `SCREENSHOTS/` | `SCRnnnnn-XXXXXXXX.PNG` screenshots. The viewer also opens earlier BMP files |
-| `CAPTURES/` | `CAPnnnnn.RAW` and `.CSV` waveforms. Gzip variants `.RAW.GZ` and `.CSV.GZ` are available in the 0.22.0 pre-release |
+| `CAPTURES/` | Waveforms as `CAPnnnnn.CSV.GZ` and `CAPnnnnn.RAW.GZ` in the 0.22.2 pre-release. **Files & USB → Waveforms** also lists and deletes earlier `.CSV` and `.RAW` exports. [[Screenshots and Captures]] |
 | `LOGS/` | `DMMnnnnn.CSV` live logs and `SESnnnnn.CSV` session logs |
 | `DECODE/` | `DECnnnnn.CSV` decoded events |
 | `FRA/` | `FRAnnnnn.CSV` Bode sweeps |
+| `AWG/` | Single-column CSV tables for arbitrary waveform generation on both models (0.22.1 pre-release onward). [[Signal Generator]] |
 | `BACKUP/` | The boot block backup made in Recovery |
 
 ## Editing JSON files

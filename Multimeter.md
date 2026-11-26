@@ -39,13 +39,13 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - Digital or analog dial view, rearrangeable (**MENU → Layout**), with custom colors.
 - **MENU → Appearance → Preset**: **Custom** (your own look) or **Hybrid** (dark background, white scale, orange needle, amber digits). Choosing Hybrid keeps your Custom look, and choosing Custom brings it back; changing the look in Hybrid makes that your new Custom look. **Reset element** and **Reset all** confirm with a message.
 - With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
-- The function row shows the function's sign; units are spaced ("2.5 kΩ"), and **REC** appears while CSV logging runs.
-- In the 0.22.0 pre-release, the resistance and capacitance prefixes follow the measurement resolution in the main reading, REL and statistics. Examples are 670.0 kΩ, 90 pF and 22000 µF. CSV and SCPI keep their existing base units.
-- The digital display right-aligns numeric values and centers `OL`.
+- The function row shows the function's sign, and **REC** appears while CSV logging runs.
+- From 0.22.0, resistance and capacitance use prefixes that preserve the measurement resolution in the reading, REL and statistics. A reading of 90 pF is valid on the 9.999 nF range. **Range** shows the upper limit of the active range, while the unit beside the digits belongs to the measured value.
+- In the 0.22.2 pre-release, the digital display has a fixed right edge for numeric values and places the unit to the right on the same baseline. It fits each reading at the largest size it can use. The analog view centers the number and unit together. Both views center `OL` on its own.
 - From 0.21.11, the digital bar graph labels follow the active measurement range and show its unit. For example, the 2.5 V range is labeled from 0 to 2.5 V in 0.5 V steps. The bar fill and the labels use the same scale.
 - Analog dial labels use the reading's unit and sit clear of the arc and tick marks, including on wide Type K ranges.
 - In diode test, the dial and bar use a 0–3.3 V scale on both models from 0.21.6. The scale appears on the first reading or `OL`.
-- Statistics: MIN, MAX, AVG; reset from the panel. Trend chart, drawn from the first reading.
+- MIN, MAX and AVG can be reset from the panel. In the 0.22.2 pre-release they share the unit beside the main reading when all three use it. With mixed prefixes, a hidden main unit or `OL`, each statistic shows its own unit. The trend chart starts at the first reading.
 
 ![Digital multimeter bar graph with 0.5 V divisions on the 2.5 V range](https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/multimeter-range.png)
 

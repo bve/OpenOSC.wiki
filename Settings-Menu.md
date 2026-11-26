@@ -56,6 +56,8 @@ In **Settings → Display → Tooltips**, switch **Usage tips**, **Action unavai
 | USB Remote | Let a computer control the device ([[USB and Remote Mode]]) |
 | Screenshots | Built-in screenshot viewer ([[Screenshots and Captures]]) |
 | Clear screenshots | Delete all screenshots (asks first) |
+| Waveforms | Browse saved captures by name and size. F3 deletes the selected file after confirmation (0.22.2 pre-release). [[Screenshots and Captures]] |
+| Clear waveforms | Delete saved waveform files after confirmation. F4 stops the operation partway (0.22.2 pre-release) |
 
 ## Device
 

@@ -3,7 +3,7 @@ Every menu and panel of OpenOSC on one page. Each branch shows how you get there
 - `→` marks a sub-page.
 - `(703)` and `(706)` mark rows that exist on one model only.
 - Rows marked *action* run when you press **MENU**.
-- Options marked `(0.22.0 pre-release)` require that version or newer.
+- Version labels indicate when a preview option first becomes available.
 
 ## Settings (hold MENU for 1 s)
 
@@ -40,7 +40,9 @@ Settings
 │   ├── USB controller .................... [Disabled | Enabled | Auto (0.22.0 pre-release)]  (200/100 only)
 │   ├── USB Remote ........................ action
 │   ├── Screenshots ....................... screenshot viewer
-│   └── Clear screenshots ................. action (asks first)
+│   ├── Clear screenshots ................. action (asks first)
+│   ├── Waveforms ......................... file list with Delete (0.22.2 pre-release)
+│   └── Clear waveforms ................... action (asks first, 0.22.2 pre-release)
 └── Device
     ├── About ............................. version, model, libraries
     ├── Storage ........................... storage size, file system, free space
@@ -205,8 +207,6 @@ Analyze
 │   └── Deep memory ....................... [Longer record | Higher sample rate]
 ├── Decoder → ............................. see below
 ├── Rearm Single .......................... action
-├── Save waveform RAW ..................... action
-├── Save waveform CSV ..................... action
 ├── Save waveform CSV.gz .................. action (0.22.0 pre-release)
 ├── Save waveform RAW.gz .................. action (0.22.0 pre-release)
 ├── FFT spectrum .......................... action  (FFT settings in an FFT view)
@@ -217,6 +217,8 @@ Analyze
 ```
 
 With the default shortcut, hold **F4** to open the Cursors section directly. Press **Back** to return to the Cursor card with Time A selected, or Level a if only voltage cursors are on. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
+
+The 0.22.2 pre-release offers the two gzip save actions shown above. The 0.21.19 stable release offers **Save waveform CSV** and **Save waveform RAW**.
 
 ### Decoder (Analyze → Decoder)
 
@@ -293,14 +295,16 @@ Details: [[Multimeter]].
 
 ## Signal generator
 
-F1 opens **WAVEFORM**, F3 opens **PARAMETERS**, F2 the frequency editor.
+F1 opens **WAVEFORM**, F3 opens **PARAMETERS** and F2 opens the frequency or sample-rate editor.
 
 ```
 WAVEFORM (F1)
 ├── Wave .................................. [Sine | Square | Triangle | Half sine | Positive sine | Sawtooth]
+│                                            Arbitrary (0.22.1 pre-release)
+├── AWG file ............................... load a CSV table (0.22.1 pre-release)
 ├── Duty .................................. square waves
 ├── Level (703) / Amplitude (706)
-└── Frequency
+└── Frequency or Sample rate .............. Sample rate with Arbitrary selected
 
 PARAMETERS (F3)
 ├── Duty

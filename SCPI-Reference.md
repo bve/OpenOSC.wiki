@@ -72,7 +72,9 @@ In the 0.22.0 pre-release, with **Short window f/T → From the counter** select
 | `SYST:DISP:TIM[?]` | Read or set backlight timeout in seconds |
 | `SYST:DISP:DIM[?]` | Read or set dimmed backlight brightness in percent |
 
-Files are available in `SCREENSHOTS`, `LOGS`, `CAPTURES`, `DECODE` and `FRA` under `/openosc`. In the 0.22.0 pre-release, list `CAPTURES` to find `.CSV.GZ` and `.RAW.GZ` archives and download their gzip bytes using `MMEM:DATA?`. [File commands and binary format](https://github.com/bve/OpenOSC/blob/v0.22.0/docs/SCPI_DESKTOP.md#files)
+Files are available in `SCREENSHOTS`, `LOGS`, `CAPTURES`, `DECODE` and `FRA` under `/openosc`. List `CAPTURES` to find waveform files, including `.CSV.GZ` and `.RAW.GZ` archives. `MMEM:DATA?` returns the file bytes as stored. [File commands and binary format](https://github.com/bve/OpenOSC/blob/v0.22.2/docs/SCPI_DESKTOP.md#files)
+
+In the 0.22.2 pre-release, `MMEM:DEL` returns `-221` for files in `CAPTURES` while its on-device browser or confirmation is open. During **Clear waveforms**, `MMEM:DATA?` also returns `-221` for waveform files.
 
 ## Protocol decoder
 
@@ -109,7 +111,7 @@ Change decoder settings on the device ([[Protocol Decoders]]). The `ac_coupled` 
 
 | Command | |
 | --- | --- |
-| `SOUR:FUNC SIN\|SQU\|TRI\|HALF\|POS\|RAMP` | Waveform |
+| `SOUR:FUNC SIN\|SQU\|TRI\|HALF\|POS\|RAMP\|ARB` | Waveform. `ARB` is available on both models from 0.22.1 |
 | `SOUR:FREQ <f>` | Frequency |
 | `SOUR:PULS:DCYC <%>` | Duty (square) |
 | `OUTP ON\|OFF` | Output |
@@ -118,6 +120,8 @@ Change decoder settings on the device ([[Protocol Decoders]]). The `ac_coupled` 
 | `SOUR:VOLT <V>` | ZT706S: amplitude; units such as `mV` are accepted |
 
 On the other model, model-specific commands return `-241 Hardware missing`.
+
+From 0.22.1, `SOUR:ARB:DATA` loads an IEEE 488.2 definite-length block of little-endian 16-bit codes from 0 to 4095. Use `SOUR:ARB:DATA?` to read back the original codes, `SOUR:ARB:POIN?` for the point count, `SOUR:ARB:SOUR?` for the source and `SOUR:ARB:SRAT[?]` for the sample rate. With Arbitrary selected, `SOUR:FREQ` sets the repetition frequency. [AWG commands and PyVISA example](https://github.com/bve/OpenOSC/blob/v0.22.2/docs/AWG.md#load-a-waveform-over-scpivisa)
 
 ## Example
 

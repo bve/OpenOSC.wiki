@@ -1,11 +1,11 @@
-Six waveforms with digit-by-digit frequency entry. The generator keeps running in the background while you use the oscilloscope or the multimeter.
+Six built-in waveforms with digit-by-digit frequency entry. From 0.22.1, both models can also play an arbitrary waveform loaded from CSV or SCPI. The generator keeps running in the background while you use the oscilloscope or the multimeter.
 
 ## Keys
 
 | Key | Action |
 | --- | --- |
-| **F1 Wave** | Waveform panel: shape, duty, level or amplitude |
-| **F2 Frequency** | Frequency editor |
+| **F1 Wave** | Waveform panel: shape, duty, level, amplitude or AWG file |
+| **F2 Frequency / Sample rate** | Frequency editor for built-in waveforms, sample-rate editor for Arbitrary |
 | **F3 Params** | Parameters panel: duty, level, presets, layout |
 | **F4 Output** / **HOLD** | Output on/off |
 | **MODE** | Tap or hold for 1 s to return to the oscilloscope. In the scope, hold MODE to return to the generator |
@@ -28,6 +28,17 @@ On the generator screen, **←/→** step the frequency on the grid 1, 2 … 9 �
 The ZT703S DAC updates at up to **6.25 MS/s** in the **200/100** profile. The Sine and Positive sine limits in this profile are **223.2 kHz**. Near the limit the timer's steps are coarser. For example, a 200 kHz request produces about 198.4 kHz. [OpenOSC 0.21.8](https://github.com/bve/OpenOSC/releases/tag/v0.21.8)
 
 Duty is set for square waves.
+
+## Arbitrary waveforms
+
+Available on both models from the 0.22.1 pre-release. Create a CSV with one code from 0 to 4095 per line and copy it to `/openosc/AWG/` via Recovery. Select **Arbitrary** under **F1 Wave**, open **AWG file** and load the table with **MENU**. Set the sample rate with **F2**, then start playback with **F4 Output**.
+
+| Model | Points per table | Playback |
+| --- | --- | --- |
+| ZT703S | 2–1024 | 12-bit DAC |
+| ZT706S | 20–255 | The generator module plays each code rounded to the nearest 8-bit value |
+
+The repetition frequency is the applied sample rate divided by the number of points. The table is held in RAM. After a restart, load it again before starting playback. ZT706S output rates and levels are nominal pending hardware tests. [CSV limits and SCPI upload](https://github.com/bve/OpenOSC/blob/v0.22.2/docs/AWG.md)
 
 ## Level
 
