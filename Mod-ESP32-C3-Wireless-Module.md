@@ -1,6 +1,6 @@
 The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S and ZT706S. Both models use the same ESP32-C3 image. Hardware tests used the ZT703S. Support for the ZT706S was verified by building its firmware.
 
-We chose the ESP32-C3 for its lower cost and standby power. The chip is specified at 5 µA in deep sleep, compared with 10 µA for the original ESP32 with its RTC timer and memory retained. The SuperMini's regulator and power LED also draw current. OpenOSC puts the add-on into deep sleep when it is off or its idle timer expires. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)
+We chose the ESP32-C3 for its lower cost and standby current compared with the ESP32-S3. Espressif specifies a typical deep-sleep current of 5 µA for the ESP32-C3 and 7–8 µA for the ESP32-S3 with RTC memory retained, depending on whether its RTC peripherals stay powered. These figures describe the chips. Components such as the SuperMini's power LED can add to the current drawn from the instrument. OpenOSC puts the add-on into deep sleep when it is off or its idle timer expires. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
 
 ## What you need
 
@@ -11,7 +11,7 @@ We chose the ESP32-C3 for its lower cost and standby power. The chip is specifie
 ## First-time USB installation
 
 1. Download `esp32c3-addon-vX.Y.Z.bin` from the release. It contains the ESP bootloader, partition table, application and Recovery. Use this file for the first USB installation.
-2. Connect the SuperMini to the computer. Hold **BOOT** (GPIO9), press and release **RESET**, then release **BOOT**. Find the board's serial port, such as `/dev/ttyACM0` on Linux or `COM3` on Windows.
+2. Before wiring the SuperMini to the instrument, connect the module to the computer by USB. Hold **BOOT** (GPIO9), press and release **RESET**, then release **BOOT**. Find the board's serial port, such as `/dev/ttyACM0` on Linux or `COM3` on Windows.
 3. Install esptool and write the complete image at address `0x0`. Replace the port and file name with yours.
 
    ```sh
@@ -25,17 +25,18 @@ We chose the ESP32-C3 for its lower cost and standby power. The chip is specifie
 
 ## Wiring
 
-Power off both boards before wiring. Use 3.3 V logic and a common ground.
+Disconnect power before wiring. The instrument powers the SuperMini from its **VDD** pad at about 3.0 V. Connect it directly to the SuperMini pad marked **3.3** or **3V3** and use a common ground. The ESP32-C3 supply range is 3.0–3.6 V. [Espressif hardware design guidelines](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html)
 
-| ESP32-C3 SuperMini | ZT703S / ZT706S debug pad | Purpose |
+| ESP32-C3 SuperMini | ZT703S / ZT706S pad | Purpose |
 | --- | --- | --- |
+| 3V3 (marked 3.3) | VDD (about 3.0 V) | Add-on power |
 | GPIO4 | SWCLK / TCK (PA14) | Instrument TX and module wake |
 | GPIO3 | SWDIO / TMS (PA13) | Module TX |
 | GND | GND | Signal ground |
 
-For a bench setup, power the SuperMini through its own USB connector. An internal installation needs a regulated supply sized for the module's Wi-Fi current peaks. Keep any external SWD programmer disconnected while using the module. The photo shows a ZT703S installation. Use the signal names in the table to find the pads on your board. [STM32H7B0 datasheet](https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf)
+Keep any external SWD programmer disconnected while using the module. The photo shows a ZT703S installation. Use the signal names in the table to find the pads on your board. [STM32H7B0 datasheet](https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf)
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/supermini.jpg" width="440" alt="ESP32-C3 SuperMini fitted to the ZT703S board, showing the GPIO4 and GPIO3 connections">
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/supermini.jpg" width="440" alt="ESP32-C3 SuperMini fitted to the ZT703S board, showing the power and SWD connections">
 
 ## Connect from the instrument
 
