@@ -54,13 +54,13 @@ Keep any external SWD programmer disconnected while using the module. The photo 
 
 The web admin opens without a separate login. **Wi-Fi** configures AP and Station modes, the AP password and transmit power. **Services** controls SCPI, idle sleep and browser time synchronization.
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-network.png" width="800" alt="Wireless Module Wi-Fi tab with the connection mode, station network, access point password and transmit power settings">
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-network.png?v=0.22.5" width="800" alt="Wireless Module Wi-Fi tab with the connection mode, station network, access point password and transmit power settings">
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-services.png" width="800" alt="Wireless Module web admin Services tab with Wi-Fi SCPI, Bluetooth LE, idle sleep and time synchronization">
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-services.png?v=0.22.5" width="800" alt="Wireless Module web admin Services tab with Wi-Fi SCPI, Bluetooth LE, idle sleep and time synchronization">
 
-**Files** browses the instrument's SPI flash under `/openosc`. Use it to download, upload, rename and delete files, and create or remove folders. If the scope is continuously rolling or waiting for a trigger, put it in **HOLD** before transferring files or sending wireless commands.
+**Files** browses the instrument's SPI flash under `/openosc`. Select a folder in the **Folders** tree to see its contents. You can download, upload, rename and delete files, and create or remove folders. If the scope is continuously rolling or waiting for a trigger, put it in **HOLD** before transferring files or sending wireless commands.
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-files.png" width="390" alt="Wireless Module file manager on a phone showing folders, file sizes, download, rename and delete">
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-files.png?v=0.22.5" width="800" alt="Wireless Module file manager with a folder tree, the selected SCREENSHOTS folder and actions for two example files">
 
 ## Wireless SCPI
 
@@ -74,15 +74,15 @@ The three transports share one wireless SCPI session. Ordinary wireless function
 
 ## Update the module over Wi-Fi
 
-Open **Firmware** in the web admin and choose the file for the action you want.
+Open **ESP32-C3 Update** in the web admin and choose the file for the action you want. Use OpenOSC Recovery on the instrument to update the instrument firmware.
 
 | File | Action |
 | --- | --- |
-| `esp32c3-addon-app-vX.Y.Z.bin` | **Update firmware** |
+| `esp32c3-addon-app-vX.Y.Z.bin` | **Update module app** |
 | `esp32c3-addon-recovery-vX.Y.Z.bin` | **Update Recovery** |
 | `esp32c3-addon-vX.Y.Z.bin` | Full USB installation with esptool at `0x0` |
 
 Keep the tab open during an application update. The module restarts in ESP Recovery and the browser resumes the upload on the same Wi-Fi network. If the instrument shows **Companion link timed out** after the web admin returns, select **Power** in **Wireless Module** to reconnect. If the ESP application cannot start, hold **GPIO7** to **GND** while resetting the SuperMini to enter its Recovery.
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-firmware.png" width="360" alt="Wireless Module Firmware tab with separate application and Recovery update controls">
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-recovery.png" width="360" alt="ESP32-C3 Recovery web page with controls to start the installed firmware or upload an application image">
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-firmware.png?v=0.22.5" width="390" alt="ESP32-C3 Update tab with separate Module application and Module Recovery controls">
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-recovery.png?v=0.22.5" width="390" alt="ESP32-C3 Recovery web page with controls to start the module application or upload an application image">
