@@ -1,7 +1,7 @@
 ## Current versions
 
 - [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) is the latest stable release.
-- [0.22.2 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.2) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
+- [0.22.4 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.4) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
 
 ## Version numbers
 
@@ -13,14 +13,19 @@
 
 ## What a release contains
 
-Every release is a GitHub release `vX.Y.Z` with exactly four files:
+GitHub releases are tagged `vX.Y.Z`. Releases that include the Wireless Module use versioned STM32 Recovery and firmware file names and ship three ESP32-C3 images.
 
 | File | For |
 | --- | --- |
-| `OpenOSC-Recovery-ZT703S.ZTK` | Recovery, ZT703S |
-| `OpenOSC-Firmware-ZT703S.OSC` | Firmware, ZT703S |
-| `OpenOSC-Recovery-ZT706S.ZTK` | Recovery, ZT706S |
-| `OpenOSC-Firmware-ZT706S.OSC` | Firmware, ZT706S |
+| `OpenOSC-Recovery-ZT703S-vX.Y.Z.ZTK` | Recovery, ZT703S |
+| `OpenOSC-Firmware-ZT703S-vX.Y.Z.OSC` | Firmware, ZT703S |
+| `OpenOSC-Recovery-ZT706S-vX.Y.Z.ZTK` | Recovery, ZT706S |
+| `OpenOSC-Firmware-ZT706S-vX.Y.Z.OSC` | Firmware, ZT706S |
+| `esp32c3-addon-vX.Y.Z.bin` | ESP32-C3 full USB installer |
+| `esp32c3-addon-app-vX.Y.Z.bin` | ESP32-C3 application update over Wi-Fi |
+| `esp32c3-addon-recovery-vX.Y.Z.bin` | ESP32-C3 Recovery update over Wi-Fi |
+
+Earlier releases use the four STM32 names without a version suffix. See the [Wireless Module guide](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module) for the ESP32-C3 installation steps.
 
 The release notes list what is new, whether Recovery changed (and whether updating it is required), known issues and the SHA-256 of every file.
 
@@ -32,6 +37,6 @@ The release notes list what is new, whether Recovery changed (and whether updati
 ## Making a release (maintainers)
 
 1. Update `VERSION` and commit `Release X.Y.Z`.
-2. Clean build of all four environments: `pio run -t clean && pio run`.
-3. Check the four files and compute SHA-256.
-4. Push, then create the pre-release `vX.Y.Z` with the four files and the notes.
+2. Run `python3 scripts/build_firmware.py` to build both instruments and the add-on.
+3. Check the seven files in `build/releases/vX.Y.Z/assets/` against the generated `SHA256SUMS`.
+4. Push, then create the pre-release `vX.Y.Z` with the seven assets and the notes.

@@ -39,6 +39,10 @@ generator and Bode analyzer from a browser over USB using Web Serial.
 [Open the web app](https://fyfar.github.io/openosc-panel/) ·
 [OpenOSC Panel repository](https://github.com/Fyfar/openosc-panel)
 
+## Wireless Module
+
+The optional ESP32-C3 add-on for ZT703S provides SCPI over Wi-Fi or Bluetooth LE and a browser file manager. [Installation and connection instructions](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module)
+
 ## Desktop app
 
 [Flavio Morsoletto (fletto2)](https://github.com/fletto2) built zoyi_gui, a desktop app for Windows,

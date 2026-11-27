@@ -7,10 +7,10 @@ Installation has two steps: first the **Recovery** bootloader, then the **OpenOS
 
 | Model | Step 1: Recovery | Step 2: firmware |
 | --- | --- | --- |
-| ZT703S | `OpenOSC-Recovery-ZT703S.ZTK` | `OpenOSC-Firmware-ZT703S.OSC` |
-| ZT706S | `OpenOSC-Recovery-ZT706S.ZTK` | `OpenOSC-Firmware-ZT706S.OSC` |
+| ZT703S | `OpenOSC-Recovery-ZT703S-vX.Y.Z.ZTK` | `OpenOSC-Firmware-ZT703S-vX.Y.Z.OSC` |
+| ZT706S | `OpenOSC-Recovery-ZT706S-vX.Y.Z.ZTK` | `OpenOSC-Firmware-ZT706S-vX.Y.Z.OSC` |
 
-Files for the other model are rejected, so a mix-up cannot install the wrong image.
+Earlier releases and local builds use the same names without the version suffix. The selected file must match your model.
 
 ## Step 1: install Recovery
 

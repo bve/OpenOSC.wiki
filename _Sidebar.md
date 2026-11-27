@@ -23,6 +23,7 @@
 
 **Hardware Mods**
 - [[Overview|Hardware Mods]]
+- [[ESP32-C3 Wireless Module|Mod-ESP32-C3-Wireless-Module]]
 - [[Larger NOR Flash|Mod-Larger-NOR-Flash]]
 - [[4.2 V Charger|Mod-Battery-Charger]]
 - [[FPGA and Fast ADC|Mod-FPGA-and-Fast-ADC]]

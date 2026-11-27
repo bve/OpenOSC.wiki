@@ -1,0 +1,82 @@
+The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S. The add-on was tested on the ZT703S.
+
+We chose the ESP32-C3 for its lower cost and standby power. The chip is specified at 5 µA in deep sleep, compared with 10 µA for the original ESP32 with its RTC timer and memory retained. The SuperMini's regulator and power LED also draw current. OpenOSC puts the add-on into deep sleep when it is off or its idle timer expires. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)
+
+## What you need
+
+- A ZT703S and an ESP32-C3 SuperMini with at least 4 MB of flash.
+- A USB data cable for the SuperMini.
+- An [OpenOSC release](https://github.com/bve/OpenOSC/releases) that includes `esp32c3-addon-vX.Y.Z.bin`. Install the ZT703S `.OSC` from the same release using [OpenOSC Recovery](https://github.com/bve/OpenOSC/wiki/Updating).
+
+## First-time USB installation
+
+1. Download `esp32c3-addon-vX.Y.Z.bin` from the release. It contains the ESP bootloader, partition table, application and Recovery. Use this file for the first USB installation.
+2. Connect the SuperMini to the computer. Hold **BOOT** (GPIO9), press and release **RESET**, then release **BOOT**. Find the board's serial port, such as `/dev/ttyACM0` on Linux or `COM3` on Windows.
+3. Install esptool and write the complete image at address `0x0`. Replace the port and file name with yours.
+
+   ```sh
+   python -m pip install "esptool>=5,<6"
+   python -m esptool --chip esp32c3 --port /dev/ttyACM0 --before no-reset write-flash 0x0 esp32c3-addon-vX.Y.Z.bin
+   ```
+
+4. After esptool finishes verification, release **BOOT** if held and briefly press **RESET**. The module can go to sleep and disappear from USB until the instrument wakes it.
+
+[Espressif ESP32-C3 boot-mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html)
+
+## Wiring
+
+Power off both boards before wiring. Use 3.3 V logic and a common ground.
+
+| ESP32-C3 SuperMini | ZT703S debug pad | Purpose |
+| --- | --- | --- |
+| GPIO4 | SWCLK / TCK (PA14) | Instrument TX and module wake |
+| GPIO3 | SWDIO / TMS (PA13) | Module TX |
+| GND | GND | Signal ground |
+
+For a bench setup, power the SuperMini through its own USB connector. An internal installation needs a regulated supply sized for the module's Wi-Fi current peaks. Keep any external SWD programmer disconnected while using the module.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/supermini.jpg" width="440" alt="ESP32-C3 SuperMini fitted to the ZT703S board, showing the GPIO4 and GPIO3 connections">
+
+## Connect from the instrument
+
+1. Hold **MENU**, open **Wireless Module**, then select **Power** to wake the add-on.
+2. Select **Wi-Fi mode → Access point**. Connect to the `OpenOSC-xxxxxx` network shown by the instrument. Its suffix comes from the board's Wi-Fi MAC address. The default AP password is `12345678`. Open [192.168.4.1](http://192.168.4.1/) if the captive portal does not open.
+3. To join an existing 2.4 GHz Wi-Fi network, use **Find Wi-Fi networks** on the instrument or **Join a network** in the web admin. Select **Station** to reconnect to the saved network. Open the station IP shown on the instrument.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/instrument-menu.png" width="480" alt="Wireless Module menu on the ZT703S with power on and Access point selected">
+
+**Wi-Fi TX power** sets the radio's output limit. **Sleep when idle** defaults to five minutes. Turn **Power** off in the menu when you are finished. For FAT file timestamps, set the module clock from the web admin or via network time, then select **Sync time** on the instrument.
+
+## Web administration
+
+The web admin opens without a separate login. **Wi-Fi** configures AP and Station modes, the AP password and transmit power. **Services** controls SCPI, idle sleep and browser time synchronization.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-services.png" width="800" alt="Wireless Module web admin Services tab with Wi-Fi SCPI, Bluetooth LE, idle sleep and time synchronization">
+
+**Files** browses the instrument's SPI flash under `/openosc`. Use it to download, upload, rename and delete files, and create or remove folders. If the scope is continuously rolling or waiting for a trigger, put it in **HOLD** before transferring files or sending wireless commands.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-files.png" width="390" alt="Wireless Module file manager on a phone showing folders, file sizes, download, rename and delete">
+
+## Wireless SCPI
+
+| Transport | How to connect |
+| --- | --- |
+| Raw TCP | Enable **Wi-Fi SCPI** and connect to TCP port `5025` on the displayed IP. A VISA socket resource is `TCPIP0::<address>::5025::SOCKET`. |
+| WebSocket | Enable **Wi-Fi SCPI** and connect to `ws://192.168.4.1:5026/scpi` in AP mode. Substitute the station IP in Station mode. Commands end in a newline and replies arrive as a binary SCPI byte stream. |
+| Bluetooth LE | Enable **Bluetooth LE**, pair using the **BLE PIN** shown on the instrument and connect to the Nordic UART Service. |
+
+The three transports share one wireless SCPI session. Ordinary wireless functions work with STM32 readout protection enabled (RDP1). **Wireless SWD** is intended for RDP0 development units. The [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) uses USB Web Serial and needs its own WebSocket transport to connect over Wi-Fi.
+
+## Update the module over Wi-Fi
+
+Open **Firmware** in the web admin and choose the file for the action you want.
+
+| File | Action |
+| --- | --- |
+| `esp32c3-addon-app-vX.Y.Z.bin` | **Update firmware** |
+| `esp32c3-addon-recovery-vX.Y.Z.bin` | **Update Recovery** |
+| `esp32c3-addon-vX.Y.Z.bin` | Full USB installation with esptool at `0x0` |
+
+Keep the tab open during an application update. The module restarts in ESP Recovery and the browser resumes the upload on the same Wi-Fi network. If the instrument shows **Companion link timed out** after the web admin returns, select **Power** in **Wireless Module** to reconnect. If the ESP application cannot start, hold **GPIO7** to **GND** while resetting the SuperMini to enter its Recovery.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-firmware.png" width="390" alt="Wireless Module Firmware tab with separate application and Recovery update controls">

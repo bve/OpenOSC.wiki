@@ -3,7 +3,7 @@
 - [PlatformIO](https://platformio.org/) (CLI or the IDE extension).
 - Python 3 (comes with PlatformIO).
 
-The platform and the GCC cross-compiler are pinned in `platformio.ini` and installed automatically on the first build. All libraries are in `vendor/`; nothing is downloaded from package registries.
+PlatformIO installs the pinned platform and GCC toolchain on the first build. The STM32 project uses the libraries in `vendor/`.
 
 ## Build
 
@@ -23,6 +23,8 @@ pio run -e zt706s_recovery -e zt706s_firmware   # ZT706S only
 Each build folder also has `firmware.bin` and `firmware.elf`. The firmware `.bin` carries a board marker and is accepted by Recovery as well. The ZT706S environments extend the ZT703S ones and change only the board.
 
 The version comes from the `VERSION` file in the repository root.
+
+For a release that includes the Wireless Module, run `python3 scripts/build_firmware.py` to build the four STM32 targets and the ESP32-C3 add-on together. The command collects the versioned files under `build/releases/vX.Y.Z/assets/` and writes `SHA256SUMS` next to that directory. Use `--esp32-only` to build just the add-on for development. [Wireless Module installation](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module)
 
 ## Board definitions
 
