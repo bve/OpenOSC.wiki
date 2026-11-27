@@ -8,6 +8,7 @@ OpenOSC supports two models. Each has its own build; an image for one model is r
 | Signal generator | Built-in DAC output; square also by PWM | External generator module, up to 10 MHz (sine) |
 | Generator level | DAC level profiles (Low, High, Custom codes) | Amplitude in volts, 0.1 V steps |
 | Files | `ZT703S` in the file name | `ZT706S` in the file name |
+| [ESP32-C3 Wireless Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module) | Hardware tested | Build checked |
 
 Screen, storage (16 MiB external Flash), keys and most of the hardware are the same. The model is chosen at build time.
 

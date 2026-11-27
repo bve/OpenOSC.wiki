@@ -1,12 +1,12 @@
-The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S. The add-on was tested on the ZT703S.
+The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S and ZT706S. Both models use the same ESP32-C3 image. Hardware tests used the ZT703S. Support for the ZT706S was verified by building its firmware.
 
 We chose the ESP32-C3 for its lower cost and standby power. The chip is specified at 5 µA in deep sleep, compared with 10 µA for the original ESP32 with its RTC timer and memory retained. The SuperMini's regulator and power LED also draw current. OpenOSC puts the add-on into deep sleep when it is off or its idle timer expires. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)
 
 ## What you need
 
-- A ZT703S and an ESP32-C3 SuperMini with at least 4 MB of flash.
+- A ZT703S or ZT706S and an ESP32-C3 SuperMini with at least 4 MB of flash.
 - A USB data cable for the SuperMini.
-- An [OpenOSC release](https://github.com/bve/OpenOSC/releases) that includes `esp32c3-addon-vX.Y.Z.bin`. Install the ZT703S `.OSC` from the same release using [OpenOSC Recovery](https://github.com/bve/OpenOSC/wiki/Updating).
+- An [OpenOSC release](https://github.com/bve/OpenOSC/releases) that includes `esp32c3-addon-vX.Y.Z.bin`. Install your model's `.OSC` from the same release using [OpenOSC Recovery](https://github.com/bve/OpenOSC/wiki/Updating).
 
 ## First-time USB installation
 
@@ -27,13 +27,13 @@ We chose the ESP32-C3 for its lower cost and standby power. The chip is specifie
 
 Power off both boards before wiring. Use 3.3 V logic and a common ground.
 
-| ESP32-C3 SuperMini | ZT703S debug pad | Purpose |
+| ESP32-C3 SuperMini | ZT703S / ZT706S debug pad | Purpose |
 | --- | --- | --- |
 | GPIO4 | SWCLK / TCK (PA14) | Instrument TX and module wake |
 | GPIO3 | SWDIO / TMS (PA13) | Module TX |
 | GND | GND | Signal ground |
 
-For a bench setup, power the SuperMini through its own USB connector. An internal installation needs a regulated supply sized for the module's Wi-Fi current peaks. Keep any external SWD programmer disconnected while using the module.
+For a bench setup, power the SuperMini through its own USB connector. An internal installation needs a regulated supply sized for the module's Wi-Fi current peaks. Keep any external SWD programmer disconnected while using the module. The photo shows a ZT703S installation. Use the signal names in the table to find the pads on your board. [STM32H7B0 datasheet](https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf)
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/supermini.jpg" width="440" alt="ESP32-C3 SuperMini fitted to the ZT703S board, showing the GPIO4 and GPIO3 connections">
 
