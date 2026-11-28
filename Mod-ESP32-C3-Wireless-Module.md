@@ -1,5 +1,7 @@
 The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S and ZT706S. Both models use the same ESP32-C3 image. Hardware tests used the ZT703S. Support for the ZT706S was verified by building its firmware.
 
+When the instrument runs on battery power with its USB cable unplugged, Wi-Fi or Bluetooth LE eliminates the ground connection to the PC through the instrument's non-isolated USB port. This removes the USB ground-loop path and lets you move the instrument around your work area while staying connected to the PC.
+
 We chose the ESP32-C3 for its lower cost and standby current compared with the ESP32-S3. Espressif specifies a typical deep-sleep current of 5 µA for the ESP32-C3 and 7–8 µA for the ESP32-S3 with RTC memory retained, depending on whether its RTC peripherals stay powered. These figures describe the chips. Components such as the SuperMini's power LED can add to the current drawn from the instrument. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
 
 While the instrument is on, turning **Power** off in **Wireless Module** or reaching the idle timeout puts the add-on into deep sleep. Switching off the instrument cuts power to its VDD pad. The ESP32-C3 then draws no current from the battery.
