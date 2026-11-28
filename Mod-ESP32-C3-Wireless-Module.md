@@ -1,3 +1,8 @@
+> [!WARNING]
+> **This hardware modification is optional.**
+>
+> Do not use the Wireless Module if you think its 2.4 GHz Wi-Fi or Bluetooth LE transmissions could interfere with your measurements.
+
 The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S and ZT706S. Both models use the same ESP32-C3 image. Hardware tests used the ZT703S. Support for the ZT706S was verified by building its firmware.
 
 When the instrument runs on battery power with its USB cable unplugged, Wi-Fi or Bluetooth LE eliminates the ground connection to the PC through the instrument's non-isolated USB port. This removes the USB ground-loop path and lets you move the instrument around your work area while staying connected to the PC.
