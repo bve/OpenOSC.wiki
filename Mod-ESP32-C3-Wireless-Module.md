@@ -1,3 +1,10 @@
+> [!TIP]
+> **Full remote control over Wi-Fi with no galvanic connection to the computer.**
+>
+> Wireless SCPI accepts the same command set as USB SCPI. You can control the oscilloscope, multimeter, signal generator and Bode analyzer and read their data, as described in [[USB and Remote Mode]]. The web admin adds a browser file manager for the instrument's SPI flash.
+>
+> Run the instrument on battery with every USB cable unplugged, including the charger. The radio link then has no conductive path to the computer. The probe ground can sit at the potential of the circuit under test without forming a ground loop through the PC. The input voltage ratings still apply.
+
 > [!WARNING]
 > **This hardware modification is optional.**
 >
@@ -77,7 +84,7 @@ The web admin opens without a separate login. **Wi-Fi** configures AP and Statio
 | WebSocket | Enable **Wi-Fi SCPI** and connect to `ws://192.168.4.1:5026/scpi` in AP mode. Substitute the station IP in Station mode. Commands end in a newline and replies arrive as a binary SCPI byte stream. |
 | Bluetooth LE | Enable **Bluetooth LE**, pair using the **BLE PIN** shown on the instrument and connect to the Nordic UART Service. |
 
-The three transports share one wireless SCPI session. Ordinary wireless functions work with STM32 readout protection enabled (RDP1). **Wireless SWD** is intended for RDP0 development units. The [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) uses USB Web Serial and needs its own WebSocket transport to connect over Wi-Fi.
+The three transports share one wireless SCPI session and use the same command parser as USB. An open USB serial session takes priority, so close it before connecting wirelessly. Wireless transfers are slower than USB, which matters most for large waveform reads. Ordinary wireless functions work with STM32 readout protection enabled (RDP1). **Wireless SWD** is intended for RDP0 development units. The [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) uses USB Web Serial and needs its own WebSocket transport to connect over Wi-Fi.
 
 ## Update the module over Wi-Fi
 
