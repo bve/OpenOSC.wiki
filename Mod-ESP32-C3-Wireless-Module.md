@@ -93,3 +93,7 @@ Keep the tab open during an application update. The module restarts in ESP Recov
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-firmware-v0.22.5.png" width="390" alt="ESP32-C3 Update tab with separate Module application and Module Recovery controls">
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-recovery-v0.22.5.png" width="390" alt="ESP32-C3 Recovery web page with controls to start the module application or upload an application image">
+
+## Signal quality in my tests
+
+On my ZT703S, I found no noticeable difference in signal quality with the Wireless Module off, connected to Wi-Fi at idle, or exchanging traffic. Both probes were connected to the built-in generator's 1 kHz square-wave output. I compared captures at 6.25 and 100 MS/s with Wi-Fi transmit power set to 11 dBm. The USB cable stayed connected to read the raw samples.
