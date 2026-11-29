@@ -28,16 +28,27 @@ While the instrument is on, turning **Power** off in **Wireless Module** or reac
 
 1. Download `esp32c3-addon-vX.Y.Z.bin` from the release. It contains the ESP bootloader, partition table, application and Recovery. Use this file for the first USB installation.
 2. Before wiring the SuperMini to the instrument, connect the module to the computer by USB. Hold **BOOT** (GPIO9), press and release **RESET**, then release **BOOT**. Find the board's serial port, such as `/dev/ttyACM0` on Linux or `COM3` on Windows.
-3. Install esptool and write the complete image at address `0x0`. Replace the port and file name with yours.
+3. With Python 3.10 or newer, run the commands for your OS from the folder containing the downloaded image. Replace the example serial port and `esp32c3-addon-vX.Y.Z.bin` with your SuperMini's port and the release file name. `write-flash` writes the complete USB image at address `0x0`.
 
-   ```sh
-   python -m pip install "esptool>=5,<6"
-   python -m esptool --chip esp32c3 --port /dev/ttyACM0 --before no-reset write-flash 0x0 esp32c3-addon-vX.Y.Z.bin
+   **Linux**
+
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/python -m pip install "esptool>=5,<6"
+   .venv/bin/python -m esptool --chip esp32c3 --port /dev/ttyACM0 --before no-reset write-flash 0x0 "esp32c3-addon-vX.Y.Z.bin"
+   ```
+
+   **Windows (PowerShell)**
+
+   ```powershell
+   py -3 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install "esptool>=5,<6"
+   .\.venv\Scripts\python.exe -m esptool --chip esp32c3 --port COM3 --before no-reset write-flash 0x0 "esp32c3-addon-vX.Y.Z.bin"
    ```
 
 4. After esptool finishes verification, release **BOOT** if held and briefly press **RESET**. The module can go to sleep and disappear from USB until the instrument wakes it.
 
-[Espressif ESP32-C3 boot-mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html)
+[Espressif ESP32-C3 boot-mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html) · [esptool command reference](https://docs.espressif.com/projects/esptool/en/latest/esp32c3/esptool/basic-commands.html)
 
 ## Wiring
 
