@@ -154,6 +154,7 @@ Analyze
 │       │   ├── CHn digital offset ........ number
 │       │   ├── Grid ...................... [Full | Major | Axes | None]
 │       │   ├── Grid brightness ........... [0–100%]
+│       │   ├── Square grid ............... [Off | On]  (0.22.10 pre-release)
 │       │   └── MATH ...................... [Off | CH1+CH2 | CH1-CH2]
 │       ├── Capture rendering
 │       │   ├── Samples ................... [Peak | HD mean | Auto (HD/Peak)]

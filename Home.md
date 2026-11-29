@@ -8,7 +8,7 @@
 ## Current versions
 
 - **Stable** [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) adds pulse width, runt and rise/fall triggers, on-device DMM session logging and exact free-space checks for waveform CSV. [Scope triggers](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger) · [DMM logging](https://github.com/bve/OpenOSC/wiki/Multimeter#logging)
-- **Preview** [0.22.2 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.2) adds waveform browsing and deletion and refines the multimeter display. The 0.22 series also includes gzip waveform exports and arbitrary waveform generation on both models. Hardware testing used the ZT703S. ZT706S packages were checked through builds and host tests. [Update instructions](https://github.com/bve/OpenOSC/wiki/Updating)
+- **Preview** [0.22.10 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.10) adds an optional [square grid](https://github.com/bve/OpenOSC/wiki/Oscilloscope#square-grid) and [parallel SCPI control](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together) of the scope, multimeter and generator. The 0.22 series also includes gzip waveform exports, arbitrary waveform generation on both models and the [Wireless Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module) with a built-in OpenOSC Panel. The release notes list the hardware checks. [Update instructions](https://github.com/bve/OpenOSC/wiki/Updating)
 
 ## Getting started
 

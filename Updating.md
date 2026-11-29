@@ -1,6 +1,6 @@
 New releases are installed through Recovery. You do not need to repeat step 1 of the [[Installation]] unless a release says so.
 
-1. Download the `.OSC` file for your model from the [stable release](https://github.com/bve/OpenOSC/releases/latest) or the [0.22.2 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.2). Each release lists SHA-256 checksums.
+1. Download the `.OSC` file for your model from the [stable release](https://github.com/bve/OpenOSC/releases/latest) or the [0.22.10 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.10). Each release lists SHA-256 checksums.
 2. Hold **F2** while the device starts to open [[Recovery]].
 
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/menu.png" width="320" alt="Recovery main menu">
@@ -19,6 +19,8 @@ New releases are installed through Recovery. You do not need to repeat step 1 of
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/update-complete.png" width="320" alt="UPDATE COMPLETE">
 
 You can also enter Recovery from the running firmware: **Settings → Files & USB → Recovery / USB files**, or the SCPI command `SYST:REC`.
+
+For a release with bundled language fonts, use a Recovery version that can install `.OSC` packages. Recovery installs the fonts with the firmware. If your Recovery cannot read the package, install the matching `.ZTK` first.
 
 ## Settings are kept
 

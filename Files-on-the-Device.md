@@ -52,6 +52,12 @@ The battery display correction is stored in `settings.json` as `power.battery_ga
 
 Before loading older firmware, save an **Enabled** or **Disabled** USB controller choice if you have been using **Auto**. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
 
+### Theme key added in the 0.22.10 pre-release
+
+| File | Key | Values |
+| --- | --- | --- |
+| `theme.json` | `plot.square_grid` | `true` for the 10 × 5 [square grid](https://github.com/bve/OpenOSC/wiki/Oscilloscope#square-grid). Written only while the option is on. A theme without the key uses the default 10 × 8 grid |
+
 ## If the file system is damaged
 
 [[Recovery]] can check and repair FAT (**CHECK / REPAIR FAT**) and, as a last resort, format the storage (**FORMAT EXTERNAL DISK**, which deletes all files including your calibration files).

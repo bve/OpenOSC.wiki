@@ -1,7 +1,7 @@
 ## Current versions
 
 - [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) is the latest stable release.
-- [0.22.4 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.4) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
+- [0.22.10 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.10) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
 
 ## Version numbers
 
@@ -37,6 +37,6 @@ The release notes list what is new, whether Recovery changed (and whether updati
 ## Making a release (maintainers)
 
 1. Update `VERSION` and commit `Release X.Y.Z`.
-2. Run `python3 scripts/build_firmware.py` to build both instruments and the add-on.
+2. Run `python3 scripts/build_firmware.py --panel` to build both instruments and the add-on with OpenOSC Panel. Put a compatible Panel checkout in `private/openosc-panel` and use Node.js 22.18 or later. [Panel build instructions](https://github.com/bve/OpenOSC/blob/v0.22.10/src/esp32c3/README.md#built-in-openosc-panel)
 3. Check the seven files in `build/releases/vX.Y.Z/assets/` against the generated `SHA256SUMS`.
-4. Push, then create the pre-release `vX.Y.Z` with the seven assets and the notes.
+4. Push, then create the pre-release `vX.Y.Z` with the seven images, `SHA256SUMS` and the notes.

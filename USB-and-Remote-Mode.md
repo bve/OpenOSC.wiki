@@ -36,6 +36,7 @@ If a host cannot see the device on Auto, select **Enabled** to keep USB data ava
 
 [Fyfar](https://github.com/Fyfar) built OpenOSC Panel to control the oscilloscope, multimeter, signal
 generator and Bode analyzer from a browser over USB using Web Serial.
+From 0.22.8, the Wireless Module also serves Panel over Wi-Fi and offers a download for Web Bluetooth. [Built-in OpenOSC Panel](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module#built-in-openosc-panel)
 [Open the web app](https://fyfar.github.io/openosc-panel/) ·
 [OpenOSC Panel repository](https://github.com/Fyfar/openosc-panel)
 
@@ -58,6 +59,8 @@ The instrument identity follows the active screen:
 - **Multimeter** profile while the multimeter is in use.
 
 Both profiles use command sets compatible with common PC software for bench oscilloscopes and multimeters. Generator commands work in both. Switching between oscilloscope and multimeter re-connects USB (about 0.3 s): reopen the connection and check `*IDN?`. Switching to the generator screen does not change the profile.
+
+In the 0.22.10 pre-release, `SYST:PAR ON` keeps the current profile and serves the scope, multimeter and generator together. `SYST:MODE` then changes only the screen and keeps the USB session. [Parallel mode](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together)
 
 ## Remote mode
 

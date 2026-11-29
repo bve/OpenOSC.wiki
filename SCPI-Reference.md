@@ -15,6 +15,7 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `*CLS`, `SYST:ERR?`, `*ESR?`, `*STB?` | Status and error queue |
 | `*OPC?`, `*WAI` | Wait for multimeter commands and single captures |
 | `SYST:MODE SCOPe\|DMM\|GENerator` | Select the Oscilloscope, Multimeter or Generator screen directly |
+| `SYST:PAR ON\|OFF`, `SYST:PAR?` | Serve the scope, multimeter and generator in one session (0.22.10 pre-release). [Parallel mode](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together) |
 | `SYST:REM ON\|OFF` | Remote mode |
 | `SYST:KEY <key>[,<ms>]` | Press a panel key. For example, `SYST:KEY F1,1200` holds F1 for 1.2 s. `*OPC?` waits for release and handling |
 | `SYST:CLOC:MODE 200\|280\|360` | [[Performance Profiles]] |
@@ -60,6 +61,19 @@ These extensions are available from 0.21.9. Both USBTMC and CDC support them. Th
 In RUN, `WAV:FRAM?` and `WAV:ENV?` wait for a fresh capture. Set the host read timeout above the configured record duration plus one second. In HOLD and after a completed Single, they return the held record.
 
 In the 0.22.0 pre-release, with **Short window f/T → From the counter** selected, the final `frequency_source` field of `WAV:MEAS?` may be `CNT` or `CNT?`. Both indicate frequency and period from the hardware counter. `CNT?` is the approximate case. The other sources are `NONE`, `EDGE` and `SPEC`. The **Trace f (~)** display option leaves `CHAN<n>:FCNT?` and `MEAS:FCNT?` reporting the hardware counter. [Measurement fields](https://github.com/bve/OpenOSC/blob/v0.22.0/docs/SCPI_DESKTOP.md#measurements)
+
+## Scope, multimeter and generator together
+
+In the 0.22.10 pre-release, `SYST:PAR ON` lets one session control the scope, the multimeter and the generator. The mode is off by default and after a restart. `SYST:PAR OFF` turns it off and `SYST:PAR?` reads `1` or `0`. If the device cannot change the mode at that moment, for example during Auto Setup, it returns `-221` and keeps its state.
+
+- The profile in force when the mode turns on stays in use. `*IDN?` keeps reporting `DS1052` or `XDM1041`, and unprefixed commands follow that profile.
+- Scope commands, `SYST:DMM:...` and DMM commands prefixed with `DMM:`, such as `DMM:CONF:VOLT:DC`, `DMM:READ?` or `DMM:AUTO`, work from either profile. Unprefixed DMM commands such as `MEAS?` still need the DMM profile.
+- `DMM:AUTO` selects the multimeter's automatic range. In the scope profile, `AUTO` is the short form of `AUToscale`.
+- While the mode is on, `SYST:MODE` changes only the screen and keeps the session. After `SYST:PAR OFF`, the profile follows the selected screen again. If it changes, the session restarts as after `SYST:MODE`.
+- On the ZT703S, turning the mode on from the DMM profile can re-enumerate USB while the scope powers up. Reconnect and check `SYST:PAR?` before you send the command again.
+- A DMM command that starts an operation, such as a function, `AUTO` or a range, holds the next command of its session for up to 8 s. `*OPC?` and `*WAI` hold only the session that sent them. To read scope frames while the DMM changes function, use USBTMC for the scope and the serial port for the DMM and generator, or poll `TRIG:STAT?`, `ACQ:FRAM?` and the sequence field of `SYST:DMM:RES?`.
+
+[Command table and waiting rules](https://github.com/bve/OpenOSC/blob/v0.22.10/docs/SCPI_DESKTOP.md#scope-dmm-and-generator-together)
 
 ## Files and idle settings
 

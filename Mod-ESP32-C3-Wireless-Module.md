@@ -62,7 +62,7 @@ Keep any external SWD programmer disconnected while using the module. The photo 
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/instrument-menu.png" width="480" alt="Wireless Module menu on the ZT703S with power on and Access point selected">
 
-**Wi-Fi TX power** sets the radio's output limit. **Sleep when idle** defaults to five minutes. Turn **Power** off in the menu when you are finished. For FAT file timestamps, set the module clock from the web admin or via network time, then select **Sync time** on the instrument.
+**Wi-Fi TX power** sets the radio's output limit. **Sleep when idle** defaults to 15 minutes. Turn **Power** off in the menu when you are finished. For FAT file timestamps, set the module clock from the web admin or via network time, then select **Sync time** on the instrument.
 
 ## Web administration
 
@@ -81,10 +81,18 @@ The web admin opens without a separate login. **Wi-Fi** configures AP and Statio
 | Transport | How to connect |
 | --- | --- |
 | Raw TCP | Enable **Wi-Fi SCPI** and connect to TCP port `5025` on the displayed IP. A VISA socket resource is `TCPIP0::<address>::5025::SOCKET`. |
-| WebSocket | Enable **Wi-Fi SCPI** and connect to `ws://192.168.4.1:5026/scpi` in AP mode. Substitute the station IP in Station mode. Commands end in a newline and replies arrive as a binary SCPI byte stream. |
+| WebSocket | Enable **Wi-Fi SCPI** and connect to `ws://192.168.4.1:5026/scpi` in AP mode. In Station mode, use `ws://openosc.local:5026/scpi` or the station IP. Commands end in a newline and replies arrive as a binary SCPI byte stream. |
 | Bluetooth LE | Enable **Bluetooth LE**, pair using the **BLE PIN** shown on the instrument and connect to the Nordic UART Service. |
 
-The three transports share one wireless SCPI session and use the same command parser as USB. An open USB serial session takes priority, so close it before connecting wirelessly. Wireless transfers are slower than USB, which matters most for large waveform reads. Ordinary wireless functions work with STM32 readout protection enabled (RDP1). **Wireless SWD** is intended for RDP0 development units. The [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) uses USB Web Serial and needs its own WebSocket transport to connect over Wi-Fi.
+The three transports share one wireless SCPI session and use the same command parser as USB. An open USB serial session takes priority, so close it before connecting wirelessly. Wireless transfers are slower than USB, which matters most for large waveform reads. Ordinary wireless functions work with STM32 readout protection enabled (RDP1). **Wireless SWD** is intended for RDP0 development units.
+
+The link between the instrument and the module starts at 500 kbaud after each wake. From 0.22.7, both sides negotiate up to 4 Mbaud and step down when replies are missed. Update the instrument firmware and the module app together to use the faster link. In the 0.22.10 pre-release, a single-channel live preview of up to 320 min/max pairs can fit in one link transfer at 4 Mbaud.
+
+## Built-in OpenOSC Panel
+
+From 0.22.8, the module app includes [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) by [Fyfar](https://github.com/Fyfar). Enable **Wi-Fi SCPI** and open **OpenOSC Panel** in the web admin. It runs from the module in Access point and Station modes, so it needs no internet access.
+
+For Bluetooth LE, enable **Bluetooth LE**, open the panel and select **Download for Bluetooth**. Open the saved HTML file in a browser with Web Bluetooth support and pair with the **BLE PIN** shown on the instrument. The downloaded panel can connect over Bluetooth with Wi-Fi off. Wi-Fi and Bluetooth share one wireless SCPI session, so use one transport at a time. If the instrument loses the link after a module update, select **Power** in **Wireless Module** to reconnect.
 
 ## Update the module over Wi-Fi
 
