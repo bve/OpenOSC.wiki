@@ -58,6 +58,18 @@ Before loading older firmware, save an **Enabled** or **Disabled** USB controlle
 | --- | --- | --- |
 | `theme.json` | `plot.square_grid` | `true` for the 10 × 5 [square grid](https://github.com/bve/OpenOSC/wiki/Oscilloscope#square-grid). Written only while the option is on. A theme without the key uses the default 10 × 8 grid |
 
+### Settings added in the 0.22.11 pre-release
+
+| File | Key | Values |
+| --- | --- | --- |
+| `settings.json` | `scope.trigger.type` | Adds `"video"` |
+| `settings.json` | `scope.trigger.video_standard` | `"pal"` (default, also used for SECAM) or `"ntsc"` |
+| `settings.json` | `scope.trigger.video_event` | `"any_field"` (default), `"field_1"`, `"field_2"`, `"any_line"` or `"line"` |
+| `settings.json` | `scope.trigger.video_line` | 1–625 for PAL/SECAM or 1–525 for NTSC. Default 1 |
+| `settings.json` | `meter.remember_function` | Boolean. Default `false`. Written only while on |
+| `settings.json` | `meter.trend_span_s` | 10, 30, 60, 120, 300, 600, 1800 or 3600 seconds. Default 60 |
+| `theme.json` | `plot.counter.decimals` | 2–6 decimal places. A theme without the key uses Auto |
+
 ## If the file system is damaged
 
 [[Recovery]] can check and repair FAT (**CHECK / REPAIR FAT**) and, as a last resort, format the storage (**FORMAT EXTERNAL DISK**, which deletes all files including your calibration files).

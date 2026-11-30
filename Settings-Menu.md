@@ -23,6 +23,8 @@ The header shows `Up HH:MM:SS` from 0.21.10. It counts the time since the firmwa
 | Menu contrast | **Theme** (default) or **High contrast** |
 | Appearance → Reload theme JSON | Re-read `/openosc/UI/theme.json` after editing it on a computer |
 | Appearance → Use built-in theme | Back to the built-in look |
+| Reading digits size | **Normal** keeps the DMM unit alongside the digits. **Large** (default) puts it above the digits |
+| DMM: remember function | Off (default) or On. Recall the last function used in each key's group in the 0.22.11 pre-release. [Remembering functions](https://github.com/bve/OpenOSC/wiki/Multimeter#remembering-functions) |
 
 ### Scope shortcuts
 

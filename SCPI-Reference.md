@@ -45,7 +45,15 @@ Commands work over USBTMC and the CDC serial port ([[USB and Remote Mode]]). Thi
 | `WAV:POINts <n>` | Return at most n points: every Nth point of START..STOP; the preamble matches |
 | `WAV:SNAP`, `WAV:SEQ?`, `ACQ:FRAMe?` | Frame handling: release the held frame, frame numbers |
 
-Since 0.21.19, qualified trigger commands set the trigger type, levels, polarity or slope and time condition. [Trigger SCPI commands](https://github.com/bve/OpenOSC/blob/v0.21.19/docs/SCOPE_TRIGGERS.md#scpi)
+Since 0.21.19, qualified trigger commands set the trigger type, levels, polarity or slope and time condition. In the 0.22.11 pre-release, use `TRIG:MODE VID` for composite video. [Trigger SCPI commands](https://github.com/bve/OpenOSC/blob/v0.22.11/docs/SCOPE_TRIGGERS.md#scpi)
+
+| Video command | Values |
+| --- | --- |
+| `TRIG:VID:STAN` | `PAL` (also `SECAM`) or `NTSC` |
+| `TRIG:VID:SYNC` | `FIEL` for any field, `ODD` for field 1, `EVEN` for field 2, `ALIN` for any line, or `LINE` |
+| `TRIG:VID:LINE` | 1–625 for PAL/SECAM, 1–525 for NTSC |
+
+Query the three video settings separately with `?`. The grouped `ACQ:SETT?` reply keeps its existing fields. [Desktop commands](https://github.com/bve/OpenOSC/blob/v0.22.11/docs/SCPI_DESKTOP.md)
 
 ## Desktop waveforms and measurements
 

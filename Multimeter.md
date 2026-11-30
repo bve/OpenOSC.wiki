@@ -12,14 +12,20 @@ DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resista
 | **F3** | Current group |
 | **F4** | V/Ω jack: DC mV → AC mV → Type K. mA jack: DC mA → AC mA |
 | **AUTO / RANGE** | Short press: manual range, then the next range. Hold 2 s: auto range |
-| **↑ / ↓** | Change the manual range |
+| **↑ / ↓** | Change the manual range. On the Trend screen, ↑ lengthens the window and ↓ shortens it |
 | **← / →** | Primary / statistics / trend / analog dial view |
 | **HOLD** | Hold, according to the HOLD mode below |
 | **REL** | Use the current reading as the reference; press again to clear |
 | **MODE** | Tap to open the generator. Hold for 1 s to go to the oscilloscope |
 | **MENU** | Panel: range, display, statistics, HOLD, relative, CSV logging, serial output, layout and colors |
 
-Each key press sends exactly one command to the meter. The function shown is always the one the meter reports. In diode and continuity, AUTO/RANGE is ignored (no ranges). The multimeter chip controls whether diode mode beeps.
+The function shown is the one the meter reports. Diode and continuity have no manual ranges. The multimeter chip controls whether diode mode beeps.
+
+### Remembering functions
+
+In the 0.22.11 pre-release, enable **Settings → Display → DMM: remember function** to return to the last function used in each key's group. For example, cycle F2 to **Diode** and switch to voltage with F1. The next F2 returns to **Diode**. Once the display confirms the function, pressing F2 again advances within the group.
+
+The setting defaults to **Off**, which selects the first function when entering another group. When it is on, the instrument remembers functions used since power-on, including selections made over SCPI. On the ZT706S, recalling AC V.F.C. selects ordinary V AC. [Pre-release notes](https://github.com/bve/OpenOSC/releases/tag/v0.22.11)
 
 ## HOLD modes
 
@@ -32,7 +38,7 @@ Set in **MENU → Measurement → Hold**:
 | **Stable** | Waits for a stable reading and holds it once | `WAIT`, then `HOLD` |
 | **Auto** | Holds every new stable reading, again and again | `A-WAIT`, `A-HOLD` |
 
-Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm threshold in **digits** of the last displayed position, minimum number of readings. Pressing HOLD again cancels a countdown or releases the held value. Statistics keep running while a value is held.
+Options include delay (1–60 s), stable time (0.2–10 s), stable band and rearm threshold in **digits** of the last displayed position, and minimum number of readings. Pressing HOLD again cancels a countdown or releases the held value. Manual HOLD pauses the live trend and statistics. Delayed, Stable and Auto can hold the displayed value while readings continue to accumulate.
 
 ## Display
 
@@ -41,13 +47,19 @@ Options: delay (1–60 s), stable time (0.2–10 s), stable band and rearm thres
 - With **Bar graph** and **Statistics** off (**MENU**), the reading grows to 72 or 80 px and takes every free line.
 - The function row shows the function's sign, and **REC** appears while CSV logging runs.
 - From 0.22.0, resistance and capacitance use prefixes that preserve the measurement resolution in the reading, REL and statistics. A reading of 90 pF is valid on the 9.999 nF range. **Range** shows the upper limit of the active range, while the unit beside the digits belongs to the measured value.
-- In the 0.22.2 pre-release, the digital display has a fixed right edge for numeric values and places the unit to the right on the same baseline. It fits each reading at the largest size it can use. The analog view centers the number and unit together. Both views center `OL` on its own.
+- **Settings → Display → Reading digits size** offers **Normal**, with the unit to the right of the digits on the same line, and **Large** (default), with the unit above the digits at the right edge. The digital layouts in 0.22.11 also align the function and input-jack indicators and give the REL reference its own line. The analog view centers the number and unit together. Both views center `OL`.
 - From 0.21.11, the digital bar graph labels follow the active measurement range and show its unit. For example, the 2.5 V range is labeled from 0 to 2.5 V in 0.5 V steps. The bar fill and the labels use the same scale.
 - Analog dial labels use the reading's unit and sit clear of the arc and tick marks, including on wide Type K ranges.
 - In diode test, the dial and bar use a 0–3.3 V scale on both models from 0.21.6. The scale appears on the first reading or `OL`.
-- MIN, MAX and AVG can be reset from the panel. In the 0.22.2 pre-release they share the unit beside the main reading when all three use it. With mixed prefixes, a hidden main unit or `OL`, each statistic shows its own unit. The trend chart starts at the first reading.
+- MIN, MAX and AVG can be reset from the panel. They share the unit beside the main reading when all three use it. With mixed prefixes, a hidden main unit or `OL`, each shows its own unit. The **Statistics** view is available when the **Statistics** setting is off. Turn the setting on to show these values on **Primary**.
 
 ![Digital multimeter bar graph with 0.5 V divisions on the 2.5 V range](https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/multimeter-range.png)
+
+### Live trend
+
+Select **MENU → Display → Trend**. In the 0.22.11 pre-release, ↑ lengthens the time window and ↓ shortens it, from 10 s to 1 h. The default is 1 min. The plot fills from the right, shows the window's minimum and maximum, and labels its time and value divisions. The chosen window is saved in the settings.
+
+Manual HOLD pauses the plot and marks the break with two dashed lines when readings resume. `OL` interrupts the curve, and the break is kept when you change the window. The next valid reading in the same measurement context continues MIN, MAX and AVG. Resistance labels use Ω.
 
 ## DC charge counter
 

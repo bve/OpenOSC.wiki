@@ -31,9 +31,11 @@ Settings
 │   │   ├── Advisory warnings ............. [Off | On]
 │   │   └── Critical alerts ............... always on
 │   ├── Menu contrast ..................... [Theme | High contrast]
-│   └── Appearance →
-│       ├── Reload theme JSON ............. action
-│       └── Use built-in theme ............ action
+│   ├── Appearance →
+│   │   ├── Reload theme JSON ............. action
+│   │   └── Use built-in theme ............ action
+│   ├── Reading digits size ............... [Normal | Large]
+│   └── DMM: remember function ............ [Off | On]  (0.22.11 pre-release)
 ├── Files & USB
 │   ├── Reload settings JSON .............. action
 │   ├── Recovery / USB files .............. action: restart into Recovery
@@ -117,13 +119,16 @@ The first F3 press selects Trigger. Further presses cycle Auto, Normal and Singl
 
 ```
 Trigger panel
-├── Type .................................. [Edge | Pulse width | Runt | Rise/fall time]
+├── Type .................................. [Edge | Pulse width | Runt | Rise/fall time | Video]
 ├── Source ................................ [CH1 | CH2]
 ├── Edge / Polarity / Slope ................ depends on Type
 ├── Level or High level ................... number
 ├── Low level ............................. number (Runt or Rise/fall time)
-├── Time .................................. [Less than | More than | Between | Outside | Any (Runt)]  (qualified types)
+├── Time .................................. [Less than | More than | Between | Outside | Any (Runt)]  (pulse and transition types)
 ├── Lower limit / Upper limit ............. number (when required by Time)
+├── Standard, Sync on ..................... Video (0.22.11 pre-release): [PAL/SECAM | NTSC],
+│                                            [Any field | Field 1 | Field 2 | Any line | Line]
+├── Line .................................. line number (Video with Sync on set to Line)
 ├── Mode .................................. [Auto | Normal | Single]
 ├── Pretrigger ............................ number, %
 ├── Center trigger ........................ action: mark to the centre, Pretrigger 50 %
@@ -181,6 +186,7 @@ Analyze
 │       └── Frequency counter
 │           ├── Counter ................... [Off | CH1 | CH2]
 │           ├── Readings averaged ......... [1 | 3 | 10]
+│           ├── Decimals .................. [Auto | 2 | 3 | 4 | 5 | 6]  (0.22.11 pre-release)
 │           ├── Clock correction .......... ±1000 ppm
 │           ├── No edges counted ........... [No signal | Trace f (~)]  (0.22.0 pre-release)
 │           └── CH1 below 5 kHz ............ [Gate | Timed edges]  (0.22.0 pre-release)
@@ -256,6 +262,7 @@ Details: [[Oscilloscope]], [[Protocol Decoders]].
 Measurement panel
 ├── Range ................................. [Auto | Manual]  (None or Unknown where the function has no range)
 ├── Display ............................... [Primary | Statistics | Trend | Analog]
+│                                            Statistics view appears when the Statistics setting is Off
 ├── Base colors ........................... color palette
 ├── Base digits ........................... digit typeface
 ├── Appearance →

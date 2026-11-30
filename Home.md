@@ -1,6 +1,6 @@
 **OpenOSC** is open-source firmware for the **ZT703S** and **ZT706S** handheld oscilloscope multimeters: an oscilloscope with protocol decoders, a multimeter, a signal generator, USB remote control and a small Recovery bootloader for safe updates.
 
-> **Work in progress.** ZT703S is the main development and test device. ZT706S users run it too, but many features are untested on that model. You install this firmware at your own risk.
+> **OpenOSC is in active development.** The 0.22.11 preview was checked on a ZT703S and an ESP32-C3 SuperMini. The ZT706S release images were build-tested. The release notes list the checks.
 
 > [!CAUTION]
 > **The USB port is not isolated from the measurement inputs.** While the device is connected to a computer, the probe ground and the inputs are tied to the computer's USB ground. Measuring a circuit with another ground potential, such as mains-powered equipment, a car or anything not floating, can short that potential through the device and the computer: it can damage both and is dangerous. For such measurements, unplug the USB cable and run on battery, or use a USB isolator. Never measure mains voltages with the USB cable connected.
@@ -8,7 +8,8 @@
 ## Current versions
 
 - **Stable** [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) adds pulse width, runt and rise/fall triggers, on-device DMM session logging and exact free-space checks for waveform CSV. [Scope triggers](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger) · [DMM logging](https://github.com/bve/OpenOSC/wiki/Multimeter#logging)
-- **Preview** [0.22.10 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.10) adds an optional [square grid](https://github.com/bve/OpenOSC/wiki/Oscilloscope#square-grid) and [parallel SCPI control](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together) of the scope, multimeter and generator. The 0.22 series also includes gzip waveform exports, arbitrary waveform generation on both models and the [Wireless Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module) with a built-in OpenOSC Panel. The release notes list the hardware checks. [Update instructions](https://github.com/bve/OpenOSC/wiki/Updating)
+- **Preview** 0.22.11 adds composite video triggering, a decimal setting for the frequency counter, and multimeter function memory. It also improves the DMM display and live trend. [0.22.11 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.11) · [Update instructions](https://github.com/bve/OpenOSC/wiki/Updating)
+- The 0.22 series also includes an optional [square grid](https://github.com/bve/OpenOSC/wiki/Oscilloscope#square-grid), [parallel SCPI control](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together), gzip waveform exports, arbitrary waveform generation on both models and the [Wireless Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module) with a built-in OpenOSC Panel.
 
 ## Getting started
 

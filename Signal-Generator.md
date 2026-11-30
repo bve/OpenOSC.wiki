@@ -49,6 +49,8 @@ The repetition frequency is the applied sample rate divided by the number of poi
 
 While the generator output is **OFF**, the oscilloscope screen drives the output jack with a 1 kHz, 50 % square wave for adjusting ×10 probes. The generator still shows OFF. Turning the output on takes the jack with your waveform, and turning it off brings the square back. The square stops on the multimeter screen, while the multimeter's serial output is on, during zero and gain calibration, during a run mode change and at power-off. After an output error it waits until you switch the output off. The voltage at the jack has not been measured yet.
 
+The 0.22.11 pre-release restores the Scope probe compensation signal on the ZT706S. [Issue #230](https://github.com/bve/OpenOSC/issues/230)
+
 ## At power-on
 
 **Settings → Device → Power → Generator at startup**: **Off** (default, output off after power-on) or **Restore last** (the output turns on again if you last switched it on).

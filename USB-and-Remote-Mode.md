@@ -62,6 +62,8 @@ Both profiles use command sets compatible with common PC software for bench osci
 
 In the 0.22.10 pre-release, `SYST:PAR ON` keeps the current profile and serves the scope, multimeter and generator together. `SYST:MODE` then changes only the screen and keeps the USB session. [Parallel mode](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together)
 
+To align an oscilloscope capture with a separate logic analyzer, record the same timing edge on both devices. [Synchronizing with a logic analyzer](https://github.com/bve/OpenOSC/wiki/Oscilloscope#synchronizing-with-a-logic-analyzer)
+
 ## Remote mode
 
 **Settings → Files & USB → USB Remote** or `SYST:REM ON`.

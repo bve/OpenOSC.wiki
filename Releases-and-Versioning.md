@@ -1,7 +1,7 @@
 ## Current versions
 
 - [0.21.19](https://github.com/bve/OpenOSC/releases/tag/v0.21.19) is the latest stable release.
-- [0.22.10 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.10) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
+- [0.22.11 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.11) is available for testing and is listed separately on the Releases page. See the version labels in the [menu map](https://github.com/bve/OpenOSC/wiki/Menu-Map).
 
 ## Version numbers
 

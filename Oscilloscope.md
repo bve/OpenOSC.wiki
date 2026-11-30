@@ -55,7 +55,7 @@ The probe ratios are **1:1, 10:1, 50:1, 100:1, 500:1, 1000:1 and 10000:1**. The 
 
 With Trigger selected, press **MENU** to choose the type, source, level and mode (**Auto / Normal / Single**) or change **Noise reject** (on by default). **Analyze → Rearm Single** arms the next single shot. The trigger level keeps its voltage when you change V/div or the channel position. If a smaller V/div puts that voltage off the grid, the level waits at the edge and returns when you widen the range again. **Set level to 50%** on a signal centred on zero gives exactly 0 V. Hold ↑ or ↓ on the Trigger card to accelerate the level step up to 8×. An explicitly selected 0 V stays aligned as you change the channel position or V/div. SCPI reports the calibrated comparator threshold.
 
-Since 0.21.19, **Type** offers Edge, Pulse width, Runt and Rise/fall time. Qualified triggers let you set pulse polarity or transition slope, voltage levels and a time condition. A complete pulse or transition must be present in the capture. Normal and Single rearm after a rejected candidate. [Trigger setup and SCPI](https://github.com/bve/OpenOSC/blob/v0.21.19/docs/SCOPE_TRIGGERS.md)
+Since 0.21.19, **Type** offers Edge, Pulse width, Runt and Rise/fall time. The pulse and transition types let you set polarity or slope, voltage levels and a time condition. A complete pulse or transition must be present in the capture. Normal and Single rearm after a rejected candidate. [Trigger setup and SCPI](https://github.com/bve/OpenOSC/blob/v0.22.11/docs/SCOPE_TRIGGERS.md)
 
 **Pretrigger** is the percentage of the record captured before the trigger. With the Trigger card selected, ←/→ change it by one percentage point per press and five per held repeat, within 0–100%. Right reserves more samples before the trigger in either **Pan direction** setting. In HOLD or after a completed Single, the new value applies to the next acquisition. Roll has its own continuous capture.
 
@@ -65,6 +65,18 @@ From 0.21.4, reaching either trigger level limit pulses the level arrow at the r
 
 - **Between samples.** When the trace is drawn between samples (Y-T or Y-T+FFT, zoomed in), it is placed where the drawn curve crosses the trigger level, between two samples. Fast signals such as 20 MHz at 100 MS/s then stay still from frame to frame. The samples and the exported data are unchanged.
 - **Auto on a flat signal.** Auto accepts an edge only close to the real trigger event. A noise crossing far from it leaves the frame free-running, so a flat trace stays still.
+
+### Video trigger
+
+In the 0.22.11 pre-release, choose **Trigger → Type → Video** for composite video sync. Select **PAL/SECAM** or **NTSC** under **Standard**. The **Sync on** choices are **Any field**, **Field 1**, **Field 2**, **Any line** and **Line**. Set **Line** to the line number when using the last choice.
+
+Use negative polarity for standard composite sync and set the trigger level between the sync tips and blanking. Video triggering needs at least 1 MS/s. At fast timebases, a field or numbered-line trigger can lower the sample rate to fit the sync search window in the record. [Video trigger guide](https://github.com/bve/OpenOSC/blob/v0.22.11/docs/SCOPE_TRIGGERS.md#video)
+
+### Synchronizing with a logic analyzer
+
+For a low-voltage circuit with a common ground, you can use an edge on an analog signal as a timing marker. In a digitally controlled amplifier, keep CH1 on the analog input and CH2 on the output. Tap the CH1 signal in parallel with a high-impedance comparator. Set the comparator threshold to the scope's edge-trigger level and connect its logic output to a spare input on the logic analyzer. Use a logic level the analyzer accepts.
+
+Arm both devices on the same edge. Give the analyzer enough pretrigger history to capture any digital activity that precedes it. On the PC, align the scope's trigger point with the comparator edge in the logic capture. The comparator delay and each device's sample interval limit the accuracy. USB and Wi-Fi arrival times are suitable for coarse coordination. A dedicated trigger input or output requires a hardware connection and firmware support. [Discussion #235](https://github.com/bve/OpenOSC/discussions/235)
 
 ## Cursors
 
@@ -133,9 +145,10 @@ In the 0.22.0 pre-release, **Analyze → Measurements → Short window f/T → F
 | --- | --- |
 | **Counter** | Off (default), CH1 or CH2 |
 | **Readings averaged** | 1, 3 or 10 settled readings |
+| **Decimals** | Auto (default) or 2–6 decimal places for settled readings in the 0.22.11 pre-release |
 | **Clock correction** | ±1000 ppm, to match the counter to a reference |
 
-The number of digits follows the averaging, up to 7 digits.
+In **Auto**, the displayed precision follows the count and averaging. A fixed choice applies to the overlay and **FC** readout. The footer can show fewer places if space is tight. The counting mode determines the measurement resolution.
 
 The 0.22.0 pre-release adds two options in this section.
 
