@@ -64,6 +64,10 @@ In 0.21.7, the Trigger card's left and right arrows adjust pretrigger, and Back 
 
 - [[Contributing]] · [[Building]] · [[Architecture Overview]] · [[Source Layout]] · [[Memory and Flash Layout]] · [[Adding a Protocol Decoder]] · [[Releases and Versioning]]
 
+## Support the project
+
+See [[Support the project]] for donation links and ways to help with testing.
+
 ## Links
 
 [Releases](https://github.com/bve/OpenOSC/releases) · [Discussions](https://github.com/bve/OpenOSC/discussions) · [Issues](https://github.com/bve/OpenOSC/issues/new/choose)
