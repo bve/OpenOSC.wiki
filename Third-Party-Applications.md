@@ -1,0 +1,22 @@
+These applications can connect to a scopemeter running OpenOSC or work with its waveform files.
+
+## Live control and logging
+
+| Application | What it does | Connection and requirements | Project links |
+| --- | --- | --- | --- |
+| **OpenOSC Panel** by Fyfar | Browser controls for the oscilloscope, multimeter and generator, plus Bode sweeps and multimeter logging | USB via Web Serial in a supported desktop browser. The project specifies OpenOSC 0.21.4 or later. | [Open the app](https://fyfar.github.io/openosc-panel/) · [Project and firmware compatibility](https://github.com/Fyfar/openosc-panel#what-you-need) |
+| **zoyi_gui** by fletto2 | Live oscilloscope view, measurements, cursors, CSV export and panels for the multimeter and generator | USB serial on Windows, macOS and Linux. The project specifies OpenOSC 0.21.9 or later. | [Project](https://github.com/fletto2/zoyi_gui) · [Downloads](https://github.com/fletto2/zoyi_gui/releases) |
+| **OpenOSC Panel Desktop** by HakDavid | Desktop wrapper for Fyfar's panel. It downloads the panel on first launch and uses the saved copy offline. | USB serial. Test builds are available for Windows, Linux and macOS. The project describes device communication as awaiting hardware tests. | [Project and test builds](https://github.com/HakDavid/openosc-panel-desktop#install-and-use) |
+| **QtDMM** | Plots and logs ZT703S multimeter readings | USB CDC in Multimeter mode. OpenOSC support is documented in the 27.1 development changelog. | [Development changelog](https://github.com/qtdmm/QtDMM/blob/master/CHANGELOG.md#meters) · [OpenOSC support](https://github.com/qtdmm/QtDMM/issues/603) |
+| **ngscopeclient** | Oscilloscope acquisition, waveform analysis and protocol decoding | USBTMC on Linux using OpenOSC's Rigol-compatible oscilloscope profile. | [Project](https://github.com/ngscopeclient/scopehal-apps) · [OpenOSC USB setup](https://github.com/bve/OpenOSC/wiki/USB-and-Remote-Mode#connecting) |
+
+See [[USB and Remote Mode]] for the instrument's USB settings. The **ESP32-C3 Wireless Module** also provides a built-in version of OpenOSC Panel for Wi-Fi and a downloadable version for Bluetooth LE. [Wireless Panel setup](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module#built-in-openosc-panel)
+
+## Waveform files
+
+| Application | What it does | File format | Project link |
+| --- | --- | --- | --- |
+| **OpenOSC RAW Viewer** by Nikonist | Windows viewer for saved oscilloscope captures, with cursors, measurements and CSV or PNG export | Opens `.RAW`. Extract `.RAW.GZ` captures before opening them. | [Project and build instructions](https://github.com/Nikonist/OpenOSC-RAW-Viewer_v1.0) |
+| **Wave Sketch** by Nikonist | Draws or generates arbitrary waveforms from formulas and calculates sample rates for ZT703S and ZT706S. Windows builds and Python source are available. | Opens and saves OpenOSC AWG `.CSV` files. | [Project and downloads](https://github.com/Nikonist/wave-sketch) |
+
+See the OpenOSC guides for [exporting captures](https://github.com/bve/OpenOSC/wiki/Screenshots-and-Captures#waveforms) and [loading arbitrary waveforms](https://github.com/bve/OpenOSC/wiki/Signal-Generator#arbitrary-waveforms).

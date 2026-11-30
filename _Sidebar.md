@@ -30,6 +30,7 @@
 
 **PC connection**
 - [[USB and Remote Mode]]
+- [[Third-Party Applications]]
 - [[SCPI Reference]]
 
 **Help**

@@ -50,6 +50,7 @@ In 0.21.7, the Trigger card's left and right arrows adjust pretrigger, and Back 
 ## PC connection
 
 - [[USB and Remote Mode]]: connecting to a computer
+- [[Third-Party Applications]] for live control, logging and waveform files
 - [[SCPI Reference]]: commands for scripts and PC software
 
 ## Help
