@@ -94,7 +94,7 @@ When F4 shows **Cursor**, press MENU from the Cursor card to open Analyze.
 | --- | --- |
 | Measurements | Up to four measurements **per channel**: frequency, period, Vpp, RMS, AC RMS, mean, min, max, duty, pulses per frame and the hardware frequency counter |
 | Cursors | Off, Time, Level or Time+Level (Frequency in FFT). Shows Δt, 1/Δt or ΔV |
-| Display | Sections as sub-pages, **Back** returns to the parent menu. Mode (YT or X-Y), samples (Peak / HD mean / Auto), interpolation (linear, sin(x)/x, spline; Sinc by default for a new or reset theme), averaging, persistence (including infinite), grid style and square grid, MATH, a reference waveform and the frequency counter overlay |
+| Display | Sections as sub-pages, **Back** returns to the parent menu. View (Y-T, X-Y, FFT or Y-T+FFT), samples (Peak / HD mean / Auto), interpolation (linear, sin(x)/x, spline; Sinc by default for a new or reset theme), averaging, persistence (including infinite), grid style and square grid, MATH, a reference waveform and the frequency counter overlay |
 | Layout | Order of the waveform, the measurements and the soft-keys |
 | Colors | Color schemes: Current, High contrast, Daylight, Amber, or custom RGB per element |
 | Acquisition | Record depth and sample rate |
@@ -107,9 +107,11 @@ When F4 shows **Cursor**, press MENU from the Cursor card to open Analyze.
 
 From 0.22.0, **Analyze → Display → View → MATH** identifies its trace on the plot, for example **MATH 1+2** or **MATH 1-2**. The label uses the displayed channel numbers and sits below the frequency counter overlay when visible. **MATH N/A** means the trace is unavailable, for example when an input is off. From 0.22.1, the default palette uses green for the MATH trace and label.
 
+From 0.22.17, choose an available channel in **Analyze → Display → FFT → FFT source** to show its spectrum. Choose **Off** to return to Y-T. To overlay the spectrum on the time trace, choose **Y-T+FFT** under **Analyze → Display → View**.
+
 ## Square grid
 
-The default grid has 10 × 8 divisions. In the 0.22.10 pre-release, **Analyze → Display → View → Square grid** switches Y-T, X-Y and the time part of Y-T+FFT to 10 × 5 square divisions. The standalone FFT view keeps its own grid. **Grid** and **Grid brightness** apply to both layouts.
+The default grid has 10 × 8 divisions. **Analyze → Display → View → Square grid** switches to 10 × 5 square divisions. From 0.22.17, it applies to standalone FFT as well, with matching grid dimensions across the views. **Grid** and **Grid brightness** apply to both layouts.
 
 - Y-T keeps ten time divisions. The plot height covers five times the selected V/div, compared with eight on the default grid.
 - X-Y uses ten CH1 divisions across and five CH2 divisions up, each at its channel's V/div.

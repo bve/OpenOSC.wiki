@@ -179,7 +179,7 @@ Analyze
 │       │   ├── Capture CHn reference ..... action
 │       │   └── Clear history and reference  action
 │       ├── FFT
-│       │   ├── FFT source ................ [CH1 | CH2]
+│       │   ├── FFT source ................ [Off | CH1 | CH2]  (available channels, from 0.22.17)
 │       │   ├── FFT window ................ [Rectangular | Hann | Hamming | Blackman]
 │       │   ├── FFT scale ................. [Linear | dBFS]
 │       │   └── FFT remove DC ............. [Off | On]
