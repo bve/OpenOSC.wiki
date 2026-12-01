@@ -105,7 +105,8 @@ In the 0.22.2 pre-release, `MMEM:DEL` returns `-221` for files in `CAPTURES` whi
 | `DECode:STATe?`, `DECode:PROTocol?` | Is the decoder on, and which protocol: `OFF`, `UART`, `I2C`, `SPI`, `LIN`, `CAN`, `RS232`, `RS485` or `DMX512` |
 | `DECode:RESult?` | Summary of the latest result: status, events, lost events, sample rate … |
 | `DECode:DATA?` | The decoded events as CSV |
-| `DECode:SAVE`, `DECode:SAVE?` | Save the CSV on the device; path of the last file |
+| `DECode:SAVE` | Starts saving the decoded CSV on the device |
+| `DECode:SAVE?` | Returns `"BUSY"` during the write, the quoted file path on success, quoted error text on failure, or `""` before any save. Poll while the reply is `"BUSY"`. |
 
 Change decoder settings on the device ([[Protocol Decoders]]). The `ac_coupled` result status asks you to set the RS-485 or DMX512 input to DC. DMX512 CSV v3 includes data slot numbers and BREAK and MAB duration. [Serial decoder results](https://github.com/bve/OpenOSC/blob/v0.21.18/docs/SCPI_DESKTOP.md#serial-decoder-results)
 
