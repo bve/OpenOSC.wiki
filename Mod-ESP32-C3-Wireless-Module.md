@@ -61,6 +61,8 @@ Disconnect power before wiring. The instrument powers the SuperMini from its **V
 | GPIO3 | SWDIO / TMS (PA13) | Module TX |
 | GND | GND | Signal ground |
 
+For optional supply decoupling, add a 10–100 µF ceramic capacitor between **3V3** and **GND**, close to the SuperMini.
+
 Keep any external SWD programmer disconnected while using the module. The photo shows a ZT703S installation. Use the signal names in the table to find the pads on your board. [STM32H7B0 datasheet](https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf)
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/supermini.jpg" width="440" alt="ESP32-C3 SuperMini fitted to the ZT703S board, showing the power and SWD connections">
