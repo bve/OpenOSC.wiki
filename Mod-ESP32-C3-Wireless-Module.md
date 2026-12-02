@@ -52,11 +52,21 @@ While the instrument is on, turning **Power** off in **Wireless Module** or reac
 
 ## Wiring
 
-Disconnect power before wiring. The instrument powers the SuperMini from its **VDD** pad at about 3.0 V. Connect it directly to the SuperMini pad marked **3.3** or **3V3** and use a common ground. The ESP32-C3 supply range is 3.0–3.6 V. [Espressif hardware design guidelines](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html)
+**Always measure the input voltage (VIN) before connecting the SuperMini.** With the module disconnected and the instrument powered on, measure between the instrument's **VDD** supply pad and **GND**. Disconnect power before wiring. The ESP32-C3's **3V3** rail must stay within 3.0–3.6 V. [Espressif hardware design guidelines](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html)
+
+> [!WARNING]
+> **Never plug a USB cable into the SuperMini while it is connected to the instrument.** Disconnect the module from the instrument before using the module's USB port.
+>
+> **If VIN is above 3.6 V, choose one of these power connections.**
+>
+> - Use a series diode with a forward drop of about **0.6 V**. Before connecting it to **3V3**, verify that the voltage after the diode stays within **3.0–3.6 V** across the module's expected load range.
+> - Use the SuperMini's **5V** input if VIN is within the input range of your board's regulator. Check that the regulator supplies a stable 3.3 V under load.
+
+If VIN is already within 3.0–3.6 V, connect **VDD** directly to **3V3**. Use a common ground and connect only one power input.
 
 | ESP32-C3 SuperMini | ZT703S / ZT706S pad | Purpose |
 | --- | --- | --- |
-| 3V3 (marked 3.3) | VDD (about 3.0 V) | Add-on power |
+| 3V3 (marked 3.3) or 5V, as described above | VDD | Add-on power |
 | GPIO4 | SWCLK / TCK (PA14) | Instrument TX and module wake |
 | GPIO3 | SWDIO / TMS (PA13) | Module TX |
 | GND | GND | Signal ground |
