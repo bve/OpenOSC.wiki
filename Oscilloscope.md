@@ -16,7 +16,7 @@ Two channels, 20 mV/div to 10 V/div, 10 ns/div to 20 s/div, with Auto, Normal an
 | **AUTO** | **Quick** (default): start Auto Setup. **Classic:** reset pan. In either mode a tap cancels Auto Setup while it is running | **Quick:** open Zoom & Pan. **Classic:** start Auto Setup. Hold until the 2 s progress bar completes |
 | **REL** | Cycle the available footer pages | Power off |
 
-Hold **MODE** for 1 s to open the generator. Hold it again to return to the scope. See [[Controls]] for the full MODE cycle.
+Tap **MODE** to open the multimeter or hold it for 1 s to open the generator. From the generator, tap **MODE** for the scope or hold it for the multimeter. See [[Controls]].
 
 See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-shortcuts) for the AUTO, F2 and F4 settings. The trigger source is selected in the Trigger panel. If you change trigger mode while stopped, it takes effect on the next RUN and the held record stays on screen.
 
@@ -68,9 +68,9 @@ From 0.21.4, reaching either trigger level limit pulses the level arrow at the r
 
 ### Video trigger
 
-In the 0.22.11 pre-release, choose **Trigger → Type → Video** for composite video sync. Select **PAL/SECAM** or **NTSC** under **Standard**. The **Sync on** choices are **Any field**, **Field 1**, **Field 2**, **Any line** and **Line**. Set **Line** to the line number when using the last choice.
+Choose **Trigger → Type → Video** for composite video sync. Select **PAL/SECAM** or **NTSC** under **Standard**. The **Sync on** choices are **Any field**, **Field 1**, **Field 2**, **Any line** and **Line**. Set **Line** to the line number when using the last choice.
 
-Use negative polarity for standard composite sync and set the trigger level between the sync tips and blanking. Video triggering needs at least 1 MS/s. At fast timebases, a field or numbered-line trigger can lower the sample rate to fit the sync search window in the record. [Video trigger guide](https://github.com/bve/OpenOSC/blob/v0.22.11/docs/SCOPE_TRIGGERS.md#video)
+Use negative polarity for standard composite sync and set the trigger level between the sync tips and blanking. Video triggering needs at least 1 MS/s. At fast timebases, a field or numbered-line trigger can lower the sample rate to fit the sync search window in the record. [Video trigger guide](https://github.com/bve/OpenOSC/blob/v0.22.21/docs/SCOPE_TRIGGERS.md#video)
 
 ### Synchronizing with a logic analyzer
 
@@ -100,7 +100,7 @@ When F4 shows **Cursor**, press MENU from the Cursor card to open Analyze.
 | Acquisition | Record depth and sample rate |
 | Decoder | [[Protocol Decoders]] |
 | Rearm Single | Arm the trigger for a new single capture |
-| Save waveform CSV.gz, Save waveform RAW.gz | In the 0.22.2 pre-release, stream the current record to `/openosc/CAPTURES` as gzip. See [[Screenshots and Captures]] for the file browser and the formats in earlier versions |
+| Save waveform CSV.gz, Save waveform RAW.gz | Stream the current record to `/openosc/CAPTURES` as gzip. See [[Screenshots and Captures]] for the file browser and formats |
 | FFT spectrum | Up to 2048 points; Rectangular, Hann, Hamming or Blackman window; dBFS or linear |
 | Center channels, Reset pan, Trigger 50% | Quick actions |
 | Bode (FRA) | Gain and phase of a circuit against frequency ([[Bode Analyzer]]) |
@@ -111,7 +111,9 @@ From 0.22.17, choose an available channel in **Analyze → Display → FFT → F
 
 ## Square grid
 
-The default grid has 10 × 8 divisions. **Analyze → Display → View → Square grid** switches to 10 × 5 square divisions. From 0.22.17, it applies to standalone FFT as well, with matching grid dimensions across the views. **Grid** and **Grid brightness** apply to both layouts.
+The default grid has 10 × 8 divisions. **Analyze → Display → View → Square grid** fits a plot spanning 10 × 5 square divisions. Major lines and vertical tick marks are spaced from the horizontal center axis. The top and bottom edges cut through the outer half divisions. This grid also applies to standalone FFT. **Grid** and **Grid brightness** apply to both layouts.
+
+<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/square-grid-centered.png" width="320" alt="Centered square grid in Full mode with half divisions at the top and bottom">
 
 - Y-T keeps ten time divisions. The plot height covers five times the selected V/div, compared with eight on the default grid.
 - X-Y uses ten CH1 divisions across and five CH2 divisions up, each at its channel's V/div.
@@ -123,7 +125,7 @@ The default grid has 10 × 8 divisions. **Analyze → Display → View → Squar
 ## Persistence, Density, Glow and History
 
 - **Persistence** (**Analyze → Display → History**): earlier frames fade in three brightness steps by age and disappear after the chosen time, in Y-T and X-Y. The trail keeps fading while no new frames arrive. HOLD freezes the accumulated view; **Infinite** keeps the trail until **Clear history and reference**.
-- **Density** (per-channel **Channel panel**): **Colors** maps more frequent hits to different colors, and **Mono** varies the brightness of a single color. **Density color** picks that color or uses the channel color. Density works in Y-T and Y-T+FFT. With Persistence off it keeps a 1 s history. Infinite persistence retains the history until you clear it or change acquisition settings that reset it. HOLD freezes it. Use **Clear history and reference** to clear it manually.
+- **Density** in the per-channel **Channel** panel works in Y-T and Y-T+FFT. **Colors** grades the trace by hit frequency. Set **Density duration** to 0.1, 0.2, 0.3, 1 or 3 s to fade older traces even while waiting for a trigger. **Auto** follows Persistence, with a 1 s default when Persistence is off. **Mono** varies the brightness of the channel color or a swatch selected under **Density color**. HOLD freezes the density. Use **Clear history and reference** to clear it manually.
 - **Glow** (**Analyze → Display → Capture rendering**): a soft halo around the trace in Y-T and X-Y. It costs some speed, for example 39 instead of 46 frames per second.
 - **Capture CHn reference** and **Clear history and reference** confirm the action with a message. A reference that cannot be taken says why, for example *Reference needs a visible Y-T channel*.
 
@@ -147,7 +149,7 @@ In the 0.22.0 pre-release, **Analyze → Measurements → Short window f/T → F
 | --- | --- |
 | **Counter** | Off (default), CH1 or CH2 |
 | **Readings averaged** | 1, 3 or 10 settled readings |
-| **Decimals** | Auto (default) or 2–6 decimal places for settled readings in the 0.22.11 pre-release |
+| **Decimals** | Auto (default) or 2–6 decimal places for settled readings |
 | **Clock correction** | ±1000 ppm, to match the counter to a reference |
 
 In **Auto**, the displayed precision follows the count and averaging. A fixed choice applies to the overlay and **FC** readout. The footer can show fewer places if space is tight. The counting mode determines the measurement resolution.

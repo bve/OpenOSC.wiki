@@ -1,9 +1,9 @@
-Installation has two steps: first the **Recovery** bootloader, then the **OpenOSC firmware** through Recovery. Later updates only repeat the second step (see [[Updating]]).
+Install the **Recovery** bootloader first, then install the **OpenOSC firmware** through Recovery. See [[Updating]] for the Recovery version to use on a device that already runs OpenOSC.
 
 ## What you need
 
 - A ZT703S or ZT706S and a USB cable.
-- The files for **your model** from the latest [stable release](https://github.com/bve/OpenOSC/releases/latest). The [0.22.11 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.22.11) is also available for testing.
+- The files for **your model** from the latest stable release. [Downloads](https://github.com/bve/OpenOSC/releases/latest)
 
 | Model | Step 1: Recovery | Step 2: firmware |
 | --- | --- | --- |
@@ -48,7 +48,8 @@ Keep one backup per device and never write one unit's backup to another. Writing
 2. Connect the device to the computer. Recovery shows the device storage as a USB drive.
 3. Copy the `.OSC` file for your model into `/openosc/UPDATE/`.
 4. On the device, select **UPDATE FIRMWARE**, choose the file, select **CONFIRM** and press **MENU**.
-5. When the update completes, select **START APPLICATION**.
+5. Once Recovery verifies the installation, choose **KEEP** or **DELETE** for the update file.
+6. Press **MENU** or **F3** at the separate **UPDATE COMPLETE. START APPLICATION?** prompt.
 
 If the computer still has the drive mounted, Recovery first asks **DISCONNECT USB DISK?**. Confirm it; the cable can stay connected.
 

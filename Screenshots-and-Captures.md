@@ -23,13 +23,13 @@ The **Analyze** menu in the 0.22.2 pre-release saves the current waveform record
 | Save waveform CSV.gz | `CAPnnnnn.CSV.GZ` |
 | Save waveform RAW.gz | `CAPnnnnn.RAW.GZ` |
 
-The stable 0.21.19 menu saves `CAPnnnnn.CSV` and `CAPnnnnn.RAW`. The 0.22.0 and 0.22.1 pre-releases offer both plain and gzip saves.
+The file browser also recognizes plain `CAPnnnnn.CSV` and `CAPnnnnn.RAW` files saved with earlier firmware.
 
 The gzip actions stream through a shared 16 KiB workspace and check free space as they write compressed bytes. An action may be temporarily unavailable while another task, such as PNG encoding, uses that memory. If storage fills, the device removes the temporary archive and reports the space error. Decompress the finished archive on a computer to recover the original export bytes.
 
 ### Manage saved waveforms
 
-In the 0.22.2 pre-release, open **Settings → Files & USB → Waveforms** to see file names and sizes. Use the arrow keys to select a file, press **F3 Delete** and confirm. Press **F4 Back** to return to Files & USB.
+Open **Settings → Files & USB → Waveforms** to see file names and sizes. Use the arrow keys to select a file, press **F3 Delete** and confirm. Press **F4 Back** to return to Files & USB.
 
 Choose **Clear waveforms** in **Files & USB** to delete all the listed waveforms. The dialog defaults to **Cancel**. During cleanup, **F4 Stop** ends the operation with the files deleted so far.
 

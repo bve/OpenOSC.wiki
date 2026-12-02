@@ -24,7 +24,7 @@ The header shows `Up HH:MM:SS` from 0.21.10. It counts the time since the firmwa
 | Appearance → Reload theme JSON | Re-read `/openosc/UI/theme.json` after editing it on a computer |
 | Appearance → Use built-in theme | Back to the built-in look |
 | Reading digits size | **Normal** keeps the DMM unit alongside the digits. **Large** (default) puts it above the digits |
-| DMM: remember function | Off (default) or On. Recall the last function used in each key's group in the 0.22.11 pre-release. [Remembering functions](https://github.com/bve/OpenOSC/wiki/Multimeter#remembering-functions) |
+| DMM: remember function | Off (default) or On. Recall the last function used in each key's group. [Remembering functions](https://github.com/bve/OpenOSC/wiki/Multimeter#remembering-functions) |
 
 ### Scope shortcuts
 
@@ -96,3 +96,9 @@ In the 0.22.0 pre-release, **Settings → Device → Power → Wake on measureme
 Use **Settings → Device → Power → Battery gain** and **Battery offset** to match the display to a reference voltage measurement. The correction changes Volts, Percent and the icon's bars. Automatic low-battery shutdown uses the factory scale.
 
 Settings are stored in `/openosc/SETTINGS/settings.json`, with a copy in `/openosc/SETCOPY/` ([[Files on the Device]]).
+
+## Language and Wireless Module
+
+Choose **Language** in the main Settings menu for English, Simplified Chinese, Russian or Spanish. A matching Recovery installs the localized font pack from the firmware package.
+
+Open **Wireless Module** to manage the optional ESP32-C3 companion on the ZT703S. [Wireless Module guide](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module)

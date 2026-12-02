@@ -70,6 +70,12 @@ Before loading older firmware, save an **Enabled** or **Disabled** USB controlle
 | `settings.json` | `meter.trend_span_s` | 10, 30, 60, 120, 300, 600, 1800 or 3600 seconds. Default 60 |
 | `theme.json` | `plot.counter.decimals` | 2–6 decimal places. A theme without the key uses Auto |
 
+### Density duration
+
+| File | Key | Values |
+| --- | --- | --- |
+| `theme.json` | `plot.channels[].density_duration_ms` | 100, 200, 300, 1000 or 3000 for the channel's color density. An omitted key uses Auto |
+
 ## If the file system is damaged
 
 [[Recovery]] can check and repair FAT (**CHECK / REPAIR FAT**) and, as a last resort, format the storage (**FORMAT EXTERNAL DISK**, which deletes all files including your calibration files).

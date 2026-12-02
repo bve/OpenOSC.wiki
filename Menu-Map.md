@@ -3,7 +3,7 @@ Every menu and panel of OpenOSC on one page. Each branch shows how you get there
 - `→` marks a sub-page.
 - `(703)` and `(706)` mark rows that exist on one model only.
 - Rows marked *action* run when you press **MENU**.
-- Version labels indicate when a preview option first becomes available.
+- Version labels show the release that first added an option. The 0.22.21 stable release includes every option on this page.
 
 ## Settings (hold MENU for 1 s)
 
@@ -35,16 +35,16 @@ Settings
 │   │   ├── Reload theme JSON ............. action
 │   │   └── Use built-in theme ............ action
 │   ├── Reading digits size ............... [Normal | Large]
-│   └── DMM: remember function ............ [Off | On]  (0.22.11 pre-release)
+│   └── DMM: remember function ............ [Off | On]  (0.22.11)
 ├── Files & USB
 │   ├── Reload settings JSON .............. action
 │   ├── Recovery / USB files .............. action: restart into Recovery
-│   ├── USB controller .................... [Disabled | Enabled | Auto (0.22.0 pre-release)]  (200/100 only)
+│   ├── USB controller .................... [Disabled | Enabled | Auto (0.22.0)]  (200/100 only)
 │   ├── USB Remote ........................ action
 │   ├── Screenshots ....................... screenshot viewer
 │   ├── Clear screenshots ................. action (asks first)
-│   ├── Waveforms ......................... file list with Delete (0.22.2 pre-release)
-│   └── Clear waveforms ................... action (asks first, 0.22.2 pre-release)
+│   ├── Waveforms ......................... file list with Delete (0.22.2)
+│   └── Clear waveforms ................... action (asks first, 0.22.2)
 └── Device
     ├── About ............................. version, model, libraries
     ├── Storage ........................... storage size, file system, free space
@@ -58,7 +58,7 @@ Settings
     │   ├── Backlight timeout ............. [Off | 30 s | 60 s | 120 s]
     │   ├── Idle backlight ................ [Off | 5 | 10 | 15 | 20 | 25 %]
     │   ├── Auto power off ................ [Off | 15 | 30 | 60 min]
-    │   ├── Wake on measurement ........... [Off | DMM | Scope | Both]  (0.22.0 pre-release)
+    │   ├── Wake on measurement ........... [Off | DMM | Scope | Both]  (0.22.0)
     │   ├── Power-off hold ................ [1 s | 1.5 s | 2 s]
     │   ├── Generator at startup .......... [Off | Restore last]
     │   ├── Battery gain .................. −10.0 to +10.0 %, in 0.1 % steps
@@ -91,7 +91,7 @@ Settings
         └── Use factory zero .............. action
 ```
 
-Details: [[Settings Menu]], [[Performance Profiles]], [[Calibration]], [[USB and Remote Mode]].
+The main Settings menu also offers **Language** and **Wireless Module**. See [[Settings Menu]], [[Performance Profiles]], [[Calibration]] and [[USB and Remote Mode]].
 
 ## Oscilloscope
 
@@ -110,7 +110,9 @@ Channel panel
 ├── Invert ................................ [Off | On]
 ├── Trace brightness ...................... [10–100%]
 ├── Density ............................... [Off | Colors | Mono]
-└── Density color ......................... [Channel | color swatches]
+├── Density duration ...................... [Auto | 0.1 s | 0.2 s | 0.3 s | 1 s | 3 s]  (Colors, 0.22.20)
+│                                            Auto follows Persistence, or 1 s with Persistence off
+└── Density color ......................... [Channel | color swatches]  (Mono)
 ```
 
 ### Trigger panel (F3, then MENU)
@@ -126,7 +128,7 @@ Trigger panel
 ├── Low level ............................. number (Runt or Rise/fall time)
 ├── Time .................................. [Less than | More than | Between | Outside | Any (Runt)]  (pulse and transition types)
 ├── Lower limit / Upper limit ............. number (when required by Time)
-├── Standard, Sync on ..................... Video (0.22.11 pre-release): [PAL/SECAM | NTSC],
+├── Standard, Sync on ..................... Video (0.22.11): [PAL/SECAM | NTSC],
 │                                            [Any field | Field 1 | Field 2 | Any line | Line]
 ├── Line .................................. line number (Video with Sync on set to Line)
 ├── Mode .................................. [Auto | Normal | Single]
@@ -159,7 +161,8 @@ Analyze
 │       │   ├── CHn digital offset ........ number
 │       │   ├── Grid ...................... [Full | Major | Axes | None]
 │       │   ├── Grid brightness ........... [0–100%]
-│       │   ├── Square grid ............... [Off | On]  (0.22.10 pre-release)
+│       │   ├── Square grid ............... [Off | On]  10 × 5 divisions (0.22.10), every view (0.22.17),
+│       │   │                               centred on a horizontal axis line (0.22.21)
 │       │   └── MATH ...................... [Off | CH1+CH2 | CH1-CH2]
 │       ├── Capture rendering
 │       │   ├── Samples ................... [Peak | HD mean | Auto (HD/Peak)]
@@ -186,17 +189,17 @@ Analyze
 │       └── Frequency counter
 │           ├── Counter ................... [Off | CH1 | CH2]
 │           ├── Readings averaged ......... [1 | 3 | 10]
-│           ├── Decimals .................. [Auto | 2 | 3 | 4 | 5 | 6]  (0.22.11 pre-release)
+│           ├── Decimals .................. [Auto | 2 | 3 | 4 | 5 | 6]  (0.22.11)
 │           ├── Clock correction .......... ±1000 ppm
-│           ├── No edges counted ........... [No signal | Trace f (~)]  (0.22.0 pre-release)
-│           └── CH1 below 5 kHz ............ [Gate | Timed edges]  (0.22.0 pre-release)
+│           ├── No edges counted ........... [No signal | Trace f (~)]  (0.22.0)
+│           └── CH1 below 5 kHz ............ [Gate | Timed edges]  (0.22.0)
 ├── Measurements →
 │   ├── CH1 readout 1–4, CH2 readout 1–4 .. [Frequency | Peak to peak | RMS | Period | Mean |
 │                                            Minimum | Maximum | AC RMS | Duty | Pulses (rising edges) |
 │                                            Hardware frequency / FCNT | Amplitude (Top - Bottom) |
 │                                            Top (robust high) | Bottom (robust low) | Off]
 │   ├── Measure over ...................... [Screen (visible window, fast) | Full record (every point)]
-│   └── Short window f/T .................. [Off | From the counter]  (0.22.0 pre-release)
+│   └── Short window f/T .................. [Off | From the counter]  (0.22.0)
 ├── Cursors ............................... [Off | Time | Level | Time+Level]  (Frequency in FFT)
 ├── Layout → .............................. Position 1, 2 …: order of the waveform, the readouts and the soft keys
 ├── Colors →
@@ -214,8 +217,8 @@ Analyze
 │   └── Deep memory ....................... [Longer record | Higher sample rate]
 ├── Decoder → ............................. see below
 ├── Rearm Single .......................... action
-├── Save waveform CSV.gz .................. action (0.22.0 pre-release)
-├── Save waveform RAW.gz .................. action (0.22.0 pre-release)
+├── Save waveform CSV.gz .................. action (0.22.0)
+├── Save waveform RAW.gz .................. action (0.22.0)
 ├── FFT spectrum .......................... action  (FFT settings in an FFT view)
 ├── Center channels ....................... action
 ├── Reset pan ............................. action
@@ -225,7 +228,7 @@ Analyze
 
 With the default shortcut, hold **F4** to open the Cursors section directly. Press **Back** to return to the Cursor card with Time A selected, or Level a if only voltage cursors are on. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
-The 0.22.2 pre-release offers the two gzip save actions shown above. The 0.21.19 stable release offers **Save waveform CSV** and **Save waveform RAW**.
+Releases up to 0.21.19 offer **Save waveform CSV** and **Save waveform RAW** in place of the two gzip save actions shown above.
 
 ### Decoder (Analyze → Decoder)
 
@@ -293,9 +296,10 @@ Measurement panel
 │   ├── Event band ......................... 0.1 … 50 % (Event mode)
 │   ├── Estimate .......................... projected file size
 │   └── Saved sessions → ................... browse and view recorded sessions
-├── Junction source ....................... Type K: [Manual | MCU at startup | MCU live]
-├── Manual junction ....................... Type K: −50.0 … 100.0 °C, 25.0 by default
-├── Temp units ............................ Type K: [°C | °F]
+├── Thermocouple type ..................... [B | E | J | K | N | R | S | T]
+├── Junction source ....................... [Manual | MCU at startup | MCU live]
+├── Manual junction ....................... −50.0 … 100.0 °C, 25.0 by default
+├── Temp units ............................ [°C | °F]
 └── Serial 115200 ......................... [Off | On]  (GEN on while the generator uses the jack)
 ```
 
@@ -308,8 +312,8 @@ F1 opens **WAVEFORM**, F3 opens **PARAMETERS** and F2 opens the frequency or sam
 ```
 WAVEFORM (F1)
 ├── Wave .................................. [Sine | Square | Triangle | Half sine | Positive sine | Sawtooth]
-│                                            Arbitrary (0.22.1 pre-release)
-├── AWG file ............................... load a CSV table (0.22.1 pre-release)
+│                                            Arbitrary (0.22.1)
+├── AWG file ............................... load a CSV table (0.22.1)
 ├── Duty .................................. square waves
 ├── Level (703) / Amplitude (706)
 └── Frequency or Sample rate .............. Sample rate with Arbitrary selected
@@ -331,6 +335,8 @@ Details: [[Signal Generator]].
 ```
 OPENOSC RECOVERY
 ├── UPDATE FIRMWARE ....................... choose a file in /openosc/UPDATE/, CONFIRM
+│   ├── DELETE UPDATE FILE? ............... [KEEP | DELETE]  KEEP is selected (0.22.21 Recovery)
+│   └── START APPLICATION? ................ CONFIRM is selected
 ├── VIEW CALIBRATION ...................... built-in calibration data, read only
 ├── BACKUP FACTORY BOOT ................... copy of the boot block to /openosc/BACKUP/
 ├── CHECK / REPAIR FAT .................... report, then repair options
@@ -338,5 +344,7 @@ OPENOSC RECOVERY
 ├── POWER OFF
 └── FORMAT EXTERNAL DISK .................. CONFIRM; all files are lost
 ```
+
+From the 0.22.21 Recovery, a successful installation asks whether to delete the update file. **MENU** keeps it because **KEEP** is selected. **F3** deletes the file, and **F2** or **F4** keeps it. The start prompt follows with **CONFIRM** selected. If the file cannot be deleted, the start prompt shows **CANNOT DELETE UPDATE FILE**. An update with `scripts/scpi_flash.py` keeps the file and starts the firmware without a prompt.
 
 Details and screenshots: [[Recovery]].

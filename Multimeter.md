@@ -1,7 +1,7 @@
 > [!CAUTION]
 > The USB port is not isolated from the measurement inputs. Be careful when you measure while the device is connected to a computer: see [[USB and Remote Mode]].
 
-DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resistance, continuity, diode and capacitance, with auto and manual ranges, HOLD modes, REL, statistics, trend and logging.
+DC/AC voltage, millivolts, thermocouple temperature, DC/AC current, milliamps, resistance, continuity, diode and capacitance, with auto and manual ranges, HOLD modes, REL, statistics, trend and logging.
 
 ## Keys
 
@@ -10,22 +10,22 @@ DC/AC voltage, millivolts, Type K temperature, DC/AC current, milliamps, resista
 | **F1** | Voltage group (each press: next function of the group) |
 | **F2** | Resistance / continuity / diode / capacitance group |
 | **F3** | Current group |
-| **F4** | V/Ω jack: DC mV → AC mV → Type K. mA jack: DC mA → AC mA |
+| **F4** | V/Ω jack cycles DC mV → AC mV → thermocouple temperature. mA jack cycles DC mA → AC mA |
 | **AUTO / RANGE** | Short press: manual range, then the next range. Hold 2 s: auto range |
 | **↑ / ↓** | Change the manual range. On the Trend screen, ↑ lengthens the window and ↓ shortens it |
 | **← / →** | Primary / statistics / trend / analog dial view |
 | **HOLD** | Hold, according to the HOLD mode below |
 | **REL** | Use the current reading as the reference; press again to clear |
-| **MODE** | Tap to open the generator. Hold for 1 s to go to the oscilloscope |
+| **MODE** | Tap to go to the oscilloscope. Hold for 1 s to open the generator |
 | **MENU** | Panel: range, display, statistics, HOLD, relative, CSV logging, serial output, layout and colors |
 
 The function shown is the one the meter reports. Diode and continuity have no manual ranges. The multimeter chip controls whether diode mode beeps.
 
 ### Remembering functions
 
-In the 0.22.11 pre-release, enable **Settings → Display → DMM: remember function** to return to the last function used in each key's group. For example, cycle F2 to **Diode** and switch to voltage with F1. The next F2 returns to **Diode**. Once the display confirms the function, pressing F2 again advances within the group.
+From 0.22.11, enable **Settings → Display → DMM: remember function** to return to the last function used in each key's group. For example, cycle F2 to **Diode** and switch to voltage with F1. The next F2 returns to **Diode**. Once the display confirms the function, pressing F2 again advances within the group.
 
-The setting defaults to **Off**, which selects the first function when entering another group. When it is on, the instrument remembers functions used since power-on, including selections made over SCPI. On the ZT706S, recalling AC V.F.C. selects ordinary V AC. [Pre-release notes](https://github.com/bve/OpenOSC/releases/tag/v0.22.11)
+The setting defaults to **Off**, which selects the first function when entering another group. When it is on, the instrument remembers functions used since power-on, including selections made over SCPI. On the ZT706S, recalling AC V.F.C. selects ordinary V AC. [Release notes](https://github.com/bve/OpenOSC/releases/tag/v0.22.11)
 
 ## HOLD modes
 
@@ -57,7 +57,7 @@ Options include delay (1–60 s), stable time (0.2–10 s), stable band and rear
 
 ### Live trend
 
-Select **MENU → Display → Trend**. In the 0.22.11 pre-release, ↑ lengthens the time window and ↓ shortens it, from 10 s to 1 h. The default is 1 min. The plot fills from the right, shows the window's minimum and maximum, and labels its time and value divisions. The chosen window is saved in the settings.
+Select **MENU → Display → Trend**. From 0.22.11, ↑ lengthens the time window and ↓ shortens it, from 10 s to 1 h. The default is 1 min. The plot fills from the right, shows the window's minimum and maximum, and labels its time and value divisions. The chosen window is saved in the settings.
 
 Manual HOLD pauses the plot and marks the break with two dashed lines when readings resume. `OL` interrupts the curve, and the break is kept when you change the window. The next valid reading in the same measurement context continues MIN, MAX and AVG. Resistance labels use Ω.
 
@@ -71,12 +71,12 @@ From 0.21.10, select **DC A** or **DC mA** to see the signed charge beside the r
 
 ![DC milliamp screen with the mAh counter beside the range](https://raw.githubusercontent.com/bve/OpenOSC/main/.github/images/multimeter-charge.png)
 
-## Type K temperature
+## Thermocouple temperature
 
-1. Connect a Type K thermocouple to **COM** and **V/Ω**.
-2. Press **F4** until the function shows the thermometer sign (DC mV → AC mV → Type K).
-3. In **MENU → Measurement → Junction source**, choose how to estimate the cold-junction temperature.
-4. **Temp units** picks °C or °F.
+1. Connect the thermocouple to **COM** and **V/Ω**.
+2. Set **MENU → Measurement → Thermocouple type** to B, E, J, K, N, R, S or T. The default is K.
+3. Choose **Junction source** in the same menu and check the manual value if used.
+4. Press **F4** until the thermometer appears. **Temp units** picks °C or °F.
 
 | Junction source | Temperature used |
 | --- | --- |
@@ -91,7 +91,7 @@ OpenOSC measures the thermocouple voltage in DC mV, adds the EMF of the cold jun
 - HOLD, REL, the trend, MIN/MAX/AVG and CSV logging work in temperature. The CSV value column is in °C; the unit and text columns follow the chosen unit.
 - The dial picks a scale segment that fits the reading: 0–100, 100–300, 300–600, 600–1000 and further, and −100–0, −300–−100 below zero.
 - Changing the unit or the cold junction starts a new period: HOLD, REL and the statistics are reset.
-- The range follows the DC mV range. To change it, go back to DC mV, select the range and switch Type K on again.
+- The range follows the DC mV range. To change it, go back to DC mV, select the range and reopen temperature mode.
 - An open thermocouple is not detected in this mode.
 
 ## Link to the meter chip
@@ -114,4 +114,4 @@ If the meter chip stops answering, OpenOSC restarts its serial link up to 3 time
 
 Since 0.21.19, **MENU → Measurement → Session log** can also record a timed session on the instrument. Choose **Interval** to record statistics for each time bucket or **Event** to log readings that leave a configurable band. Set a **Duration**, then select **Start session**. Sessions record elapsed time and save to `/openosc/LOGS/SESnnnnn.CSV`.
 
-Open **Saved sessions** in the same menu to view a trend with a cursor, zoom and pan. Unfinished sessions remain viewable with the data written so far. [Session logging guide](https://github.com/bve/OpenOSC/blob/v0.21.19/docs/DMM_SESSION_LOGGING.md)
+Open **Saved sessions** in the same menu to view a trend with a cursor, zoom and pan. Unfinished sessions remain viewable with the data written so far. [Session logging guide](https://github.com/bve/OpenOSC/blob/v0.22.21/docs/DMM_SESSION_LOGGING.md)

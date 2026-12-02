@@ -14,7 +14,7 @@ The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and
 
 When the instrument runs on battery power with its USB cable unplugged, Wi-Fi or Bluetooth LE eliminates the ground connection to the PC through the instrument's non-isolated USB port. This removes the USB ground-loop path and lets you move the instrument around your work area while staying connected to the PC.
 
-We chose the ESP32-C3 for its lower cost and standby current compared with the ESP32-S3. Espressif specifies a typical deep-sleep current of 5 µA for the ESP32-C3 and 7–8 µA for the ESP32-S3 with RTC memory retained, depending on whether its RTC peripherals stay powered. These figures describe the chips. Components such as the SuperMini's power LED can add to the current drawn from the instrument. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
+I chose the ESP32-C3 for its lower cost and standby current compared with the ESP32-S3. Espressif specifies a typical deep-sleep current of 5 µA for the ESP32-C3 and 7–8 µA for the ESP32-S3 with RTC memory retained, depending on whether its RTC peripherals stay powered. These figures describe the chips. Components such as the SuperMini's power LED can add to the current drawn from the instrument. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
 
 While the instrument is on, turning **Power** off in **Wireless Module** or reaching the idle timeout puts the add-on into deep sleep. Switching off the instrument cuts power to its VDD pad. The ESP32-C3 then draws no current from the battery.
 
@@ -107,15 +107,25 @@ The web admin opens without a separate login. **Wi-Fi** configures AP and Statio
 | WebSocket | Enable **Wi-Fi SCPI** and connect to `ws://192.168.4.1:5026/scpi` in AP mode. In Station mode, use `ws://openosc.local:5026/scpi` or the station IP. Commands end in a newline and replies arrive as a binary SCPI byte stream. |
 | Bluetooth LE | Enable **Bluetooth LE**, pair using the **BLE PIN** shown on the instrument and connect to the Nordic UART Service. |
 
-The three transports share one wireless SCPI session and use the same command parser as USB. An open USB serial session takes priority, so close it before connecting wirelessly. Wireless transfers are slower than USB, which matters most for large waveform reads. Ordinary wireless functions work with STM32 readout protection enabled (RDP1). **Wireless SWD** is intended for RDP0 development units.
+The three transports share one wireless SCPI session and use the same command parser as USB. An open USB serial session takes priority, so close it before connecting wirelessly. Wireless transfers are slower than USB, which matters most for large waveform reads. Ordinary wireless functions work with STM32 readout protection enabled (RDP1). **Development Mode** and **Wireless SWD** are only for RDP0 development units.
 
-The link between the instrument and the module starts at 500 kbaud after each wake. From 0.22.7, both sides negotiate up to 4 Mbaud and step down when replies are missed. Update the instrument firmware and the module app together to use the faster link. In the 0.22.10 pre-release, a single-channel live preview of up to 320 min/max pairs can fit in one link transfer at 4 Mbaud.
+The link between the instrument and the module starts at 500 kbaud after each wake. From 0.22.7, both sides negotiate up to 4 Mbaud and step down when replies are missed. Update the instrument firmware and the module app together to use the faster link. From 0.22.10, a single-channel live preview of up to 320 min/max pairs can fit in one link transfer at 4 Mbaud.
 
 ## Built-in OpenOSC Panel
 
 From 0.22.8, the module app includes [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) by [Fyfar](https://github.com/Fyfar). Enable **Wi-Fi SCPI** and open **OpenOSC Panel** in the web admin. It runs from the module in Access point and Station modes, so it needs no internet access.
 
 For Bluetooth LE, enable **Bluetooth LE**, open the panel and select **Download for Bluetooth**. Open the saved HTML file in a browser with Web Bluetooth support and pair with the **BLE PIN** shown on the instrument. The downloaded panel can connect over Bluetooth with Wi-Fi off. Wi-Fi and Bluetooth share one wireless SCPI session, so use one transport at a time. If the instrument loses the link after a module update, select **Power** in **Wireless Module** to reconnect.
+
+## Development Mode
+
+Development Mode and Wireless SWD require an instrument with STM32 readout protection set to RDP0. Standard wireless features are available with RDP1.
+
+Turn on **Development Mode** in **Wireless Module** on the instrument or under **Services** in the web admin. The web control needs a current RDP0 confirmation from the instrument. The setting is off by default and is stored on the module.
+
+With Development Mode on, the module starts Wi-Fi when it powers up. It joins the saved station network, or starts its access point if no station network is saved. It skips idle sleep, ignores **Power** off in the Wireless Module menu and keeps the web admin available while the instrument restarts. After an instrument restart, select **Power** in **Wireless Module** to reconnect the instrument link. Turn Development Mode off to restore manual and idle sleep.
+
+While the instrument link is active, start the probe with **Wireless SWD** in **Wireless Module** on the instrument. When the instrument is in Recovery or the link is disconnected, use **Services → Start Wireless SWD** in the web admin. The module checks the STM32 readout protection before it opens TCP port `4441`. SCPI and file access pause while SWD owns the pins. [Wireless SWD programmer](https://github.com/bve/OpenOSC/blob/main/src/esp32c3/README.md#wireless-swd-programmer)
 
 ## Update the module over Wi-Fi
 
@@ -127,7 +137,13 @@ Open **ESP32-C3 Update** in the web admin and choose the file for the action you
 | `esp32c3-addon-recovery-vX.Y.Z.bin` | **Update Recovery** |
 | `esp32c3-addon-vX.Y.Z.bin` | Full USB installation with esptool at `0x0` |
 
-Keep the tab open during an application update. The module restarts in ESP Recovery and the browser resumes the upload on the same Wi-Fi network. If the instrument shows **Companion link timed out** after the web admin returns, select **Power** in **Wireless Module** to reconnect. If the ESP application cannot start, hold **GPIO7** to **GND** while resetting the SuperMini to enter its Recovery.
+On a working module, use **Update Recovery** before **Update module app** to install the matching images. Keep the tab open during an application update. The module restarts in ESP Recovery and the browser continues the upload on the same Wi-Fi network. In Access point mode, the network name, password and address stay the same. In Station mode, ESP Recovery rejoins the saved network and uses its current address. A brief Wi-Fi interruption during the restart is normal. ESP Recovery from 0.22.20 onward tolerates short Wi-Fi stalls during the upload.
+
+If an application upload is interrupted, reconnect to the module's Wi-Fi network and reopen the update page. Upload the application file again from the ESP Recovery page. ESP Recovery can return to a valid installed application after two minutes without an active upload. If the page reports a verified firmware without a confirmed start, reconnect and reopen the web admin to check that the module application is running. [ESP Recovery in Access point mode](http://192.168.4.1/)
+
+If the instrument shows **Companion link timed out** after the web admin returns, select **Power** in **Wireless Module** to reconnect. If the ESP application cannot start, hold **GPIO7** to **GND** while resetting the SuperMini to enter its Recovery. Release GPIO7 after Recovery starts. Select **Start module application** if the installed application is still valid.
+
+If an older web admin lacks **Update Recovery**, install the current module app from the existing ESP Recovery upload page first. Then update ESP Recovery from the new web admin. Use the IPv4 address for an ESP Recovery build that predates `openosc.local`.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-firmware-v0.22.5.png" width="390" alt="ESP32-C3 Update tab with separate Module application and Module Recovery controls">
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-recovery-v0.22.5.png" width="390" alt="ESP32-C3 Recovery web page with controls to start the module application or upload an application image">

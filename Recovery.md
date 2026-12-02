@@ -12,7 +12,7 @@ At a normal start, Recovery shows the OpenOSC logo in one of three styles (Signa
 
 ## Keys
 
-**MENU** = OK, **F4** = back / cancel, arrows = navigation. Every confirmation starts on **CANCEL**: press ←/→ to select **CONFIRM**, then **MENU**.
+**MENU** takes the highlighted choice, **F4** goes back, and the arrows move the selection. **F2** takes the left choice and **F3** takes the right choice in a confirmation.
 
 ## Menu
 
@@ -44,13 +44,13 @@ If the computer still has the drive mounted when you start an operation, Recover
 
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/install-confirm.png" width="400" alt="INSTALL FIRMWARE? confirmation with version, size and CRC32">
 
-3. Recovery writes the firmware and verifies it. Keep the device powered until **UPDATE COMPLETE** appears.
+3. Recovery writes and verifies the firmware. At **DELETE UPDATE FILE?**, press **F2** to keep the file or **F3** to delete it. **MENU** takes the highlighted choice, initially **KEEP**.
 
-   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/update-complete.png" width="400" alt="UPDATE COMPLETE">
+   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/delete-update-file.png" width="400" alt="DELETE UPDATE FILE? prompt with KEEP selected">
 
-4. Press **MENU** to return to the menu and select **START APPLICATION**. Recovery shows the installed version; select **CONFIRM** and press **MENU**.
+4. At **UPDATE COMPLETE. START APPLICATION?**, press **MENU** or **F3** to start the installed version. A deletion failure appears here as **CANNOT DELETE UPDATE FILE** with its FAT error code. Press **F2** to return to the menu.
 
-   <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/start-application.png" width="400" alt="START APPLICATION? confirmation with the installed version">
+An update started through USB SCPI keeps the file and launches the application automatically. See [[Updating]].
 
 ## Backing up the boot block
 
@@ -65,6 +65,8 @@ If the computer still has the drive mounted when you start an operation, Recover
 ## Checking and formatting the storage
 
 **CHECK / REPAIR FAT** only reads the disk and shows a report. When it finds problems that it can fix, the bottom line offers **MENU = REPAIR OPTIONS**. Press **MENU**, choose the repair and confirm **REPAIR FAT?**. Use it whenever another Recovery action reports **FAT ERROR**, then repeat that action.
+
+Recovery prepares `/openosc/UPDATE/` when the volume is usable. If the menu shows **UPDATE FOLDER ERROR**, run **CHECK / REPAIR FAT** before copying a package. The checker can restore a FAT copy when the intact copy passes validation and the differences are confined to erased pages at the ends of sectors.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/fat-check.png" width="400" alt="FAT CHECK REPORT">
 

@@ -8,7 +8,7 @@ Six built-in waveforms with digit-by-digit frequency entry. From 0.22.1, both mo
 | **F2 Frequency / Sample rate** | Frequency editor for built-in waveforms, sample-rate editor for Arbitrary |
 | **F3 Params** | Parameters panel: duty, level, presets, layout |
 | **F4 Output** / **HOLD** | Output on/off |
-| **MODE** | Tap or hold for 1 s to return to the oscilloscope. In the scope, hold MODE to return to the generator |
+| **MODE** | Tap to return to the oscilloscope. Hold for 1 s to open the multimeter. Hold MODE in the oscilloscope or the multimeter to return to the generator |
 
 On the generator screen, **←/→** step the frequency on the grid 1, 2 … 9 × 10ⁿ (… 900 Hz, 1 kHz, 2 kHz … 9 kHz, 10 kHz …). A step right and a step left return to the same value. A frequency off the grid moves to its nearest grid neighbour, and the top limit of the waveform is the last step. **↑/↓** change duty, level or amplitude, as labelled.
 
@@ -31,7 +31,7 @@ Duty is set for square waves.
 
 ## Arbitrary waveforms
 
-Available on both models from the 0.22.1 pre-release. Create a CSV with one code from 0 to 4095 per line and copy it to `/openosc/AWG/` via Recovery. Select **Arbitrary** under **F1 Wave**, open **AWG file** and load the table with **MENU**. Set the sample rate with **F2**, then start playback with **F4 Output**.
+Available on both models from 0.22.1. Create a CSV with one code from 0 to 4095 per line and copy it to `/openosc/AWG/` via Recovery. Select **Arbitrary** under **F1 Wave**, open **AWG file** and load the table with **MENU**. Set the sample rate with **F2**, then start playback with **F4 Output**.
 
 | Model | Points per table | Playback |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ The repetition frequency is the applied sample rate divided by the number of poi
 
 While the generator output is **OFF**, the oscilloscope screen drives the output jack with a 1 kHz, 50 % square wave for adjusting ×10 probes. The generator still shows OFF. Turning the output on takes the jack with your waveform, and turning it off brings the square back. The square stops on the multimeter screen, while the multimeter's serial output is on, during zero and gain calibration, during a run mode change and at power-off. After an output error it waits until you switch the output off. The voltage at the jack has not been measured yet.
 
-The 0.22.11 pre-release restores the Scope probe compensation signal on the ZT706S. [Issue #230](https://github.com/bve/OpenOSC/issues/230)
+From 0.22.11, the Scope probe compensation signal works on the ZT706S again. [Issue #230](https://github.com/bve/OpenOSC/issues/230)
 
 ## At power-on
 
