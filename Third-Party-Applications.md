@@ -1,4 +1,4 @@
-These applications can connect to a scopemeter running OpenOSC or work with its waveform files.
+These applications can connect to a scopemeter running OpenOSC or work with its waveform, theme and image files.
 
 ## Live control and logging
 
@@ -16,7 +16,17 @@ See [[USB and Remote Mode]] for the instrument's USB settings. The **ESP32-C3 Wi
 
 | Application | What it does | File format | Project link |
 | --- | --- | --- | --- |
-| **OpenOSC RAW Viewer** by Nikonist | Windows viewer for saved oscilloscope captures, with cursors, measurements and CSV or PNG export | Opens `.RAW`. Extract `.RAW.GZ` captures before opening them. | [Project and build instructions](https://github.com/Nikonist/OpenOSC-RAW-Viewer_v1.0) |
-| **Wave Sketch** by Nikonist | Draws or generates arbitrary waveforms from formulas and calculates sample rates for ZT703S and ZT706S. Windows builds and Python source are available. | Opens and saves OpenOSC AWG `.CSV` files. | [Project and downloads](https://github.com/Nikonist/wave-sketch) |
+| **OpenOSC RAW Viewer** by Nikonist | Windows viewer for saved oscilloscope captures, with cursors, measurements and CSV or PNG export | Opens `.RAW`. Extract `.RAW.GZ` captures before opening them. | [Project](https://github.com/Nikonist/OpenOSC_RAW_Viewer) · [Downloads](https://github.com/Nikonist/OpenOSC_RAW_Viewer/releases) |
+| **Wave Sketch** by Nikonist | Draws or generates arbitrary waveforms from formulas and calculates sample rates for ZT703S and ZT706S. Windows builds and Python source are available. | Opens and saves OpenOSC AWG `.CSV` files. | [Project](https://github.com/Nikonist/OpenOSC_Wave_Sketch) · [Downloads](https://github.com/Nikonist/OpenOSC_Wave_Sketch/releases) |
 
 See the OpenOSC guides for [exporting captures](https://github.com/bve/OpenOSC/wiki/Screenshots-and-Captures#waveforms) and [loading arbitrary waveforms](https://github.com/bve/OpenOSC/wiki/Signal-Generator#arbitrary-waveforms).
+
+## Themes and images
+
+| Application | What it does | File format and requirements | Project links |
+| --- | --- | --- | --- |
+| **OpenOSC Theme Studio** by Nikonist | Previews preset themes on the oscilloscope, multimeter, generator and menus, and lets you fine-tune their colors | Exports `theme.json` for ZT703S and ZT706S. The Windows release includes a theme pack. | [Project](https://github.com/Nikonist/OpenOSC-Theme-Studio) · [Downloads](https://github.com/Nikonist/OpenOSC-Theme-Studio/releases) |
+| **OpenOSC Theme Maker** by Nikonist | Creates and edits instrument themes with a palette editor, layout presets and live screen previews | Opens and exports `theme.json` for ZT703S and ZT706S. Available as a Windows executable and Python source. | [Project](https://github.com/Nikonist/OpenOSC-Theme-Maker) · [Downloads](https://github.com/Nikonist/OpenOSC-Theme-Maker/releases) |
+| **OpenOSC Image Converter** by Nikonist | Converts photos, reference diagrams and other images for the instrument's screenshot viewer | Exports 320 × 240 PNGs for `openosc/SCREENSHOTS/`. Available as a Windows executable and Python source. | [Project](https://github.com/Nikonist/OpenOSC-Image-Converter) · [Downloads](https://github.com/Nikonist/OpenOSC-Image-Converter/releases) |
+
+To apply a theme, save it as `openosc/UI/theme.json` and select **Settings → Display → Appearance → Reload theme JSON**. Open converted images under **Settings → Files & USB → Screenshots**.
