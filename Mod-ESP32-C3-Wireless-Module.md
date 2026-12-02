@@ -62,6 +62,8 @@ While the instrument is on, turning **Power** off in **Wireless Module** or reac
 > - Use a series diode with a forward drop of about **0.6 V**. Before connecting it to **3V3**, verify that the voltage after the diode stays within **3.0–3.6 V** across the module's expected load range.
 > - Use the SuperMini's **5V** input if VIN is within the input range of your board's regulator. Check that the regulator supplies a stable 3.3 V under load.
 
+A ZT703S owner measured **3.874 V** at VDD and **3.298 V** at the output of their SuperMini's onboard regulator after routing power through it. The measurements and photos show the wiring on that particular board. [Hardware report #326](https://github.com/bve/OpenOSC/issues/326)
+
 If VIN is already within 3.0–3.6 V, connect **VDD** directly to **3V3**. Use a common ground and connect only one power input.
 
 | ESP32-C3 SuperMini | ZT703S / ZT706S pad | Purpose |
