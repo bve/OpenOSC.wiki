@@ -66,6 +66,8 @@ From 0.21.4, reaching either trigger level limit pulses the level arrow at the r
 - **Between samples.** When the trace is drawn between samples (Y-T or Y-T+FFT, zoomed in), it is placed where the drawn curve crosses the trigger level, between two samples. Fast signals such as 20 MHz at 100 MS/s then stay still from frame to frame. The samples and the exported data are unchanged.
 - **Auto on a flat signal.** Auto accepts an edge only close to the real trigger event. A noise crossing far from it leaves the frame free-running, so a flat trace stays still.
 
+See the [trigger level screenshot comparison](Trigger-Level-Screenshot-Comparison) for the 1 kHz square wave across interpolation and noise rejection settings.
+
 ### Video trigger
 
 Choose **Trigger → Type → Video** for composite video sync. Select **PAL/SECAM** or **NTSC** under **Standard**. The **Sync on** choices are **Any field**, **Field 1**, **Field 2**, **Any line** and **Line**. Set **Line** to the line number when using the last choice.
