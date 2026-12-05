@@ -130,7 +130,9 @@ These configurations use Peak sample reduction, Linear interpolation and Noise r
 | Average ×64 | [![280/140 · Other display options · Average ×64 · After Up](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/average-64-up.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/average-64-up.png) | [![280/140 · Other display options · Average ×64 · After Down](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/average-64-down.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/average-64-down.png) |
 | Peak Hold | [![280/140 · Other display options · Peak Hold · After Up](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/peak-hold-up.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/peak-hold-up.png) | [![280/140 · Other display options · Peak Hold · After Down](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/peak-hold-down.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-280-140-x1/peak-hold-down.png) |
 
-## CH1 interleaving
+<a name="ch1-interleaving"></a>
+
+## CH1 interleaving (without calibration)
 
 The same 24 configurations were repeated with **Interleave CH1** active at **28.57 MSa/s**. Acquisition stayed triggered at 999.99–1000.01 Hz and 3.21–3.28 Vpp. Each key press began at +750 mV. Tap a screenshot to open the original PNG.
 
@@ -174,6 +176,8 @@ The same 24 configurations were repeated with **Interleave CH1** active at **28.
 ### Other display options with interleaving
 
 These configurations use Peak sample reduction, Linear interpolation and Noise reject off.
+
+In **Points**, the flat parts of the square wave form two distinct bands. They show the level mismatch between the two ADCs that alternately sample CH1 without interleave calibration.
 
 | Mode | After Up (+806.25 mV) | After Down (+693.75 mV) |
 | --- | --- | --- |
