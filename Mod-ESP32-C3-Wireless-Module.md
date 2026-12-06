@@ -12,6 +12,8 @@
 
 The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S and ZT706S. Both models use the same ESP32-C3 image. Hardware tests used the ZT703S. Support for the ZT706S was verified by building its firmware.
 
+For the ESP32-S3 SuperMini, see the [ZT706S wiring and installation](#esp32-s3-supermini-on-the-zt706s) below.
+
 When the instrument runs on battery power with its USB cable unplugged, Wi-Fi or Bluetooth LE eliminates the ground connection to the PC through the instrument's non-isolated USB port. This removes the USB ground-loop path and lets you move the instrument around your work area while staying connected to the PC.
 
 I chose the ESP32-C3 for its lower cost and standby current compared with the ESP32-S3. Espressif specifies a typical deep-sleep current of 5 µA for the ESP32-C3 and 7–8 µA for the ESP32-S3 with RTC memory retained, depending on whether its RTC peripherals stay powered. These figures describe the chips. Components such as the SuperMini's power LED can add to the current drawn from the instrument. [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.html) · [ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
@@ -78,6 +80,21 @@ For optional supply decoupling, add a 10–100 µF ceramic capacitor between **3
 Keep any external SWD programmer disconnected while using the module. The photo shows a ZT703S installation. Use the signal names in the table to find the pads on your board. [STM32H7B0 datasheet](https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf)
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/supermini.jpg" width="440" alt="ESP32-C3 SuperMini fitted to the ZT703S board, showing the power and SWD connections">
+
+## ESP32-S3 SuperMini on the ZT706S
+
+The ESP32-S3 SuperMini shown below is easier to wire because it has a **B+** pad for a single-cell battery. On this ZT706S installation, the instrument's **VIN** connects directly to **B+**, as shown by the red wire. Before wiring, measure **VIN** relative to **GND** and confirm it is within the battery input range specified for your SuperMini board. Switch off the instrument before making the connections. Use **B+** as the module's only power input for this wiring.
+
+| ESP32-S3 SuperMini | ZT706S pad | Purpose |
+| --- | --- | --- |
+| B+ | VIN | Add-on power |
+| GND | GND | Common ground |
+| GPIO12 | TMS / SWDIO (PA13) | Module TX |
+| GPIO13 | TCK / SWCLK (PA14) | Instrument TX and module wake |
+
+<a href="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-zt706s.png"><img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-zt706s.png" width="640" alt="ESP32-S3 SuperMini fitted to a ZT706S, with a red wire connecting VIN to the B+ battery input"></a>
+
+For first-time USB installation, use `esp32s3-addon-vX.Y.Z.bin` from a release that includes the `OpenOSC-ESP32-S3` ZIP. Disconnect the module from the instrument before connecting the module's USB cable. Hold **BOOT** (GPIO0) while pressing and releasing **RESET**, then release **BOOT**. Use `--chip esp32s3` and flash the USB image at `0x0`. [Espressif ESP32-S3 boot-mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/advanced-topics/boot-mode-selection.html)
 
 ## Connect from the instrument
 
