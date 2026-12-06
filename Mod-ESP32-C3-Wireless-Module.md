@@ -10,9 +10,9 @@
 >
 > Do not use the Wireless Module if you think its 2.4 GHz Wi-Fi or Bluetooth LE transmissions could interfere with your measurements.
 
-The ESP32-C3 SuperMini adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization to the ZT703S and ZT706S. Both models use the same ESP32-C3 image. Hardware tests used the ZT703S. Support for the ZT706S was verified by building its firmware.
+The ESP32-C3 SuperMini and ESP32-S3 SuperMini both work with the ZT703S and ZT706S. Either module adds Wi-Fi, Bluetooth LE SCPI, a browser file manager and clock synchronization. Both instrument models use the same module image for a given ESP32 chip.
 
-For the ESP32-S3 SuperMini, see the [ZT706S wiring and installation](#esp32-s3-supermini-on-the-zt706s) below.
+For the ESP32-S3 SuperMini, see [wiring and installation for both instruments](#esp32-s3-supermini-on-the-zt703s-and-zt706s).
 
 When the instrument runs on battery power with its USB cable unplugged, Wi-Fi or Bluetooth LE eliminates the ground connection to the PC through the instrument's non-isolated USB port. This removes the USB ground-loop path and lets you move the instrument around your work area while staying connected to the PC.
 
@@ -22,11 +22,13 @@ While the instrument is on, turning **Power** off in **Wireless Module** or reac
 
 ## What you need
 
-- A ZT703S or ZT706S and an ESP32-C3 SuperMini with at least 4 MB of flash.
+- A ZT703S or ZT706S and an ESP32-C3 or ESP32-S3 SuperMini with at least 4 MB of flash.
 - A USB data cable for the SuperMini.
-- An [OpenOSC release](https://github.com/bve/OpenOSC/releases) that includes `esp32c3-addon-vX.Y.Z.bin`. Install your model's `.OSC` from the same release using [OpenOSC Recovery](https://github.com/bve/OpenOSC/wiki/Updating).
+- An OpenOSC release with the Wireless Module ZIP for your ESP32 chip. Install your instrument model's `.OSC` from the same release using OpenOSC Recovery. [Releases](https://github.com/bve/OpenOSC/releases) · [Updating the instrument](https://github.com/bve/OpenOSC/wiki/Updating)
 
 ## First-time USB installation
+
+These commands are for the ESP32-C3 SuperMini. For the ESP32-S3, follow its [wiring and installation section](#esp32-s3-supermini-on-the-zt703s-and-zt706s).
 
 1. Download `esp32c3-addon-vX.Y.Z.bin` from the release. It contains the ESP bootloader, partition table, application and Recovery. Use this file for the first USB installation.
 2. Before wiring the SuperMini to the instrument, connect the module to the computer by USB. Hold **BOOT** (GPIO9), press and release **RESET**, then release **BOOT**. Find the board's serial port, such as `/dev/ttyACM0` on Linux or `COM3` on Windows.
@@ -81,11 +83,11 @@ Keep any external SWD programmer disconnected while using the module. The photo 
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/supermini.jpg" width="440" alt="ESP32-C3 SuperMini fitted to the ZT703S board, showing the power and SWD connections">
 
-## ESP32-S3 SuperMini on the ZT706S
+## ESP32-S3 SuperMini on the ZT703S and ZT706S
 
-The ESP32-S3 SuperMini shown below is easier to wire because it has a **B+** pad for a single-cell battery. On this ZT706S installation, the instrument's **VIN** connects directly to **B+**, as shown by the red wire. Before wiring, measure **VIN** relative to **GND** and confirm it is within the battery input range specified for your SuperMini board. Switch off the instrument before making the connections. Use **B+** as the module's only power input for this wiring.
+The ESP32-S3 SuperMini uses the same signal connections on both instruments. The board shown below has a **B+** pad for a single-cell battery, which makes the power connection easier. On the pictured ZT706S, the red wire connects the instrument's **VIN** directly to **B+**. Before wiring, measure **VIN** relative to **GND** and confirm it is within the battery input range specified for your SuperMini board. Switch off the instrument before making the connections. Use **B+** as the module's only power input for this wiring.
 
-| ESP32-S3 SuperMini | ZT706S pad | Purpose |
+| ESP32-S3 SuperMini | ZT703S / ZT706S pad | Purpose |
 | --- | --- | --- |
 | B+ | VIN | Add-on power |
 | GND | GND | Common ground |
@@ -95,6 +97,33 @@ The ESP32-S3 SuperMini shown below is easier to wire because it has a **B+** pad
 <a href="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-zt706s.png"><img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-zt706s.png" width="640" alt="ESP32-S3 SuperMini fitted to a ZT706S, with a red wire connecting VIN to the B+ battery input"></a>
 
 For first-time USB installation, use `esp32s3-addon-vX.Y.Z.bin` from a release that includes the `OpenOSC-ESP32-S3` ZIP. Disconnect the module from the instrument before connecting the module's USB cable. Hold **BOOT** (GPIO0) while pressing and releasing **RESET**, then release **BOOT**. Use `--chip esp32s3` and flash the USB image at `0x0`. [Espressif ESP32-S3 boot-mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/advanced-topics/boot-mode-selection.html)
+
+## Connect the built-in buzzer on the ZT703S
+
+Use **GPIO1** on either SuperMini to drive the ZT703S's existing buzzer through a PC817 optocoupler and the board's NPN transistor. Disconnect the battery and USB before soldering. Identify the buzzer's positive supply and the base of its driver transistor on your board.
+
+| PC817 pin | Connection |
+| --- | --- |
+| 1, LED anode | ESP32 **GPIO1** through **330 Ω** |
+| 2, LED cathode | ESP32 **GND** |
+| 3, emitter | Base of the ZT703S buzzer driver transistor through **220 Ω** |
+| 4, collector | Positive supply of the built-in buzzer, marked **+V** in the diagram |
+
+The PC817 couples the GPIO signal optically. In this installation the module and instrument still share power and ground. [Sharp PC817 pinout](https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf#page=2)
+
+<a href="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32-optocoupler-buzzer-wiring.png"><img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32-optocoupler-buzzer-wiring.png" width="760" alt="Diagram showing GPIO1, the PC817 optocoupler, both resistors and the existing ZT703S buzzer driver"></a>
+
+The photos show my bench wiring as examples. I recommend a tidier installation with short insulated wires, clean solder joints and covered component leads. Click any image to open the original.
+
+**ESP32-C3 SuperMini wiring example**
+
+<a href="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32c3-buzzer.png"><img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32c3-buzzer.png" width="480" alt="Example buzzer wiring with an ESP32-C3 SuperMini, resistors and optocoupler on the bench"></a>
+
+**ESP32-S3 SuperMini wiring example**
+
+<a href="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-buzzer.png"><img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-buzzer.png" width="400" alt="Example buzzer wiring with an ESP32-S3 SuperMini, resistors and optocoupler on the bench"></a>
+
+With buzzer support in both firmwares, connect the Wireless Module and enable **Measurement → Diode tones** in the ZT703S multimeter menu. In diode mode, hold the probes together until the tone starts, then separate them to check that it stops.
 
 ## Connect from the instrument
 
@@ -144,17 +173,17 @@ Turn on **Development Mode** in **Wireless Module** on the instrument or under *
 
 With Development Mode on, the module starts Wi-Fi when it powers up. It joins the saved station network, or starts its access point if no station network is saved. It skips idle sleep, ignores **Power** off in the Wireless Module menu and keeps the web admin available while the instrument restarts. After an instrument restart, select **Power** in **Wireless Module** to reconnect the instrument link. Turn Development Mode off to restore manual and idle sleep.
 
-While the instrument link is active, start the probe with **Wireless SWD** in **Wireless Module** on the instrument. When the instrument is in Recovery or the link is disconnected, use **Services → Start Wireless SWD** in the web admin. The module checks the STM32 readout protection before it opens TCP port `4441`. SCPI and file access pause while SWD owns the pins. [Wireless SWD programmer](https://github.com/bve/OpenOSC/blob/main/src/esp32c3/README.md#wireless-swd-programmer)
+While the instrument link is active, start the probe with **Wireless SWD** in **Wireless Module** on the instrument. When the instrument is in Recovery or the link is disconnected, use **Services → Start Wireless SWD** in the web admin. The module checks the STM32 readout protection before it opens TCP port `4441`. SCPI and file access pause while SWD owns the pins. [Wireless SWD programmer](https://github.com/bve/OpenOSC/blob/main/src/esp32/README.md#wireless-swd-programmer)
 
 ## Update the module over Wi-Fi
 
-Open **ESP32-C3 Update** in the web admin and choose the file for the action you want. Use OpenOSC Recovery on the instrument to update the instrument firmware.
+Open **ESP32-C3 Update** or **ESP32-S3 Update** in the web admin and use the ZIP for your module's chip. Use OpenOSC Recovery on the instrument to update the instrument firmware.
 
-| File | Action |
-| --- | --- |
-| `esp32c3-addon-app-vX.Y.Z.bin` | **Update module app** |
-| `esp32c3-addon-recovery-vX.Y.Z.bin` | **Update Recovery** |
-| `esp32c3-addon-vX.Y.Z.bin` | Full USB installation with esptool at `0x0` |
+| ESP32-C3 image | ESP32-S3 image | Action |
+| --- | --- | --- |
+| `esp32c3-addon-app-vX.Y.Z.bin` | `esp32s3-addon-app-vX.Y.Z.bin` | **Update module app** |
+| `esp32c3-addon-recovery-vX.Y.Z.bin` | `esp32s3-addon-recovery-vX.Y.Z.bin` | **Update Recovery** |
+| `esp32c3-addon-vX.Y.Z.bin` | `esp32s3-addon-vX.Y.Z.bin` | Full USB installation with esptool at `0x0` |
 
 On a working module, use **Update Recovery** before **Update module app** to install the matching images. Keep the tab open during an application update. The module restarts in ESP Recovery and the browser continues the upload on the same Wi-Fi network. In Access point mode, the network name, password and address stay the same. In Station mode, ESP Recovery rejoins the saved network and uses its current address. A brief Wi-Fi interruption during the restart is normal. ESP Recovery from 0.22.20 onward tolerates short Wi-Fi stalls during the upload.
 
