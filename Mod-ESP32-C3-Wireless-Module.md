@@ -109,7 +109,7 @@ Use **GPIO1** on either SuperMini to drive the ZT703S's existing buzzer through 
 | 3, emitter | Base of the ZT703S buzzer driver transistor through **220 Ω** |
 | 4, collector | Positive supply of the built-in buzzer, marked **+V** in the diagram |
 
-The PC817 couples the GPIO signal optically. In this installation the module and instrument still share power and ground. [Sharp PC817 pinout](https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf#page=2)
+The PC817 keeps the DMM buzzer circuit separate from the ESP32 and STM32 control circuitry by passing the buzzer control signal optically. [Sharp PC817 pinout](https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf#page=2)
 
 <a href="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32-optocoupler-buzzer-wiring.png"><img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32-optocoupler-buzzer-wiring.png" width="760" alt="Diagram showing GPIO1, the PC817 optocoupler, both resistors and the existing ZT703S buzzer driver"></a>
 
