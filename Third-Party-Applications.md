@@ -31,3 +31,7 @@ See the OpenOSC guides for [exporting captures](https://github.com/bve/OpenOSC/w
 | **OpenOSC Image Converter** by Nikonist | Converts photos, reference diagrams and other images for the instrument's screenshot viewer | Exports 320 × 240 PNGs for `openosc/SCREENSHOTS/`. Available as a Windows executable and Python source. | [Project](https://github.com/Nikonist/OpenOSC-Image-Converter) · [Downloads](https://github.com/Nikonist/OpenOSC-Image-Converter/releases) |
 
 To apply a theme, save it as `openosc/UI/theme.json` and select **Settings → Display → Appearance → Reload theme JSON**. Open converted images under **Settings → Files & USB → Screenshots**.
+
+## Community documentation
+
+**OpenOSC User Manual** by exabit-io is an independent guide for the ZT703S and ZT706S. It covers firmware installation and recovery, instrument controls, SCPI commands, and hands-on electronics exercises. [Read online](https://exabit-io.github.io/openosc-manual/) · [Download PDFs](https://github.com/exabit-io/openosc-manual/releases)
