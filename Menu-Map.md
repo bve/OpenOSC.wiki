@@ -281,8 +281,10 @@ ANALYZE
 │   ├── Trigger 50% ....................... action
 │   └── Reset zoom & pan .................. action, follows the F2 hold setting
 ├── Decoder → ............................. see below
-└── Bode (FRA) → .......................... see [[Bode Analyzer]]
+└── Bode (FRA) → .......................... frequency response sweep
 ```
+
+For sweep setup, wiring and the gain and phase plots, see [[Bode Analyzer]].
 
 With the default shortcut, hold **F4** to open **Cursor settings** directly. **Back** returns to the Cursor card with Time A selected, or Level a when only voltage cursors are on. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
