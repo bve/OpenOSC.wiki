@@ -27,4 +27,4 @@ Linker scripts: `ld/application.ld` (firmware) and `ld/recovery.ld`, `ld/recover
 
 ## External Flash
 
-16 MiB SPI NOR with a FAT file system, mounted by both images. Layout of the files: [[Files on the Device]].
+The application and Recovery share a FAT volume on SPI NOR. On the 16 MiB device, formatting with current Recovery creates a 14 MiB volume with a [journal outside FAT](https://github.com/bve/OpenOSC/wiki/Recovery#storage-journal). Updating firmware preserves the existing volume. See [[Files on the Device]] for the directory layout.

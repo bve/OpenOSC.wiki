@@ -26,6 +26,8 @@ OpenOSC/
 | `generator/` | Waveform tables and outputs (ZT703S DAC/PWM, ZT706S module) |
 | `decode/` | [[Protocol Decoders]]: settings, jobs, protocol state machines, CSV export |
 | `dsp/` | Signal processing helpers |
+| `esp32/` | ESP32-C3 and ESP32-S3 Wireless Module applications, module Recovery and web interface |
+| `i18n/` | Instrument translations and text formatting. Edit `locales/` at the repository root for translations. |
 | `scpi/` | SCPI parser, engine and command groups |
 | `usb/` | USB device, descriptors, USBTMC/CDC instrument, mass storage (Recovery) |
 | `ui/` | LVGL views, screens, components, editors (panels), fonts |
@@ -47,6 +49,7 @@ OpenOSC/
 | --- | --- |
 | `hal`, `cmsis`, `usb` | Microcontroller HAL, CMSIS headers, USB device library |
 | `cmsis_dsp` | DSP library (FFT) |
+| `zlib` | Compression for saved captures |
 | `fatfs` | FatFs file system |
 | `lvgl` | LVGL 9.6 graphics library |
 | `arduinojson` | ArduinoJson 6.21 |

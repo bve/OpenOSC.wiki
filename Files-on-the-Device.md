@@ -3,21 +3,37 @@ OpenOSC keeps all its files on the device's 16 MiB external Flash (larger chips:
 | Folder | Contents |
 | --- | --- |
 | `UPDATE/` | Firmware files (`.OSC`) waiting to be installed by [[Recovery]] |
+| `BOOT.RGB` | Optional [startup image](#custom-startup-image) directly inside `/openosc/` |
+| `FONTS/` | Language font pack installed by Recovery with a bilingual application |
 | `SETTINGS/` | `settings.json`: all settings; `boot.json`: startup safety record |
 | `SETCOPY/` | A copy of `settings.json`, written when the settings are saved |
 | `UI/` | `theme.json` and its icons |
 | `CALIBRATION/` | Your oscilloscope corrections ([[Calibration]]) |
 | `SCREENSHOTS/` | `SCRnnnnn-XXXXXXXX.PNG` screenshots. The viewer also opens earlier BMP files |
-| `CAPTURES/` | Waveforms as `CAPnnnnn.CSV.GZ` and `CAPnnnnn.RAW.GZ` in the 0.22.2 pre-release. **Files & USB → Waveforms** also lists and deletes earlier `.CSV` and `.RAW` exports. [[Screenshots and Captures]] |
+| `CAPTURES/` | Waveforms as `CAPnnnnn.CSV.GZ` and `CAPnnnnn.RAW.GZ`. **Files & USB → Waveforms** also lists and deletes earlier `.CSV` and `.RAW` exports. [[Screenshots and Captures]] |
 | `LOGS/` | `DMMnnnnn.CSV` live logs and `SESnnnnn.CSV` session logs |
 | `DECODE/` | `DECnnnnn.CSV` decoded events |
 | `FRA/` | `FRAnnnnn.CSV` Bode sweeps |
-| `AWG/` | Single-column CSV tables for arbitrary waveform generation on both models (0.22.1 pre-release onward). [[Signal Generator]] |
+| `AWG/` | Single-column CSV tables for arbitrary waveform generation on both models. [[Signal Generator]] |
 | `BACKUP/` | The boot block backup made in Recovery |
+
+## Custom startup image
+
+The application can show your own 320 × 240 image. From the [repository](https://github.com/bve/OpenOSC) root, use Python with Pillow 9.1 or later to convert a PNG or JPEG.
+
+```sh
+python3 scripts/make_boot_splash.py my-image.png
+```
+
+1. Open [[Recovery]] with **F2** at startup or **Settings → Files & USB → Recovery / USB files**.
+2. Copy the generated file to **`/openosc/BOOT.RGB`**. The converter fits the image to the display, pads unused space with black and packages the RGB565 pixels for verification.
+3. Safely eject the USB drive and start the application.
+
+The built-in dark Signal splash appears while the disk starts. The application replaces it once the file passes verification. If the disk or file is unreadable or validation fails, the built-in splash stays. Delete `BOOT.RGB` to restore the default. Recovery keeps its own startup screen.
 
 ## Editing JSON files
 
-`settings.json` and `theme.json` are plain JSON and can be edited on a computer. After copying them back, use **Settings → Files & USB → Reload settings JSON** or **Display → Appearance → Reload theme JSON**, or restart.
+`settings.json` and `theme.json` are plain JSON and can be edited on a computer. After copying them back, use **Settings → Files & USB → Reload settings JSON** or **Settings → Display → Appearance → Theme → Reload theme JSON**, or restart.
 
 - Missing keys get their default values.
 - Settings and the theme are saved when you switch the device off, restart it or enter Recovery.
@@ -34,13 +50,17 @@ The oscilloscope shortcuts are in `settings.json` under `scope.keys`:
 | `f2_hold` | `home_view`, `reset_zoom_pan` |
 | `f4_hold` | `cursor_settings`, `measurements`, `acquisition`, `record_memory`, `interleave_ch1` where available |
 
-For a 10000:1 probe, the selected channel under `scope.channels` has `probe_numerator: 10000` and `probe_denominator: 1`. The working zoom in `theme.json` is stored as the ratio of `plot.zoom` to `plot.zoom_out`, and the horizontal position as `plot.pan_ppb`. View changes made only to a held record are temporary.
+For a 10000:1 probe, the selected channel under `scope.channels` has `probe_numerator: 10000` and `probe_denominator: 1`. The working zoom in `theme.json` is stored as the ratio of `plot.zoom` to `plot.zoom_out`, and the horizontal position as `plot.pan_ppb`.
+
+In STOP, use **Position** to move a channel or **Horizontal position** to shift the trace. RUN keeps those adjustments. Changes made in **Zoom & pan** only affect the held view. The samples stay unchanged.
 
 From 0.21.7, a customized Bode setup is stored under `scope.bode` in `settings.json`. Frequency choices are in Hz, with `"limit"` for the generator's current limit. With no Bode section, OpenOSC uses the default sweep setup. [[Bode Analyzer]]
 
 The battery display correction is stored in `settings.json` as `power.battery_gain_permille` (−100 to 100) and `power.battery_offset_mv` (−250 to 250). Both default to 0. `display.tooltips_off` is a mask of the hidden tooltip categories. A value of 0, the default, shows all categories. The category switches are available in [[Settings Menu]].
 
-### Settings added in the 0.22.0 pre-release
+<a name="settings-added-in-the-0220-pre-release"></a>
+
+### Acquisition, power and USB
 
 | File | Key | Values |
 | --- | --- | --- |
@@ -52,13 +72,17 @@ The battery display correction is stored in `settings.json` as `power.battery_ga
 
 Before loading older firmware, save an **Enabled** or **Disabled** USB controller choice if you have been using **Auto**. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
 
-### Theme key added in the 0.22.10 pre-release
+<a name="theme-key-added-in-the-02210-pre-release"></a>
+
+### Grid
 
 | File | Key | Values |
 | --- | --- | --- |
-| `theme.json` | `plot.square_grid` | `true` for the 10 × 5 [square grid](https://github.com/bve/OpenOSC/wiki/Oscilloscope#square-grid). Written only while the option is on. A theme without the key uses the default 10 × 8 grid |
+| `theme.json` | `plot.square_grid` | `true` for the 10 × 6 [square grid](https://github.com/bve/OpenOSC/wiki/Oscilloscope#square-grid). Written only while the option is on. A theme without the key uses the default 10 × 8 grid |
 
-### Settings added in the 0.22.11 pre-release
+<a name="settings-added-in-the-02211-pre-release"></a>
+
+### Video, DMM and frequency counter
 
 | File | Key | Values |
 | --- | --- | --- |
@@ -69,6 +93,8 @@ Before loading older firmware, save an **Enabled** or **Disabled** USB controlle
 | `settings.json` | `meter.remember_function` | Boolean. Default `false`. Written only while on |
 | `settings.json` | `meter.trend_span_s` | 10, 30, 60, 120, 300, 600, 1800 or 3600 seconds. Default 60 |
 | `theme.json` | `plot.counter.decimals` | 2–6 decimal places. A theme without the key uses Auto |
+
+Longer DMM trend windows of 3, 6, 12 and 24 hours use `meter.trend_span_long_s`. The shorter field stays compatible with older firmware.
 
 ### Density duration
 

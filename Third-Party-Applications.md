@@ -12,7 +12,7 @@ These applications can connect to a scopemeter running OpenOSC or work with its 
 | **ngscopeclient** | Oscilloscope acquisition, waveform analysis and protocol decoding | USBTMC on Linux using OpenOSC's Rigol-compatible oscilloscope profile. | [Project](https://github.com/ngscopeclient/scopehal-apps) · [OpenOSC USB setup](https://github.com/bve/OpenOSC/wiki/USB-and-Remote-Mode#connecting) |
 | **OpenOSC skill for Claude Code** by randomodbuild | Lets Claude log multimeter readings, capture waveforms, read FFT spectra, decode protocols and control the generator | SCPI over Wi-Fi through the ESP32 Wireless Module or via USB. Experimental. The author has tested only a ZT706S over Wi-Fi. | [Project and setup](https://github.com/randomodbuild/openosc-claude-skill) · [Discussion #605](https://github.com/bve/OpenOSC/discussions/605) |
 
-See [[USB and Remote Mode]] for the instrument's USB settings. The **ESP32-C3 Wireless Module** also provides a built-in version of OpenOSC Panel for Wi-Fi and a downloadable version for Bluetooth LE. [Wireless Panel setup](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module#built-in-openosc-panel)
+See [[USB and Remote Mode]] for the instrument's USB settings. The **ESP32-C3 or ESP32-S3 Wireless Module** also provides a built-in version of OpenOSC Panel for Wi-Fi and a downloadable version for Bluetooth LE. [Wireless Panel setup](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module#built-in-openosc-panel)
 
 ## Waveform files
 

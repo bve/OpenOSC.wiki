@@ -12,8 +12,8 @@ Bug reports, hardware test results, documentation fixes and code are all welcome
 
 ## Pull requests
 
-1. For anything larger than a small fix, open an issue first so the approach can be agreed.
-2. One focused change per pull request.
+1. Find or open an issue in `bve/OpenOSC` for every new pull request to `main`. In the PR description, write `Fixes #123` to close the issue on merge or `Refs #123` to keep it open. Use your issue number. The [required issue check](https://github.com/bve/OpenOSC/blob/main/CONTRIBUTING.md#required-issue-reference) ignores examples in code blocks or comments.
+2. Keep each pull request focused on one change and complete the contribution agreement in the template.
 3. `pio run` must build **all four** environments **without new warnings** ([[Building]]).
 4. Test on hardware when behavior changes, and say which model you used. If you could not test, say so.
 5. Never add code that writes to the protected boot block `0x08000000`–`0x0801FFFF` ([[Memory and Flash Layout]]).
@@ -30,8 +30,8 @@ Bug reports, hardware test results, documentation fixes and code are all welcome
 
 ## How changes reach a release
 
-Releases are pre-releases named `vX.Y.Z` with exactly four files per release: the Recovery `.ZTK` and the firmware `.OSC` for each model. See [[Releases and Versioning]].
+See [[Releases and Versioning]] for application, language, Recovery and Wireless Module packages. [Translation guide](https://github.com/bve/OpenOSC/blob/main/docs/TRANSLATING.md)
 
 ## License
 
-OpenOSC is GPL-3.0. By contributing you agree that your contribution is distributed under the same license.
+The public OpenOSC project is distributed under GPL-3.0. Review the [MIT agreement for new contributions](https://github.com/bve/OpenOSC/blob/main/CONTRIBUTING.md#contribution-licensing) before opening a pull request.

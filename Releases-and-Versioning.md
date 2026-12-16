@@ -1,41 +1,44 @@
 ## Current versions
 
-The latest stable release is 0.22.21. Earlier stable releases and test builds are available on the Releases page. [OpenOSC v0.22.21](https://github.com/bve/OpenOSC/releases/tag/v0.22.21)
+[Latest stable release](https://github.com/bve/OpenOSC/releases/latest) · [All releases and pre-releases](https://github.com/bve/OpenOSC/releases) · [[Updating]]
+
+| Feature | [Stable v0.23.18](https://github.com/bve/OpenOSC/releases/tag/v0.23.18) | [Pre-release v0.23.31](https://github.com/bve/OpenOSC/releases/tag/v0.23.31) |
+| --- | --- | --- |
+| Interface | Earlier menus | Reorganized menus with a key guide and contextual shortcuts |
+| Language choices | English and six bilingual variants per model | English and twelve bilingual variants per model |
+| Wireless Module | ESP32-C3 ZIP | Separate ESP32-C3 and ESP32-S3 ZIPs |
+| Scope | FFT, persistence and color density | Also FFT waterfall, Phosphor and Phosphor soft |
+| Decoders | Includes CAN FD, Modbus RTU, IR and MDIO | Also MAVLink, SBUS, CRSF, DShot, DCF77, SDI-12, SWD and SMBus |
+| Multimeter | CSV logs and session trends | Also current-loop scaling, a CSV viewer and on-device log management |
+
+The wiki follows v0.23.31. For details of the changes since stable, see the [full comparison](https://github.com/bve/OpenOSC/compare/v0.23.18...v0.23.31). You can skip intermediate versions. Check the target release notes for Recovery requirements and hardware test coverage.
 
 ## Version numbers
 
-`MAJOR.MINOR.PATCH`, stored in `VERSION`.
-
-- **MINOR** for new features (for example protocol decoders in 0.10.0).
-- **PATCH** for fixes and small improvements.
-- The project is pre-1.0: settings stay compatible, but behavior may still change between minor versions.
+The [VERSION file](https://github.com/bve/OpenOSC/blob/main/VERSION) contains `MAJOR.MINOR.PATCH`. Git tags add a leading `v`. Look for the **Pre-release** label on GitHub to distinguish test builds. A patch version can include new functions.
 
 ## What a release contains
 
-GitHub releases are tagged `vX.Y.Z`. Releases that include the Wireless Module use versioned STM32 Recovery and firmware file names and ship three ESP32-C3 images.
+For v0.23.31, pick the file for your instrument or module from the seven downloads below. GitHub also offers source archives.
 
-| File | For |
+| File | Purpose |
 | --- | --- |
-| `OpenOSC-Recovery-ZT703S-vX.Y.Z.ZTK` | Recovery, ZT703S |
-| `OpenOSC-Firmware-ZT703S-vX.Y.Z.OSC` | Firmware, ZT703S |
-| `OpenOSC-Recovery-ZT706S-vX.Y.Z.ZTK` | Recovery, ZT706S |
-| `OpenOSC-Firmware-ZT706S-vX.Y.Z.OSC` | Firmware, ZT706S |
-| `esp32c3-addon-vX.Y.Z.bin` | ESP32-C3 full USB installer |
-| `esp32c3-addon-app-vX.Y.Z.bin` | ESP32-C3 application update over Wi-Fi |
-| `esp32c3-addon-recovery-vX.Y.Z.bin` | ESP32-C3 Recovery update over Wi-Fi |
+| `OpenOSC-Recovery-ZT703S-vX.Y.Z.ZTK` | ZT703S Recovery |
+| `OpenOSC-Firmware-ZT703S-vX.Y.Z.OSC` | ZT703S application in English |
+| `OpenOSC-Recovery-ZT706S-vX.Y.Z.ZTK` | ZT706S Recovery |
+| `OpenOSC-Firmware-ZT706S-vX.Y.Z.OSC` | ZT706S application in English |
+| `OpenOSC-Localized-Firmware-vX.Y.Z.zip` | Both models. Extract one [bilingual application](https://github.com/bve/OpenOSC/wiki/Updating#choose-a-language). |
+| `OpenOSC-ESP32-C3-vX.Y.Z.zip` | ESP32-C3 SuperMini Wireless Module |
+| `OpenOSC-ESP32-S3-vX.Y.Z.zip` | ESP32-S3 SuperMini Wireless Module |
 
-Earlier releases use the four STM32 names without a version suffix. See the [Wireless Module guide](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module) for the ESP32-C3 installation steps.
-
-The release notes list what is new, whether Recovery changed (and whether updating it is required), known issues and the SHA-256 of every file.
+Each module ZIP contains a USB installer and two separate images for updating its application and Recovery over Wi-Fi. [Wireless Module instructions](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module#update-the-module-over-wi-fi)
 
 ## Compatibility
 
-- New firmware reads settings files from earlier versions and uses defaults for missing options. Before downgrading to a version earlier than 0.22.0, save the USB controller setting as **Enabled** or **Disabled**. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
-- Recovery and firmware are versioned together, but a firmware release usually works with the previous Recovery; the release notes say when it does not.
+A normal application update preserves your files. A localized package may require a newer Recovery. See [[Installation]] for the factory updater and [[Updating]] for fonts, downgrade considerations and USB SCPI updates.
 
 ## Making a release (maintainers)
 
-1. Update `VERSION` and commit `Release X.Y.Z`.
-2. Run `python3 scripts/build_firmware.py --panel` to build both instruments and the add-on with OpenOSC Panel. Put a compatible Panel checkout in `private/openosc-panel` and use Node.js 22.18 or later. [Panel build instructions](https://github.com/bve/OpenOSC/blob/v0.22.10/src/esp32c3/README.md#built-in-openosc-panel)
-3. Check the seven files in `build/releases/vX.Y.Z/assets/` against the generated `SHA256SUMS`.
-4. Push, then publish `vX.Y.Z` with the seven images and the notes. Include the SHA-256 checksums in the notes and mark test builds as pre-releases.
+1. Set `VERSION`, commit the release sources and run the checks in [[Building]].
+2. Run `python3 scripts/build_firmware.py --panel`. Verify the files against `SHA256SUMS`. Check that both modules include the Panel bundle in the USB and application images.
+3. Tag the tested commit, attach the versioned assets and record the actual test coverage and SHA-256 values. Mark experimental builds as pre-releases.

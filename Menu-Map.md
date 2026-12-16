@@ -1,350 +1,399 @@
-Every menu and panel of OpenOSC on one page. Each branch shows how you get there; values in `[ ]` are the choices of a row. How to move through panels is described in [[Controls]].
+Every menu and panel of OpenOSC 0.23.31 on one page. Each branch shows how to get there, and values in `[ ]` are the choices of a row. Moving through menus is described in [[Controls]]. A shorter task list is in [Menu shortcuts](https://github.com/bve/OpenOSC/blob/main/docs/MENU_SHORTCUTS.md).
 
 - `→` marks a sub-page.
 - `(703)` and `(706)` mark rows that exist on one model only.
 - Rows marked *action* run when you press **MENU**.
-- Version labels show the release that first added an option. The 0.22.21 stable release includes every option on this page.
+- **Keys & tips → Key guide** in Settings shows what each key does in the instrument you came from, including holds and your own shortcuts.
 
-## Settings (hold MENU for 1 s)
+Since 0.23.27 the instrument menus are grouped by task. If you know an older path, the [Moved settings](#moved-settings) table shows where it went.
+
+<a name="settings-hold-menu-for-1-s"></a>
+
+## Settings (hold MENU)
+
+**F1** and **F2** step through the pages of rows. On the top level, **F3** opens the language list. **F4** returns to the row you came from.
 
 ```
 Settings
-├── Display
+├── Display →
 │   ├── Brightness ........................ 10–100 %
-│   ├── Top bar counter ................... [Off | FPS | Sample rate]
-│   ├── Battery ........................... [Icon | Volts | Percent]
-│   ├── Clock indicator ................... [Off | On]  L/M/H profile letter in the scope top bar
-│   ├── Pan direction ..................... [Move view | Move waveform]
-│   ├── Left key in menus ................. [Back | Step]
-│   ├── Swap CH1/CH2 ...................... [Off | On]
-│   ├── Scope shortcuts →
-│   │   ├── AUTO key ...................... [Quick | Classic]
-│   │   ├── F2 hold ....................... [Home view | Reset zoom & pan]
-│   │   └── F4 hold ....................... [Cursor settings | Measurements | Acquisition |
-│   │                                        Record memory | Interleave CH1 (where available)]
-│   ├── Generator layout .................. order of the generator screen's blocks
-│   ├── Tooltips →
-│   │   ├── Usage tips .................... [Off | On]
-│   │   ├── Action unavailable ............ [Off | On]
-│   │   ├── Progress ...................... [Off | On]
-│   │   ├── Completions ................... [Off | On]
-│   │   ├── Advisory warnings ............. [Off | On]
-│   │   └── Critical alerts ............... always on
 │   ├── Menu contrast ..................... [Theme | High contrast]
-│   ├── Appearance →
-│   │   ├── Reload theme JSON ............. action
-│   │   └── Use built-in theme ............ action
-│   ├── Reading digits size ............... [Normal | Large]
-│   └── DMM: remember function ............ [Off | On]  (0.22.11)
-├── Files & USB
-│   ├── Reload settings JSON .............. action
-│   ├── Recovery / USB files .............. action: restart into Recovery
-│   ├── USB controller .................... [Disabled | Enabled | Auto (0.22.0)]  (200/100 only)
-│   ├── USB Remote ........................ action
+│   ├── Status bar →
+│   │   ├── Top bar counter ............... [Off | FPS | Sample rate]
+│   │   ├── Battery ....................... [Icon | Volts | Percent]
+│   │   └── Clock indicator ............... [Off | On]  L/M/H profile letter in the Scope top bar
+│   └── Appearance →
+│       ├── Theme →
+│       │   ├── Reload theme JSON ......... action
+│       │   └── Use built-in theme ........ action
+│       ├── Scope layout .................. opens the Scope layout editor
+│       ├── Scope colors .................. opens the Scope color editor
+│       ├── DMM appearance ................ opens the DMM appearance editor
+│       ├── Reading digits size ........... [Normal | Large]
+│       └── Generator layout .............. order of the generator screen's blocks
+├── Files & USB →
 │   ├── Screenshots ....................... screenshot viewer
-│   ├── Clear screenshots ................. action (asks first)
-│   ├── Waveforms ......................... file list with Delete (0.22.2)
-│   └── Clear waveforms ................... action (asks first, 0.22.2)
-└── Device
-    ├── About ............................. version, model, libraries
-    ├── Storage ........................... storage size, file system, free space
-    ├── Performance →
-    │   ├── Run mode ...................... [200/100 | 280/140 | 360/90]
-    │   ├── Interleave CH1 ................ [Off | On: CH1 alone]  (703, experimental)
-    │   │                                   [Off | On: CH1 alone | Auto: factory rules]  (706)
-    │   ├── Record memory ................. total points of the enabled channels
-    │   └── Restart device ................ action
-    ├── Power →
-    │   ├── Backlight timeout ............. [Off | 30 s | 60 s | 120 s]
-    │   ├── Idle backlight ................ [Off | 5 | 10 | 15 | 20 | 25 %]
-    │   ├── Auto power off ................ [Off | 15 | 30 | 60 min]
-    │   ├── Wake on measurement ........... [Off | DMM | Scope | Both]  (0.22.0)
-    │   ├── Power-off hold ................ [1 s | 1.5 s | 2 s]
-    │   ├── Generator at startup .......... [Off | Restore last]
-    │   ├── Battery gain .................. −10.0 to +10.0 %, in 0.1 % steps
-    │   └── Battery offset ................ −250 to +250 mV, in 5 mV steps
-    ├── Restore settings .................. action (asks first)
-    └── Scope calibration →
-        ├── Hardware zero (PWM) ........... action
-        ├── Software zero ................. action
-        ├── Gain →
-        │   ├── Channel ................... [CH1 | CH2]
-        │   ├── V/div ..................... 20 mV … 10 V
-        │   ├── Reference at tip .......... number, 1 mV resolution
-        │   ├── Reference step ............ [1 mV | 10 mV | 100 mV | 1 V | 10 V]
-        │   ├── Probe ..................... shown: the channel's probe
-        │   ├── Expected span ............. shown
-        │   ├── Gain in force ............. shown
-        │   ├── Start measurement ......... action
-        │   ├── Factory gain .............. shown: CH1 / CH2
-        │   ├── Match to other channel .... wizard: both channels on one square wave
-        │   └── Use factory gain .......... action
-        ├── Interleave offset (703) ....... action: measure with CH1 grounded
-        ├── Interleave gain & timing (703)  wizard: sine tones on CH1, Save profile
-        ├── Interleave offset → (706)
-        │   ├── Offset .................... ±16 codes, 0.1 steps
-        │   ├── In force / Saved .......... shown
-        │   ├── Save ...................... action
-        │   ├── Cancel .................... action
-        │   └── Reset to factory .......... action
-        ├── Reload calibration JSON ....... action
-        └── Use factory zero .............. action
+│   ├── Waveforms ......................... saved captures, F3 deletes the selected file
+│   ├── Recovery / USB files .............. action, restarts into Recovery
+│   ├── USB →
+│   │   ├── USB controller ................ [Disabled | Enabled | Auto]  data only in the 200 MHz profile
+│   │   └── USB Remote .................... action
+│   ├── Storage ........................... storage size, file system, free space
+│   ├── Reload settings JSON .............. action
+│   └── Clear files →
+│       ├── Clear screenshots ............. action (asks first)
+│       ├── Clear waveforms ............... action (asks first)
+│       ├── DMM CSV logs .................. action (asks first)
+│       └── Saved sessions ................ action (asks first)
+├── Device →
+│   ├── Performance →
+│   │   ├── Run mode ...................... [CPU 200 MHz ADC 100 | CPU 280 MHz ADC 140 | CPU 360 MHz ADC 90]
+│   │   ├── Interleave CH1 ................ [Off | On: CH1 alone | Auto: CH1, 10/25 ns]  (703)
+│   │   │                                   [Off | On: CH1 alone | Auto: factory rules]  (706)
+│   │   ├── Record memory ................. [64K | 128K | 256K | 512K total points]
+│   │   └── Restart device ................ action
+│   ├── Power →
+│   │   ├── Backlight timeout ............. [Off | 30 s | 60 s | 120 s]
+│   │   ├── Idle backlight ................ [Off | 5 % | 10 % | 15 % | 20 % | 25 %]
+│   │   ├── Auto power off ................ [Off | 15 min | 30 min | 60 min]
+│   │   ├── Wake on measurement ........... [Off | DMM | Scope | Both]
+│   │   ├── Power-off hold ................ [1 s | 1.5 s | 2 s]
+│   │   ├── Generator →
+│   │   │   ├── Generator at startup ...... [Off | Restore last]
+│   │   │   └── 1 kHz reference ........... [Off | On]  automatic probe compensation square
+│   │   └── Battery correction →
+│   │       ├── Battery gain .............. −10.0 to +10.0 %, 0.1 % steps
+│   │       └── Battery offset ............ −250 to +250 mV, 5 mV steps
+│   ├── About ............................. version, model, libraries
+│   ├── Storage ........................... storage size, file system, free space
+│   ├── Memory ............................ RAM, application flash, GUI heap now and at peak
+│   ├── Scope calibration →
+│   │   ├── Hardware zero (PWM) ........... action
+│   │   ├── Software zero ................. action
+│   │   ├── Gain →
+│   │   │   ├── Channel ................... [CH1 | CH2]
+│   │   │   ├── V/div ..................... 20 mV … 10 V
+│   │   │   ├── Probe ..................... shown, the channel's probe
+│   │   │   ├── Reference at tip .......... number, 1 mV resolution
+│   │   │   ├── Reference step ............ [1 mV | 10 mV | 100 mV | 1 V | 10 V]
+│   │   │   ├── Expected span ............. shown
+│   │   │   ├── Gain in force ............. shown
+│   │   │   ├── Factory gain .............. shown, CH1 and CH2
+│   │   │   ├── Start measurement ......... action
+│   │   │   ├── Match to other channel .... wizard, both channels on one square wave
+│   │   │   └── Use factory gain .......... action
+│   │   ├── Interleave offset ............. action, measure with CH1 grounded  (703)
+│   │   ├── Interleave gain & timing ...... wizard, sine tones on CH1  (703)
+│   │   ├── Interleave offset →  (706)
+│   │   │   ├── Offset .................... ±16 codes, 0.1 steps
+│   │   │   ├── In force, Saved ........... shown
+│   │   │   ├── Start measurement ......... action, CH1 grounded
+│   │   │   ├── Save ...................... action
+│   │   │   ├── Cancel .................... action
+│   │   │   └── Reset to factory .......... action
+│   │   ├── Reload calibration JSON ....... action
+│   │   └── Use factory zero .............. action
+│   └── Restore settings .................. action (asks first)
+├── Wireless Module ....................... the module's own menu
+├── Language .............................. English and the second language of the installed package
+└── Keys & tips →
+    ├── Scope shortcuts →
+    │   ├── AUTO key ...................... [Quick: tap setup | Classic: hold setup]
+    │   ├── AUTO vertical offset .......... [Auto | Keep 0 V]
+    │   ├── F2 hold ....................... [Home view | Reset zoom & pan]
+    │   ├── F4 hold ....................... [Cursor settings | Measurements | Acquisition | Record memory | Interleave CH1]
+    │   ├── Keep zoom ..................... [Off | On]
+    │   ├── Pan direction ................. [Move view | Move waveform]
+    │   ├── Invert scale keys ............. [Off | On]
+    │   ├── Swap CH1/CH2 .................. [Off | On]
+    │   ├── F1 hold ....................... shown, Probe / MATH
+    │   └── F3 hold ....................... shown, Pretrigger + Level 50%
+    ├── DMM function keys ................. opens Measurement → Function keys
+    ├── Left key in menus ................. [Back | Step]
+    ├── Adjustment pop-ups ................ [Off | DMM | Scope | Both]
+    ├── Tooltips →
+    │   ├── Usage tips .................... [Off | On]
+    │   ├── Action unavailable ............ [Off | On]
+    │   ├── Progress ...................... [Off | On]
+    │   ├── Completions ................... [Off | On]
+    │   ├── Advisory warnings ............. [Off | On]
+    │   └── Critical alerts ............... always on
+    └── Key guide ......................... each key tapped and held, for the instrument you came from
 ```
 
-The main Settings menu also offers **Language** and **Wireless Module**. See [[Settings Menu]], [[Performance Profiles]], [[Calibration]] and [[USB and Remote Mode]].
+**Storage** appears in both Files & USB and Device. **Back** returns to the page you opened it from. See [[Settings Menu]], [[Performance Profiles]], [[Calibration]], [[USB and Remote Mode]] and the [Wireless Module guide](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module).
 
 ## Oscilloscope
 
-### Channel panel (F1 or F2, then MENU)
+In the Channel, Trigger and Analyze menus the bottom keys offer shortcuts while you browse the rows.
 
-Hold F1 to open the **Probe** picker directly.
+| Open menu | F1 | F2 | F3 | F4 |
+| --- | --- | --- | --- | --- |
+| Channel | Measurements | Probe ratio | Settings | Back |
+| Trigger | Measurements | Set trigger level to 50% | Settings | Back |
+| Analyze | Measurements | Cursor settings | Settings | Back |
+| Analyze → Display | | Cursor settings | | Back |
+
+**F3** opens Settings from the top level of Channel, Trigger or Analyze. On a sub-page such as **Trace** or **Timing** it has no shortcut.
+
+<a name="channel-panel-f1-or-f2-then-menu"></a>
+
+### Channel (F1 or F2, then MENU)
+
+Hold **F1** to open the **Probe** list directly. When MATH is shown, F1 or F2 can also select the MATH trace. MENU or a held F1 then opens **Analyze → Display → MATH**.
 
 ```
-Channel panel
+CHANNEL
 ├── Channel ............................... [CH1 | CH2]
-├── Enabled ............................... [Off | On]
+├── Enabled ............................... [Off | On]  shows the record points each channel gets
 ├── Coupling .............................. [DC | AC]
-├── Probe ................................. [1:1 | 10:1 | 50:1 | 100:1 | 500:1 | 1000:1 | 10000:1]
-├── Scale / div ........................... 20 mV … 10 V
-├── Analog zero ........................... position, 0–160
+├── Probe ................................. [1:1 | 10:1 | 20:1 | 50:1 | 100:1 | 200:1 | 500:1 | 1000:1 | 10000:1]
+├── Scale / div ........................... 20 mV … 10 V, multiplied by the probe ratio
+├── Analog zero ........................... 0–160, hardware zero for the next captures
 ├── Invert ................................ [Off | On]
-├── Trace brightness ...................... [10–100%]
-├── Density ............................... [Off | Colors | Mono]
-├── Density duration ...................... [Auto | 0.1 s | 0.2 s | 0.3 s | 1 s | 3 s]  (Colors, 0.22.20)
-│                                            Auto follows Persistence, or 1 s with Persistence off
-└── Density color ......................... [Channel | color swatches]  (Mono)
+├── Trace →
+│   ├── CHn visible ....................... [Off | On]
+│   ├── Trace brightness .................. 10–100 %
+│   ├── Density ........................... [Off | Colors | Mono | Phosphor | Phosphor auto | Phosphor soft]
+│   ├── Density duration .................. [Auto | 0.1 s | 0.2 s | 0.3 s | 1 s | 3 s]  (Colors)
+│   └── Density color ..................... [Channel | color swatches]  (Mono and the Phosphor modes)
+└── Digital adjustments →
+    ├── CHn digital gain .................. 1 %, 25 %, 50 %, 75 %, then 100 % … 6400 %
+    └── CHn digital offset ................ moves only the drawn trace
 ```
 
-### Trigger panel (F3, then MENU)
+<a name="trigger-panel-f3-then-menu"></a>
 
-The first F3 press selects Trigger. Further presses cycle Auto, Normal and Single. On the Trigger card, ↑/↓ adjust the level and ←/→ adjust pretrigger. Holding F3 sets pretrigger to 50% and sets the level to the signal midpoint if a completed capture is available.
+### Trigger (F3, then MENU)
+
+The first F3 press selects the Trigger card. Further presses cycle **Auto**, **Normal** and **Single**. On the card ↑/↓ adjust the level and ←/→ adjust pretrigger. Hold F3 to set pretrigger to 50 % and the level to the signal midpoint when a completed capture is available.
 
 ```
-Trigger panel
-├── Type .................................. [Edge | Pulse width | Runt | Rise/fall time | Video]
+TRIGGER
 ├── Source ................................ [CH1 | CH2]
-├── Edge / Polarity / Slope ................ depends on Type
+├── Type .................................. [Edge | Pulse width | Runt | Rise/fall time | Video]
+├── Edge / Polarity / Slope ............... [Rising | Falling], [Positive | Negative] or [Rise | Fall]
 ├── Level or High level ................... number
-├── Low level ............................. number (Runt or Rise/fall time)
-├── Time .................................. [Less than | More than | Between | Outside | Any (Runt)]  (pulse and transition types)
-├── Lower limit / Upper limit ............. number (when required by Time)
-├── Standard, Sync on ..................... Video (0.22.11): [PAL/SECAM | NTSC],
-│                                            [Any field | Field 1 | Field 2 | Any line | Line]
-├── Line .................................. line number (Video with Sync on set to Line)
+├── Low level ............................. number  (Runt and Rise/fall time)
+├── Trigger 50% ........................... action
 ├── Mode .................................. [Auto | Normal | Single]
-├── Pretrigger ............................ number, %
-├── Center trigger ........................ action: mark to the centre, Pretrigger 50 %
 ├── Noise reject .......................... [Off | On]
-└── Set level to 50% ...................... action
+├── Pretrigger ............................ 0–100 %, 2.5 % steps
+├── Center trigger ........................ action, trigger mark to the centre and pretrigger 50 %
+├── Rearm Single .......................... action
+├── Timing →  (Pulse width, Runt, Rise/fall time)
+│   ├── Time .............................. [Less than | More than | Between | Outside | Any (Runt)]
+│   ├── Lower limit ....................... number  (More than, Between, Outside)
+│   └── Upper limit ....................... number  (Less than, Between, Outside)
+└── Video →  (Video)
+    ├── Standard .......................... [PAL/SECAM | NTSC]
+    ├── Sync on ........................... [Any field | Field 1 | Field 2 | Any line | Line]
+    └── Line .............................. line number  (Sync on Line)
 ```
 
-### Zoom & Pan (hold AUTO in Quick mode)
+Trigger types and limits are explained in [Scope trigger types](https://github.com/bve/OpenOSC/blob/main/docs/SCOPE_TRIGGERS.md).
 
-In Y-T or Y-T+FFT with a captured record, ↑/↓ zoom the visible window and ←/→ pan. Zoom-out requires the full requested span to fit in the record. F4 returns to the previous control and keeps the adjusted view, with `ZOOM` or `PAN` shown on the plot. Hold F2 to reset the view.
+### Zoom & pan (hold AUTO in Quick mode)
+
+In Y-T or Y-T+FFT with a captured record, ↑/↓ zoom the visible window and ←/→ pan. F4 returns to the previous card and keeps the adjusted view, with `ZOOM` or `PAN` shown on the plot. Hold F2 to reset the view. The same settings are in **Analyze → Display → Zoom & pan**.
 
 ### Analyze (F4, or MENU from the Cursor card)
 
+With cursors on, F4 selects the next cursor line, and MENU on the Cursor card opens Analyze.
+
 ```
-Analyze
+ANALYZE
 ├── Display →
-│   └── Section ........................... [View | Capture rendering | Cursors | History | FFT |
-│       │                                    Frequency counter]
-│       ├── View
-│       │   ├── View ...................... [Y-T | X-Y | FFT | Y-T+FFT]
-│       │   ├── Channel ................... [CH1 | CH2]
-│       │   ├── Zoom ...................... [1x | 2x | 4x … 256x]; Zoom & Pan can also show factors below 1x
-│       │   ├── Horizontal position ....... −1000 to +1000 thousandths of the record (←/→ 1, ↑/↓ 25)
-│       │   ├── Center trigger ............ action
-│       │   ├── CHn visible ............... [Off | On]
-│       │   ├── CHn invert ................ [Off | On]
-│       │   ├── CHn digital gain .......... [1% | 25% | 50% | 75% | 100% … 6400%]
-│       │   ├── CHn digital offset ........ number
-│       │   ├── Grid ...................... [Full | Major | Axes | None]
-│       │   ├── Grid brightness ........... [0–100%]
-│       │   ├── Square grid ............... [Off | On]  10 × 5 divisions (0.22.10), every view (0.22.17),
-│       │   │                               centred on a horizontal axis line (0.22.21)
-│       │   └── MATH ...................... [Off | CH1+CH2 | CH1-CH2]
-│       ├── Capture rendering
-│       │   ├── Samples ................... [Peak | HD mean | Auto (HD/Peak)]
-│       │   ├── Interpolation ............. [Linear | Sinc | Spline]
-│       │   ├── Trace ..................... [Vectors | Points | Envelope]
-│       │   ├── Average ................... [1 | 4 | 16 | 64]
-│       │   ├── Peak hold ................. [Off | On]
-│       │   └── Glow ...................... [Off | On]
-│       ├── Cursors
-│       │   ├── Channel ................... [CH1 | CH2]
-│       │   ├── Time cursors .............. [Off | On]   (Frequency cursors in FFT)
-│       │   ├── Voltage cursors ........... [Off | On]   (Level cursors in FFT)
-│       │   ├── Cursor A time, Cursor B time
-│       │   └── Cursor a level, Cursor b level
-│       ├── History
-│       │   ├── Persistence ............... [0 | 250 | 500 | 1000 | 5000 | 10000 ms | Infinite]
-│       │   ├── Capture CHn reference ..... action
-│       │   └── Clear history and reference  action
-│       ├── FFT
-│       │   ├── FFT source ................ [Off | CH1 | CH2]  (available channels, from 0.22.17)
-│       │   ├── FFT window ................ [Rectangular | Hann | Hamming | Blackman]
-│       │   ├── FFT scale ................. [Linear | dBFS]
-│       │   └── FFT remove DC ............. [Off | On]
-│       └── Frequency counter
-│           ├── Counter ................... [Off | CH1 | CH2]
-│           ├── Readings averaged ......... [1 | 3 | 10]
-│           ├── Decimals .................. [Auto | 2 | 3 | 4 | 5 | 6]  (0.22.11)
-│           ├── Clock correction .......... ±1000 ppm
-│           ├── No edges counted ........... [No signal | Trace f (~)]  (0.22.0)
-│           └── CH1 below 5 kHz ............ [Gate | Timed edges]  (0.22.0)
-├── Measurements →
-│   ├── CH1 readout 1–4, CH2 readout 1–4 .. [Frequency | Peak to peak | RMS | Period | Mean |
-│                                            Minimum | Maximum | AC RMS | Duty | Pulses (rising edges) |
-│                                            Hardware frequency / FCNT | Amplitude (Top - Bottom) |
-│                                            Top (robust high) | Bottom (robust low) | Off]
-│   ├── Measure over ...................... [Screen (visible window, fast) | Full record (every point)]
-│   └── Short window f/T .................. [Off | From the counter]  (0.22.0)
-├── Cursors ............................... [Off | Time | Level | Time+Level]  (Frequency in FFT)
-├── Layout → .............................. Position 1, 2 …: order of the waveform, the readouts and the soft keys
-├── Colors →
-│   ├── Scheme ............................ built-in schemes or custom
-│   ├── Element ........................... the screen element to change
-│   ├── Source / Red / Green / Blue ....... the element's color
-│   ├── Reset element ..................... action
-│   └── Reset all ......................... action
+│   ├── View .............................. [Y-T | X-Y | FFT | Y-T+FFT | Waterfall]
+│   ├── Trace →
+│   │   ├── Trace style ................... [Vectors | Points | Envelope]
+│   │   ├── Samples ....................... [Peak | HD mean | Auto (HD/Peak)]
+│   │   ├── Interpolation ................. [Linear | Sinc | Spline]
+│   │   ├── Average ....................... [1 | 4 | 16 | 64]
+│   │   ├── Peak hold ..................... [Off | On]
+│   │   └── Glow .......................... [Off | On]
+│   ├── Grid →
+│   │   ├── Grid .......................... [Full | Major | Axes | None]
+│   │   ├── Square grid ................... [Off | On]  10 × 6 square divisions
+│   │   └── Grid brightness ............... 0–100 %
+│   ├── MATH →
+│   │   ├── MATH .......................... [Off | CH1+CH2 | CH1-CH2]
+│   │   └── MATH coupling ................. [DC | Remove DC]
+│   ├── Zoom & pan →
+│   │   ├── Zoom .......................... [1x | 2x | 4x … 256x]  Zoom & pan can also show factors below 1x
+│   │   ├── Horizontal position ........... −1000 to +1000 thousandths of the record (←/→ 1, ↑/↓ 25)
+│   │   ├── Center trigger ................ action
+│   │   └── Reset pan ..................... action
+│   ├── Layout ............................ order of the waveform, the readouts and the soft keys
+│   ├── Colors ............................ color schemes and custom RGB per element
+│   ├── FFT settings →
+│   │   ├── FFT source .................... [Off | CH1 | CH2]  enabled channels only
+│   │   ├── FFT window .................... [Rectangular | Hann | Hamming | Blackman]
+│   │   ├── FFT scale ..................... [Linear | dBFS]
+│   │   ├── FFT remove DC ................. [Off | On]
+│   │   ├── FFT full rate ................. [Off | On]
+│   │   ├── FFT averages .................. [Off | 4 | 16 | 64]
+│   │   └── THD ........................... [Off | On]
+│   ├── Cursor settings →
+│   │   ├── Channel ....................... [CH1 | CH2]
+│   │   ├── Time cursors .................. [Off | On]  (Frequency cursors in FFT)
+│   │   ├── Voltage cursors ............... [Off | On]  (Level cursors in FFT)
+│   │   ├── Cursor A time, Cursor B time .. position in thousandths of the plot
+│   │   └── Cursor a level, Cursor b level
+│   └── History →
+│       ├── Persistence ................... [0 ms | 250 ms | 500 ms | 1000 ms | 5000 ms | 10000 ms | Infinite]
+│       ├── Channel ....................... [CH1 | CH2]
+│       ├── Capture CHn reference ......... action
+│       └── Clear history and reference ... action
 ├── Acquisition →
 │   ├── Time / div ........................ 10 ns … 20 s
-│   ├── Record memory ..................... total points
-│   ├── Captured .......................... exact sample count per channel
-│   ├── Sample rate ....................... shown
-│   ├── Rolling ........................... [Auto | Off]
-│   └── Deep memory ....................... [Longer record | Higher sample rate]
-├── Decoder → ............................. see below
+│   ├── Record memory ..................... [64K | 128K | 256K | 512K total points]
+│   ├── Deep memory ....................... [Longer record | Higher sample rate]
+│   ├── Rolling ........................... [Off | Auto]
+│   ├── Interleave CH1 .................... same choices as Settings → Device → Performance
+│   ├── Captured .......................... shown, sample count per channel
+│   └── Sample rate ....................... shown, rate of the last capture
+├── Measurements →
+│   ├── Channel ........................... [CH1 | CH2]  selects whose readouts the rows edit
+│   ├── CHn readout 1–4 ................... [Frequency | Peak to peak | RMS | Period | Mean | Minimum | Maximum |
+│   │                                        AC RMS | Duty | Pulses (rising edges) | Off | Hardware frequency / FCNT |
+│   │                                        Amplitude (Top - Bottom) | Top (robust high) | Bottom (robust low)]
+│   ├── Measure over ...................... [Screen (visible window, fast) | Full record (every point)]
+│   ├── Short window f/T .................. [Off | From the counter]
+│   └── Frequency counter →
+│       ├── Counter ....................... [Off | CH1 | CH2]
+│       ├── Readings averaged ............. [1 | 3 | 10]
+│       ├── Decimals ...................... [Auto | 2 | 3 | 4 | 5 | 6]
+│       ├── Clock correction .............. ±1000 ppm
+│       ├── No edges counted .............. [No signal | Trace f (~)]
+│       └── CH1 below 5 kHz ............... [Gate | Timed edges]
+├── Cursors ............................... [Off | Time | Level | Time+Level]  (Frequency in FFT)
+├── FFT spectrum .......................... action, shows the FFT  (FFT settings in an FFT view)
 ├── Rearm Single .......................... action
-├── Save waveform CSV.gz .................. action (0.22.0)
-├── Save waveform RAW.gz .................. action (0.22.0)
-├── FFT spectrum .......................... action  (FFT settings in an FFT view)
-├── Center channels ....................... action
-├── Reset pan ............................. action
-├── Trigger 50% ........................... action
+├── Save waveform →
+│   ├── Save CSV.gz ....................... action
+│   ├── Save RAW.gz ....................... action
+│   └── Waveforms ......................... saved captures
+├── Position & reset →
+│   ├── Reset pan ......................... action
+│   ├── Center channels ................... action
+│   ├── Center trigger .................... action
+│   ├── Trigger 50% ....................... action
+│   └── Reset zoom & pan .................. action, follows the F2 hold setting
+├── Decoder → ............................. see below
 └── Bode (FRA) → .......................... see [[Bode Analyzer]]
 ```
 
-With the default shortcut, hold **F4** to open the Cursors section directly. Press **Back** to return to the Cursor card with Time A selected, or Level a if only voltage cursors are on. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
-
-Releases up to 0.21.19 offer **Save waveform CSV** and **Save waveform RAW** in place of the two gzip save actions shown above.
+With the default shortcut, hold **F4** to open **Cursor settings** directly. **Back** returns to the Cursor card with Time A selected, or Level a when only voltage cursors are on. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
 ### Decoder (Analyze → Decoder)
 
-The rows after **Update** depend on the protocol.
-
-```
-Decoder
-├── Protocol .............................. [Off | UART (TTL) | I2C | SPI | LIN | CAN | RS-232 | RS-485 | DMX512]
-├── View .................................. [Wave + annotations | Split | Decoder only]
-├── Update ................................ [Complete | Live (unavailable)]
-├── UART: RX line, Baud, Detect baud, Data bits [5–9], Parity [None | Even | Odd | Mark | Space],
-│         Stop bits [1 | 1.5 | 2], Bit order [LSB first | MSB first], Idle level [High | Low (inverted)]
-├── I2C:  SDA / SCL
-├── SPI:  SCLK / data, SPI mode [0–3, CPOL/CPHA], Word bits, Bit order, Word start [After a pause | Manual start],
-│         Pause or Start point
-├── LIN:  LIN line, Baud, Checksum [Classic | Enhanced], Length of ID, ID 0xNN bytes
-├── CAN:  Source [RXD on CH1 | RXD on CH2 | CANH CH1 - CANL CH2], Bit rate, Sample point,
-│         FD data rate, FD data SP
-├── RS-232: RX line, Baud, Detect baud, Data bits, Parity, Stop bits, Bit order, RS-232 threshold
-├── RS-485: Source [Data+ CH1 - Data- CH2 | Receiver RO on CH1/CH2], RO line (receiver only),
-│           Baud, Detect baud, Data bits, Parity, Stop bits, Bit order, Polarity
-├── DMX512: same source and polarity choices as RS-485, with fixed 250 kbaud 8N2 timing
-├── Threshold of each line ................ (CANH-CANL thr / CH1-CH2 thr in differential modes)
-├── Hysteresis ............................ [Auto | Manual (mV)], then Hysteresis mV
-├── Min pulse ............................. number
-└── Save CSV .............................. action (when a decoder is on)
-```
-
-Details: [[Oscilloscope]], [[Protocol Decoders]].
+**Protocol** chooses the decoder. Its own settings follow, then the thresholds, the view and the export. The protocols, their rows and the table controls are described in [[Protocol Decoders]].
 
 ## Multimeter (MENU)
 
+From the measurement screen, **MENU** then **F1** opens **Logging**, and **MENU** then **F2** changes the reading size.
+
 ```
-Measurement panel
+MEASUREMENT
 ├── Range ................................. [Auto | Manual]  (None or Unknown where the function has no range)
-├── Display ............................... [Primary | Statistics | Trend | Analog]
-│                                            Statistics view appears when the Statistics setting is Off
-├── Base colors ........................... color palette
-├── Base digits ........................... digit typeface
-├── Appearance →
-│   ├── Preset ............................ [Custom | Hybrid]
-│   ├── Base colors
-│   ├── Element ........................... the screen element to change
-│   ├── Color / Red / Green / Blue
-│   ├── Font, Style
-│   ├── Reset element ..................... action
-│   └── Reset all ......................... action
-├── Layout → .............................. order of the screen's blocks
-├── Statistics ............................ [Off | On]
-├── Bar graph ............................. [Off | On]
+├── Hold → ................................ Manual, Delayed, Stable or Auto capture of a reading
 ├── Relative .............................. [Off | On]
-├── Hold →
-│   ├── Mode .............................. [Manual | Delayed | Stable | Auto]
-│   ├── Delay ............................. Delayed: the countdown
-│   ├── Stable time, Stable band .......... Stable and Auto: what counts as stable
-│   ├── Rearm threshold ................... Auto: change needed before the next hold
-│   └── Min readings ...................... Stable and Auto
-├── Reset statistics ...................... action
-├── CSV logging ........................... [Off | On]
-├── Session log →
-│   ├── Start session / Stop session ....... action
-│   ├── Mode .............................. [Interval | Event]
-│   ├── Interval .......................... 1 s … 10 min (Interval mode)
-│   ├── Duration .......................... 1 min … 7 days
-│   ├── Event band ......................... 0.1 … 50 % (Event mode)
-│   ├── Estimate .......................... projected file size
-│   └── Saved sessions → ................... browse and view recorded sessions
-├── Thermocouple type ..................... [B | E | J | K | N | R | S | T]
-├── Junction source ....................... [Manual | MCU at startup | MCU live]
-├── Manual junction ....................... −50.0 … 100.0 °C, 25.0 by default
-├── Temp units ............................ [°C | °F]
-└── Serial 115200 ......................... [Off | On]  (GEN on while the generator uses the jack)
+├── Display ............................... [Primary | Statistics | Trend | Analog]
+├── Logging →
+│   ├── Session log → ..................... start or stop a session, interval or event mode, duration
+│   ├── CSV logging ....................... [Off | On]
+│   ├── Saved sessions .................... browse session graphs
+│   ├── DMM CSV logs ...................... read samples, page through or delete completed logs
+│   └── Serial 115200 ..................... [Off | On]  (703)
+├── Statistics →
+│   ├── Show statistics ................... [Off | On]
+│   └── Reset statistics .................. action
+├── Alerts →
+│   ├── Voltage warning → ................. warning thresholds
+│   └── Diode tones ....................... [Off | On]  needs the Wireless Module  (703)
+├── Temperature →
+│   ├── Thermocouple type ................. [B | E | J | K | N | R | S | T]
+│   ├── Junction source ................... [Manual | MCU at startup | MCU live]
+│   ├── Manual junction ................... −50.0 … 100.0 °C
+│   └── Temp units ........................ [°C | °F]
+├── 4-20 mA loop → ........................ current-loop scaling, presets and NE43 limits
+├── Appearance →
+│   ├── Base colors, Base digits
+│   ├── Customize → ....................... element colors, fonts and presets
+│   ├── Reading digits size ............... [Normal | Large]
+│   ├── Layout → .......................... order of the screen's blocks
+│   ├── Bar graph ......................... [Off | On]
+│   └── Bar scale unit
+└── Function keys →
+    ├── Remember function ................. [Off | On]
+    └── F2 priority ....................... [Default | Resistance | Continuity | Diode | Capacitance]
 ```
 
-Details: [[Multimeter]].
+Details are in [[Multimeter]], [DMM session logging](https://github.com/bve/OpenOSC/blob/main/docs/DMM_SESSION_LOGGING.md) and [DMM current loop](https://github.com/bve/OpenOSC/blob/main/docs/DMM_CURRENT_LOOP.md).
 
 ## Signal generator
 
-F1 opens **WAVEFORM**, F3 opens **PARAMETERS** and F2 opens the frequency or sample-rate editor.
+**F1** opens **WAVEFORM**, **F2** or **MENU** opens the frequency or sample-rate editor, **F3** opens **PARAMETERS** and **F4** switches the output.
 
 ```
 WAVEFORM (F1)
-├── Wave .................................. [Sine | Square | Triangle | Half sine | Positive sine | Sawtooth]
-│                                            Arbitrary (0.22.1)
-├── AWG file ............................... load a CSV table (0.22.1)
-├── Duty .................................. square waves
+├── Wave .................................. [Sine | Square | Triangle | Half sine | Positive sine | Sawtooth | Arbitrary]
+├── Duty .................................. square only
 ├── Level (703) / Amplitude (706)
-└── Frequency or Sample rate .............. Sample rate with Arbitrary selected
+├── Frequency ............................. shown, edit with F2  (Sample rate with Arbitrary)
+└── AWG file → ............................ load a CSV table from /openosc/AWG
 
 PARAMETERS (F3)
-├── Duty
 ├── Level (703) / Amplitude (706)
-├── Square out (703) ...................... [Factory: DAC <1kHz | PWM always]
-├── DAC min, DAC max (703)
-├── Preset ................................ ready-made settings, Reference 1kHz (703)
+├── Duty
+├── Preset ................................ [10 Hz | 50 Hz | 100 Hz | 500 Hz | 1 kHz | 2 kHz | 5 kHz | Reference 1kHz (703)]
 ├── Frequency
-└── Layout ................................ order of the screen's blocks
+├── Output settings →  (703)
+│   ├── Square out ........................ [Factory: DAC <1kHz | PWM always]
+│   ├── DAC min ........................... codes, steps of 25
+│   └── DAC max ........................... codes, steps of 25
+└── Layout → .............................. order of the Frequency, Preview and Buttons blocks
 ```
 
-Details: [[Signal Generator]].
+Details are in [[Signal Generator]].
 
 ## Recovery (hold F2 while the device starts)
 
 ```
 OPENOSC RECOVERY
 ├── UPDATE FIRMWARE ....................... choose a file in /openosc/UPDATE/, CONFIRM
-│   ├── DELETE UPDATE FILE? ............... [KEEP | DELETE]  KEEP is selected (0.22.21 Recovery)
+│   ├── DELETE UPDATE FILE? ............... [KEEP | DELETE]  KEEP is selected
 │   └── START APPLICATION? ................ CONFIRM is selected
 ├── VIEW CALIBRATION ...................... built-in calibration data, read only
 ├── BACKUP FACTORY BOOT ................... copy of the boot block to /openosc/BACKUP/
 ├── CHECK / REPAIR FAT .................... report, then repair options
 ├── START APPLICATION ..................... CONFIRM
 ├── POWER OFF
-└── FORMAT EXTERNAL DISK .................. CONFIRM; all files are lost
+└── FORMAT EXTERNAL DISK .................. CONFIRM, all files are lost
 ```
 
-From the 0.22.21 Recovery, a successful installation asks whether to delete the update file. **MENU** keeps it because **KEEP** is selected. **F3** deletes the file, and **F2** or **F4** keeps it. The start prompt follows with **CONFIRM** selected. If the file cannot be deleted, the start prompt shows **CANNOT DELETE UPDATE FILE**. An update with `scripts/scpi_flash.py` keeps the file and starts the firmware without a prompt.
+A successful installation asks whether to delete the update file. **MENU** keeps it because **KEEP** is selected. **F3** deletes the file, and **F2** or **F4** keeps it. The start prompt follows with **CONFIRM** selected. If the file cannot be deleted, the start prompt shows **CANNOT DELETE UPDATE FILE**. An update with `scripts/scpi_flash.py` keeps the file and starts the firmware without a prompt. Since 0.23.27 **FORMAT EXTERNAL DISK** stands apart from the other actions and is shown in red.
 
-Details and screenshots: [[Recovery]].
+Details and screenshots are in [[Recovery]].
+
+## Moved settings
+
+| Before 0.23.27 | Now |
+| --- | --- |
+| Settings → Display → Top bar counter, Battery, Clock indicator | Settings → Display → Status bar |
+| Settings → Display → Scope shortcuts, Pan direction, Swap CH1/CH2 | Settings → Keys & tips → Scope shortcuts |
+| Settings → Display → Left key in menus, Tooltips, Adjustment pop-ups | Settings → Keys & tips |
+| Settings → Display → Generator layout, Reading digits size | Settings → Display → Appearance |
+| Settings → Display → DMM: remember function | Measurement → Function keys → Remember function |
+| Settings → Files & USB → USB controller, USB Remote | Settings → Files & USB → USB |
+| Settings → Files & USB → Clear screenshots, Clear waveforms | Settings → Files & USB → Clear files |
+| Settings → Device → Power → Generator at startup | Settings → Device → Power → Generator |
+| Settings → Device → Power → Battery gain, Battery offset | Settings → Device → Power → Battery correction |
+| Channel → Trace brightness, Density | Channel → Trace |
+| Analyze → Display → Section → View, Capture rendering … | Analyze → Display → View, Trace, Grid, MATH, Zoom & pan, FFT settings, Cursor settings, History |
+| Analyze → Display → Frequency counter | Analyze → Measurements → Frequency counter |
+| Analyze → Layout, Analyze → Colors | Analyze → Display → Layout and Colors, also Settings → Display → Appearance |
+| Analyze → Save waveform CSV.gz, RAW.gz | Analyze → Save waveform |
+| Analyze → Center channels, Reset pan, Trigger 50% | Analyze → Position & reset |
+| Generator → Parameters → Square out, DAC min, DAC max | Generator → Parameters → Output settings (703) |

@@ -13,7 +13,7 @@
 
 ## CH1 interleave
 
-**Settings → Device → Performance → Interleave CH1** samples CH1 with both ADCs in turn and doubles its sample rate.
+Use **Analyze → Acquisition → Interleave CH1** or **Settings → Device → Performance → Interleave CH1** to sample CH1 with both ADCs in turn and double its sample rate.
 
 | Model | Choices | Default |
 | --- | --- | --- |

@@ -12,6 +12,9 @@ OpenOSC currently targets the ZT703S and ZT706S, and I can port it to other devi
 
 I also own a FNIRSI 2C53T and an ALIENTEK DM40, and I'm considering hardware and software modifications for both devices for my own use. If there is interest from the community, I may start separate projects for these devices. If you'd like to help test, please get in touch in [Discussions](https://github.com/bve/OpenOSC/discussions).
 
+**Can I change the startup image?**
+Yes. [Create a BOOT.RGB file](https://github.com/bve/OpenOSC/wiki/Files-on-the-Device#custom-startup-image) and place it in `/openosc/` on the Recovery drive. The built-in splash can appear briefly while the drive starts.
+
 **Why are there so many releases?**
 Software development has changed a lot with AI tools: a fix or a new feature that used to take weeks can now be written and checked in hours. Automated tests catch a lot, but real devices, real signals and real users still find problems that no test finds. So OpenOSC is released as soon as a change has passed its checks. Each fix reaches your device quickly, and when something breaks, the cause is easy to find among the few changes since the previous version.
 
@@ -37,13 +40,16 @@ The **Battery gain** and **Battery offset** settings correct the displayed volta
 Yes, they are JSON files in `/openosc/SETTINGS` and `/openosc/UI` ([[Files on the Device]]).
 
 **Is there live protocol decoding?**
-The decoder works on each captured record as a whole ([[Protocol Decoders]]).
+In RUN the decoder processes successive captures. The RS-485 Table also keeps recent complete messages. There can be gaps between captures. See [[Protocol Decoders]].
 
 **Is the generator output calibrated?**
 No. On ZT703S the level is set in DAC codes and profiles; on ZT706S the amplitude is nominal ([[Signal Generator]]).
 
 **Is there a language other than English?**
-Not at the moment.
+Yes. Each localized release image includes English and one additional language. On v0.23.31, hold **MENU**, then press **F3** for the language picker. If you only see English, check which image you installed. [Choose a language](https://github.com/bve/OpenOSC/wiki/Updating#choose-a-language)
+
+**Does this project include games?**
+The optional dual-boot builds are a separate project, [OpenOSC-RetroGo](https://github.com/bve/OpenOSC-RetroGo).
 
 **Where do I ask questions?**
 In [Discussions](https://github.com/bve/OpenOSC/discussions).

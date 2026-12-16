@@ -24,7 +24,21 @@ Each build folder also has `firmware.bin` and `firmware.elf`. The firmware `.bin
 
 The version comes from the `VERSION` file in the repository root.
 
-For a release that includes the Wireless Module, run `python3 scripts/build_firmware.py` to build the four STM32 targets and the ESP32-C3 add-on together. The command collects the versioned files under `build/releases/vX.Y.Z/assets/` and writes `SHA256SUMS` next to that directory. Use `--esp32-only` to build just the add-on for development. [Wireless Module installation](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module)
+### Languages and release packages
+
+A default `pio run` includes all current instrument languages except Persian. Release images use English alone or English and one additional language. To build one of those images, set `OPENOSC_RELEASE_LANGUAGE` for the command, for example `OPENOSC_RELEASE_LANGUAGE=ru pio run -e firmware` on Linux or macOS. See [Images and languages](https://github.com/bve/OpenOSC/blob/main/docs/TRANSLATING.md#images-and-languages) for language codes, fonts and the Persian build.
+
+From the repository root, run the following commands to build the installable files with the built-in OpenOSC Panel and verify the checksums.
+
+```sh
+python3 scripts/build_firmware.py --panel
+cd "build/releases/v$(cat VERSION)/assets"
+sha256sum --check ../SHA256SUMS
+```
+
+The script fetches the Panel bundle. Use `--panel-tag` with a release tag to select a specific Panel version. The [GitHub Actions workflow](https://github.com/bve/OpenOSC/actions/workflows/build.yml) builds packages without `--panel`. Its **OpenOSC-firmware** artifact includes a checksum manifest.
+
+For the Wireless Module alone, use `python3 scripts/build_firmware.py --esp32-only --panel`. Both chips share [src/esp32](https://github.com/bve/OpenOSC/tree/main/src/esp32). See [build and install](https://github.com/bve/OpenOSC/blob/main/src/esp32/README.md#build-and-install) for the module outputs.
 
 ## Board definitions
 
@@ -48,6 +62,14 @@ This updates `boards/<model>.json` and `include/openosc/board/generated/<model>.
 
 Copy the `.OSC` to `/openosc/UPDATE/` in [[Recovery]] and install it, as described in [[Updating]]. Recovery itself is installed like in [[Installation]].
 
-## Reproducible builds
+<a name="reproducible-builds"></a>
 
-The same commit and toolchain produce byte-identical files. Release notes list SHA-256 checksums, so you can compare your build with a release.
+## Verification
+
+Run `pio test -e native`, `pio test -e native_zt706s` and `pio test -e native_ui` to exercise the host tests. Use `python3 scripts/test_ui_screens.py` to check the main screens in every language. Published hashes apply to the packaged downloads. When comparing a local build, match the commit, toolchain, language selection and Panel bundle.
+
+## Third-party components
+
+The STM32 [vendor directory](https://github.com/bve/OpenOSC/tree/main/vendor) contains STM32CubeH7 components (CMSIS, HAL and USB Device), CMSIS-DSP, FatFs, zlib, LVGL and ArduinoJson. The interface uses IBM Plex Sans, Noto Sans Mono, Noto Sans SC, Noto Sans KR and Vazirmatn. See [font sources and licenses](https://github.com/bve/OpenOSC/blob/main/docs/TRANSLATING.md#fonts).
+
+The optional Wireless Module builds against ESP-IDF and includes [Arm CMSIS-DAP](https://github.com/bve/OpenOSC/tree/main/src/esp32/main/swd/arm). Each dependency retains its own license.

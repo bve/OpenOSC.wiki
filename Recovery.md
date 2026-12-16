@@ -8,7 +8,7 @@ Recovery is OpenOSC's small second-stage bootloader. It installs firmware from t
 
 While Recovery runs, the storage is shown as a **USB drive** on a connected computer.
 
-At a normal start, Recovery shows the OpenOSC logo in one of three styles (Signal, Amber or Daylight) while it checks the firmware. The firmware then shows the full splash of the same style, with the top contributors and donors of the project, for about a second while it starts.
+Recovery and the application start with the standard dark Signal theme. The application can then load a [custom startup image](https://github.com/bve/OpenOSC/wiki/Files-on-the-Device#custom-startup-image).
 
 ## Keys
 
@@ -30,13 +30,13 @@ The bottom lines show the size of the device storage, whether the USB drive is a
 | **POWER OFF** | Switches the device off |
 | **FORMAT EXTERNAL DISK** | Creates a new empty file system. **All files are lost**, including settings and calibration files |
 
-If the computer still has the drive mounted when you start an operation, Recovery asks **DISCONNECT USB DISK?** and detaches the drive itself; the cable can stay connected. Finish copying files on the computer before you confirm. The drive reconnects when you return to the Recovery menu.
+If the computer still has the drive mounted when you start an operation, Recovery asks **DISCONNECT USB DISK?** and detaches the drive itself; the cable can stay connected. Wait for all transfers to finish and safely eject the drive on the computer before confirming. The drive reconnects when you return to the Recovery menu.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/disconnect-usb.png" width="400" alt="DISCONNECT USB DISK? confirmation">
 
 ## Installing firmware step by step
 
-1. Copy the `.OSC` file into `/openosc/UPDATE/` on the USB drive, then select **UPDATE FIRMWARE**. Recovery lists the files it found; ←/→ turn the pages when there are many.
+1. Copy the `.OSC` file into `/openosc/UPDATE/` on the USB drive, safely eject the drive, then select **UPDATE FIRMWARE**. Recovery lists the files it found; ←/→ turn the pages when there are many.
 
    <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/select-firmware.png" width="400" alt="SELECT FIRMWARE file list">
 
@@ -73,6 +73,12 @@ Recovery prepares `/openosc/UPDATE/` when the volume is usable. If the menu show
 **FORMAT EXTERNAL DISK** asks first. Every file on the storage is lost; the firmware and Recovery stay installed.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/format-confirm.png" width="400" alt="FORMAT EXTERNAL DISK? confirmation">
+
+### Storage journal
+
+On a 16 MiB SPI NOR, **FORMAT EXTERNAL DISK** in current Recovery creates a 14 MiB FAT volume. The space outside FAT holds a rotating journal. OpenOSC can recover an interrupted 4 KiB block rewrite before mounting the volume. The factory updater still writes directly to FAT. Always eject the drive safely.
+
+Installing an update preserves the existing volume. If you choose to reformat, update both the application and Recovery first and save your files, including user calibration. Format a protected volume in Recovery. Recovered duplicate directories can appear as `OSCRxxxx.DIR` when the factory bootloader has already recreated them.
 
 ## Safety
 

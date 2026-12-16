@@ -72,7 +72,7 @@ These configurations use Peak sample reduction, Linear interpolation and Noise r
 | Average ×64 | [![Other display options · Average ×64 · After Up](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/average-64-up.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/average-64-up.png) | [![Other display options · Average ×64 · After Down](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/average-64-down.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/average-64-down.png) |
 | Peak Hold | [![Other display options · Peak Hold · After Up](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/peak-hold-up.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/peak-hold-up.png) | [![Other display options · Peak Hold · After Down](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/peak-hold-down.png)](https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/scope/trigger-level-200-100-x1/peak-hold-down.png) |
 
-See [Oscilloscope trigger controls](Oscilloscope#trigger) and [Performance Profiles](Performance-Profiles).
+See [Oscilloscope trigger controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger) and [Performance Profiles](https://github.com/bve/OpenOSC/wiki/Performance-Profiles).
 
 ## 280/140 performance profile
 

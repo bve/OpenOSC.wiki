@@ -20,13 +20,13 @@ Current operating systems need no driver for the serial port; USBTMC uses your V
 
 ## USB controller
 
-Choose **Settings → Files & USB → USB controller**.
+Choose **Settings → Files & USB → USB → USB controller**.
 
 | Choice | Behavior |
 | --- | --- |
 | **Enabled** (default) | USB data is available in the 200/100 profile. |
 | **Disabled** | Turns off the application's USB data controller. The cable still connects power and ground. |
-| **Auto** (0.22.0 pre-release) | Tries to connect at startup and when USB power appears. If no host appears within 5 s after the controller joins the bus, it turns the controller off. |
+| **Auto** | Tries to connect at startup and when USB power appears. If no host appears within 5 s after the controller joins the bus, it turns the controller off. |
 
 When USB power remains present after an unsuccessful Auto attempt, the controller retries after 30 s, then 60 s, then every 2 min. An active host or USB Remote session keeps the link on. After detecting a host, Auto also keeps the link on while USB power remains present, including host suspend. When both host activity and USB power are gone for 5 s, the controller turns off.
 
@@ -42,7 +42,9 @@ From 0.22.8, the Wireless Module also serves Panel over Wi-Fi and offers a downl
 
 ## Wireless Module
 
-The optional ESP32-C3 add-on for ZT703S and ZT706S provides SCPI over Wi-Fi or Bluetooth LE and a browser file manager. [Installation and connection instructions](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module)
+The optional ESP32-C3 or ESP32-S3 add-on for ZT703S and ZT706S provides SCPI over Wi-Fi or Bluetooth LE and a browser file manager. [Installation and connection instructions](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module)
+
+USB data requires **200/100**. With a connected Wireless Module you can also run SCPI over Wi-Fi at **280/140**. Close the USB serial session before switching to wireless. Enable **Wireless Module → Wi-Fi options → Wi-Fi SCPI** and use TCP port `5025` at the displayed address.
 
 ## Desktop app
 
@@ -60,13 +62,13 @@ The instrument identity follows the active screen:
 
 Both profiles use command sets compatible with common PC software for bench oscilloscopes and multimeters. Generator commands work in both. Switching between oscilloscope and multimeter re-connects USB (about 0.3 s): reopen the connection and check `*IDN?`. Switching to the generator screen does not change the profile.
 
-In the 0.22.10 pre-release, `SYST:PAR ON` keeps the current profile and serves the scope, multimeter and generator together. `SYST:MODE` then changes only the screen and keeps the USB session. [Parallel mode](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together)
+`SYST:PAR ON` keeps the current profile and serves the scope, multimeter and generator together. `SYST:MODE` then changes only the screen and keeps the USB session. [Parallel mode](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together)
 
 To align an oscilloscope capture with a separate logic analyzer, record the same timing edge on both devices. [Synchronizing with a logic analyzer](https://github.com/bve/OpenOSC/wiki/Oscilloscope#synchronizing-with-a-logic-analyzer)
 
 ## Remote mode
 
-**Settings → Files & USB → USB Remote** or `SYST:REM ON`.
+**Settings → Files & USB → USB → USB Remote** or `SYST:REM ON`.
 
 - The computer has control; the local keys are locked.
 - The screen stays on and keeps showing live data.

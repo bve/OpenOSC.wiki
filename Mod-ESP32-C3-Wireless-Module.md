@@ -26,11 +26,20 @@ While the instrument is on, turning **Power** off in **Wireless Module** or reac
 - A USB data cable for the SuperMini.
 - An OpenOSC release with the Wireless Module ZIP for your ESP32 chip. Install your instrument model's `.OSC` from the same release using OpenOSC Recovery. [Releases](https://github.com/bve/OpenOSC/releases) · [Updating the instrument](https://github.com/bve/OpenOSC/wiki/Updating)
 
+Choose by the **chip on the module**. The instrument application and Recovery files are chosen separately by **instrument model**.
+
+| Board | Release archive |
+| --- | --- |
+| ESP32-C3 SuperMini | `OpenOSC-ESP32-C3-vX.Y.Z.zip` |
+| ESP32-S3 SuperMini | `OpenOSC-ESP32-S3-vX.Y.Z.zip` |
+
+[Stable v0.23.18](https://github.com/bve/OpenOSC/releases/tag/v0.23.18) includes only the C3 package. The [v0.23.31 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.23.31) includes both packages. For an installed module, follow [Update the module over Wi-Fi](#update-the-module-over-wi-fi).
+
 ## First-time USB installation
 
 These commands are for the ESP32-C3 SuperMini. For the ESP32-S3, follow its [wiring and installation section](#esp32-s3-supermini-on-the-zt703s-and-zt706s).
 
-1. Download `esp32c3-addon-vX.Y.Z.bin` from the release. It contains the ESP bootloader, partition table, application and Recovery. Use this file for the first USB installation.
+1. Extract `esp32c3-addon-vX.Y.Z.bin` from the C3 ZIP. It contains the ESP bootloader, partition table, application and Recovery. Use this file for the first USB installation.
 2. Before wiring the SuperMini to the instrument, connect the module to the computer by USB. Hold **BOOT** (GPIO9), press and release **RESET**, then release **BOOT**. Find the board's serial port, such as `/dev/ttyACM0` on Linux or `COM3` on Windows.
 3. With Python 3.10 or newer, run the commands for your OS from the folder containing the downloaded image. Replace the example serial port and `esp32c3-addon-vX.Y.Z.bin` with your SuperMini's port and the release file name. `write-flash` writes the complete USB image at address `0x0`.
 
@@ -123,21 +132,33 @@ The photos show my bench wiring as examples. I recommend a tidier installation w
 
 <a href="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-buzzer.png"><img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/esp32s3-buzzer.png" width="400" alt="Example buzzer wiring with an ESP32-S3 SuperMini, resistors and optocoupler on the bench"></a>
 
-With buzzer support in both firmwares, connect the Wireless Module and enable **Measurement → Diode tones** in the ZT703S multimeter menu. In diode mode, hold the probes together until the tone starts, then separate them to check that it stops.
+With buzzer support in both firmwares, connect the Wireless Module and enable **Measurement → Alerts → Diode tones** in the ZT703S multimeter menu. In diode mode, hold the probes together until the tone starts, then separate them to check that it stops. See [Diode tones](https://github.com/bve/OpenOSC/wiki/Multimeter#diode-tones) for the voltage bands and the [SCPI buzzer commands](https://github.com/bve/OpenOSC/blob/main/docs/SCPI_DESKTOP.md#wireless-module-commands) for software control.
 
 ## Connect from the instrument
 
-1. Hold **MENU**, open **Wireless Module**, then select **Power** to wake the add-on.
-2. Select **Wi-Fi mode → Access point**. Connect to the `OpenOSC-xxxxxx` network shown by the instrument. Its suffix comes from the board's Wi-Fi MAC address. The default AP password is `12345678`. Open [192.168.4.1](http://192.168.4.1/) if the captive portal does not open.
-3. To join an existing 2.4 GHz Wi-Fi network, use **Find Wi-Fi networks** on the instrument or **Join a network** in the web admin. Select **Station** to reconnect to the saved network. Open the station IP shown on the instrument.
+1. Hold **MENU** to open Settings. Select **Wireless Module → Power**. Check **IPv4 address** after the module connects.
+2. For a direct link, choose **Wi-Fi mode → Access point**. Join the displayed `OpenOSC-xxxxxx` network. Check **Wi-Fi options → AP password** for the current password. The initial password is `12345678`. Open [192.168.4.1](http://192.168.4.1/) if the portal does not open.
+3. To use an existing 2.4 GHz network, choose **Find Wi-Fi networks** and select the network. Move with the arrows and press **MENU** to type. **F1** shifts, **F2** switches symbols, **F3** deletes and **F4** goes back. Choose **Connect**. Select **Station** to rejoin the saved network later.
+4. From the same network, open [openosc.local](http://openosc.local/) or the instrument's **IPv4 address**. Use the address if the hostname does not resolve or if several modules are on the network.
 
-<img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/instrument-menu.png" width="480" alt="Wireless Module menu on the ZT703S with power on and Access point selected">
+### Settings and startup
 
-**Wi-Fi TX power** sets the radio's output limit. **Sleep when idle** defaults to 15 minutes. Turn **Power** off in the menu when you are finished. For FAT file timestamps, set the module clock from the web admin or via network time, then select **Sync time** on the instrument.
+| Under Wireless Module | What to set |
+| --- | --- |
+| **Wi-Fi options** | Check signal strength, adjust **Wi-Fi TX power**, enable **Wi-Fi SCPI** or read the AP password |
+| **Bluetooth** | Enable **Bluetooth LE** and check the signal |
+| **Time** | Choose the time zone for display and new file timestamps. **Sync time** requests a fresh clock reading from the module. |
+| **Sleep when idle** | Never, 1, 5, 15 or 30 minutes. The default is 15 minutes. |
+
+The instrument remembers a successful module start, a manual power-off and the confirmed Wi-Fi mode. An idle timeout leaves the saved choice intact. The module also remembers its Bluetooth LE setting. In Station mode the module can get network time. The instrument fetches it automatically when its own clock is unset.
+
+If the web interface works but instrument commands time out, close other SCPI connections, including USB serial. Check **Wireless Module → Power** and re-enable it if the instrument shows **No reply**. Check the Wi-Fi mode, IP address and **Wi-Fi SCPI** again.
 
 ## Web administration
 
-The web admin opens without a separate login. **Wi-Fi** configures AP and Station modes, the AP password and transmit power. **Services** controls SCPI, idle sleep and browser time synchronization.
+The web admin opens without a separate login. Use a trusted network and change the default AP password. The language selector in the page header saves the web language on the module. Module Recovery stays in English. [Web interface languages](https://github.com/bve/OpenOSC/blob/main/src/esp32/README.md#web-interface-language)
+
+**Wi-Fi** configures AP and Station modes, the AP password and transmit power. **Services** controls SCPI, idle sleep and browser time synchronization.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/wireless-module/web-network-v0.22.5.png" width="800" alt="Wireless Module Wi-Fi tab with the connection mode, station network, access point password and transmit power settings">
 
@@ -161,19 +182,21 @@ The link between the instrument and the module starts at 500 kbaud after each wa
 
 ## Built-in OpenOSC Panel
 
-From 0.22.8, the module app includes [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) by [Fyfar](https://github.com/Fyfar). Enable **Wi-Fi SCPI** and open **OpenOSC Panel** in the web admin. It runs from the module in Access point and Station modes, so it needs no internet access.
+The release packages include [OpenOSC Panel](https://github.com/Fyfar/openosc-panel) by [Fyfar](https://github.com/Fyfar). Enable **Wi-Fi SCPI** and open **OpenOSC Panel** in the web admin. It runs from the module in Access point and Station modes, so it needs no internet access.
 
 For Bluetooth LE, enable **Bluetooth LE**, open the panel and select **Download for Bluetooth**. Open the saved HTML file in a browser with Web Bluetooth support and pair with the **BLE PIN** shown on the instrument. The downloaded panel can connect over Bluetooth with Wi-Fi off. Wi-Fi and Bluetooth share one wireless SCPI session, so use one transport at a time. If the instrument loses the link after a module update, select **Power** in **Wireless Module** to reconnect.
+
+The built-in Panel in v0.23.31 is based on v0.49.0 and includes a menu fix for narrow screens. To update the built-in Panel, install the **module application** for your chip.
 
 ## Development Mode
 
 Development Mode and Wireless SWD require an instrument with STM32 readout protection set to RDP0. Standard wireless features are available with RDP1.
 
-Turn on **Development Mode** in **Wireless Module** on the instrument or under **Services** in the web admin. The web control needs a current RDP0 confirmation from the instrument. The setting is off by default and is stored on the module.
+Turn on **Development Mode** in **Wireless Module → Development** on the instrument or under **Services** in the web admin. The web control needs a current RDP0 confirmation from the instrument. The setting is off by default and is stored on the module.
 
 With Development Mode on, the module starts Wi-Fi when it powers up. It joins the saved station network, or starts its access point if no station network is saved. It skips idle sleep, ignores **Power** off in the Wireless Module menu and keeps the web admin available while the instrument restarts. After an instrument restart, select **Power** in **Wireless Module** to reconnect the instrument link. Turn Development Mode off to restore manual and idle sleep.
 
-While the instrument link is active, start the probe with **Wireless SWD** in **Wireless Module** on the instrument. When the instrument is in Recovery or the link is disconnected, use **Services → Start Wireless SWD** in the web admin. The module checks the STM32 readout protection before it opens TCP port `4441`. SCPI and file access pause while SWD owns the pins. [Wireless SWD programmer](https://github.com/bve/OpenOSC/blob/main/src/esp32/README.md#wireless-swd-programmer)
+While the instrument link is active, start the probe with **Wireless Module → Development → Wireless SWD** on the instrument. When the instrument is in Recovery or the link is disconnected, use **Services → Start Wireless SWD** in the web admin. The module checks the STM32 readout protection before it opens TCP port `4441`. SCPI and file access pause while SWD owns the pins. [Wireless SWD programmer](https://github.com/bve/OpenOSC/blob/main/src/esp32/README.md#wireless-swd-programmer)
 
 ## Update the module over Wi-Fi
 

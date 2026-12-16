@@ -10,6 +10,14 @@ Rename the file to `ZOYI-703S-FW-V143.ZTK` and copy it again. Some ZT703S units 
 
 The file is for the other model or damaged. Check the model in the file name and the SHA-256 from the release page.
 
+## The language is missing or Recovery rejects a localized file
+
+The standalone `.OSC` contains only English. Extract the correct model and language from the localized ZIP. If Recovery reports **INVALID OPENOSC IMAGE HEADER** or **FONT PACK IS INVALID**, check the archive checksum and your Recovery version. [Language and Recovery compatibility](https://github.com/bve/OpenOSC/wiki/Updating#language-fonts-and-older-recovery-versions)
+
+## The Wireless Module opens in a browser but SCPI times out
+
+Check **Wireless Module → Power** on the instrument, then **Wi-Fi options → Wi-Fi SCPI**. Close the USB serial connection and any other wireless SCPI client. If **No reply** appears, select **Power** to reconnect and check the displayed IP. [Wireless Module connection steps](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module#connect-from-the-instrument)
+
 ## The computer does not see a USB drive
 
 The storage appears as a USB drive in [[Recovery]]. The running firmware appears as a USB instrument ([[USB and Remote Mode]]).
@@ -22,7 +30,7 @@ The storage appears as a USB drive in [[Recovery]]. The running firmware appears
 
 ## AUTO, F3 and F4 after an update
 
-- A tap of AUTO starts Auto Setup by default. Choose **Classic** under **Settings → Display → Scope shortcuts** for tap-to-reset and hold-to-auto.
+- A tap of AUTO starts Auto Setup by default. Choose **Classic** under **Settings → Keys & tips → Scope shortcuts** for tap-to-reset and hold-to-auto.
 - From 0.21.7, ←/→ on the Trigger card change how much history is captured before the trigger. For panning an existing record, use **F2 Position**. [Trigger controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#trigger)
 - After using **Back** from the **F4 hold** cursor shortcut, use the arrows to move the selected cursor. Tap F4 to select the next enabled line. [Cursor controls](https://github.com/bve/OpenOSC/wiki/Oscilloscope#cursors)
 
