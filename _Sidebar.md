@@ -25,6 +25,7 @@
 **Hardware Mods**
 - [[Overview|Hardware Mods]]
 - [[Wireless Module (C3 and S3)|Mod-ESP32-C3-Wireless-Module]]
+- [[GD32H737 MCU replacement|Mod-GD32H737-MCU-Replacement]]
 - [[Larger NOR Flash|Mod-Larger-NOR-Flash]]
 - [[4.2 V Charger|Mod-Battery-Charger]]
 - [[FPGA and Fast ADC|Mod-FPGA-and-Fast-ADC]]

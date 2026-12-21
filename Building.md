@@ -7,6 +7,8 @@ PlatformIO installs the pinned platform and GCC toolchain on the first build. Th
 
 ## Build
 
+For a board fitted with a **GD32H737VMT6**, use the [GD32H737 build targets and first-install procedure](https://github.com/bve/OpenOSC/wiki/Mod-GD32H737-MCU-Replacement#build-the-images).
+
 ```sh
 pio run                              # all four environments
 pio run -e recovery -e firmware      # ZT703S only

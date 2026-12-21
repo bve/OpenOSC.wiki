@@ -18,6 +18,8 @@ The [v0.23.31 pre-release](https://github.com/bve/OpenOSC/releases/tag/v0.23.31)
 
 Look at the label on your device and download the files with that model in the name. Recovery checks the model before installing and refuses a file for the other model.
 
+If you replaced the original MCU with a **GD32H737VMT6**, build the files for your modified board using the [GD32H737 installation guide](https://github.com/bve/OpenOSC/wiki/Mod-GD32H737-MCU-Replacement).
+
 ## Clones
 
 Check which board your device uses before choosing a file. A similar case or screen does not establish compatibility. If the model is unclear, ask in [Discussions](https://github.com/bve/OpenOSC/discussions) before installing.
