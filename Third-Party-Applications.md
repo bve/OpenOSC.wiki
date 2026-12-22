@@ -1,4 +1,4 @@
-These applications can connect to a scopemeter running OpenOSC or work with its waveform, theme and image files.
+These applications connect to a scopemeter running OpenOSC or work with saved logs, waveforms, themes and images.
 
 ## Live control and logging
 
@@ -14,12 +14,26 @@ These applications can connect to a scopemeter running OpenOSC or work with its 
 
 See [[USB and Remote Mode]] for the instrument's USB settings. The **ESP32-C3 or ESP32-S3 Wireless Module** also provides a built-in version of OpenOSC Panel for Wi-Fi and a downloadable version for Bluetooth LE. [Wireless Panel setup](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module#built-in-openosc-panel)
 
+## Saved logs
+
+**OpenOSC Log Viewer v1.1** by Nikonist lets you plot, analyze and export logs on Windows. Copy the files from `/openosc/LOGS/` to your PC or try the sample logs included on the release page. [Project](https://github.com/Nikonist/OpenOSC_Log_Viewer) · [Windows installer and sample logs](https://github.com/Nikonist/OpenOSC_Log_Viewer/releases)
+
+| Log source | Files | What you can review |
+| --- | --- | --- |
+| [DMM CSV logging](https://github.com/bve/OpenOSC/wiki/Multimeter#logging) | `DMMnnnnn.CSV` | Individual multimeter readings over time |
+| [DMM session log](https://github.com/bve/OpenOSC/wiki/Multimeter#logging) | `SESnnnnn.CSV` | Interval statistics or events outside the selected range |
+| [Recorder](https://github.com/bve/OpenOSC/blob/main/docs/RECORDER.md#files) | `RECnnnnn.CSV` or `RECnnnnn.TMP` after an interruption | A step plot shows how long each reading lasted and marks HOLD, overloads and gaps |
+| [QC check](https://github.com/bve/OpenOSC/blob/main/docs/DMM_QC_CHECK.md#review-and-export-results) | `QCnnnnn.CSV` | PASS and FAIL results by check number, limits, changes to settings and the percentage that passed |
+
+> [!TIP]
+> The **Log Viewer** and **RAW Viewer** releases still use the `v1.0` tag. Under **Assets**, choose the installer ending in `v1.1_Setup.exe` for Log Viewer or `v1.0.2_Setup.exe` for RAW Viewer.
+
 ## Waveform files
 
-| Application | What it does | File format | Project link |
+| Application | What it does | File format | Project links |
 | --- | --- | --- | --- |
-| **OpenOSC RAW Viewer** by Nikonist | Windows viewer for saved oscilloscope captures, with cursors, measurements and CSV or PNG export | Opens `.RAW`. Extract `.RAW.GZ` captures before opening them. | [Project](https://github.com/Nikonist/OpenOSC_RAW_Viewer) · [Downloads](https://github.com/Nikonist/OpenOSC_RAW_Viewer/releases) |
-| **Wave Sketch** by Nikonist | Draws or generates arbitrary waveforms from formulas and calculates sample rates for ZT703S and ZT706S. Windows builds and Python source are available. | Opens and saves OpenOSC AWG `.CSV` files. | [Project](https://github.com/Nikonist/OpenOSC_Wave_Sketch) · [Downloads](https://github.com/Nikonist/OpenOSC_Wave_Sketch/releases) |
+| **OpenOSC RAW Viewer v1.0.2** by Nikonist | Inspect captures with cursors and measurements, export data to CSV or Excel, or save a PNG of the plot. This version starts faster and speeds up Excel export. | Opens `.RAW`. Extract `.RAW.GZ` captures before opening them. | [Project](https://github.com/Nikonist/OpenOSC_RAW_Viewer) · [Windows installer](https://github.com/Nikonist/OpenOSC_RAW_Viewer/releases) |
+| **OpenOSC Wave Sketch v1.1** by Nikonist | Draw an arbitrary waveform, enter a formula or choose from 50 presets. Calculate the sample rate for the ZT703S or ZT706S. | Opens and saves AWG `.CSV` files. Copy them to `/openosc/AWG/`. | [Project](https://github.com/Nikonist/OpenOSC_Wave_Sketch) · [Windows installer](https://github.com/Nikonist/OpenOSC_Wave_Sketch/releases) |
 
 See the OpenOSC guides for [exporting captures](https://github.com/bve/OpenOSC/wiki/Screenshots-and-Captures#waveforms) and [loading arbitrary waveforms](https://github.com/bve/OpenOSC/wiki/Signal-Generator#arbitrary-waveforms).
 
@@ -27,11 +41,10 @@ See the OpenOSC guides for [exporting captures](https://github.com/bve/OpenOSC/w
 
 | Application | What it does | File format and requirements | Project links |
 | --- | --- | --- | --- |
-| **OpenOSC Theme Studio** by Nikonist | Previews preset themes on the oscilloscope, multimeter, generator and menus, and lets you fine-tune their colors | Exports `theme.json` for ZT703S and ZT706S. The Windows release includes a theme pack. | [Project](https://github.com/Nikonist/OpenOSC-Theme-Studio) · [Downloads](https://github.com/Nikonist/OpenOSC-Theme-Studio/releases) |
-| **OpenOSC Theme Maker** by Nikonist | Creates and edits instrument themes with a palette editor, layout presets and live screen previews | Opens and exports `theme.json` for ZT703S and ZT706S. Available as a Windows executable and Python source. | [Project](https://github.com/Nikonist/OpenOSC-Theme-Maker) · [Downloads](https://github.com/Nikonist/OpenOSC-Theme-Maker/releases) |
-| **OpenOSC Image Converter** by Nikonist | Converts photos, reference diagrams and other images for the instrument's screenshot viewer | Exports 320 × 240 PNGs for `openosc/SCREENSHOTS/`. Available as a Windows executable and Python source. | [Project](https://github.com/Nikonist/OpenOSC-Image-Converter) · [Downloads](https://github.com/Nikonist/OpenOSC-Image-Converter/releases) |
+| **OpenOSC Theme Studio v1.2** by Nikonist | Browse the theme catalog, edit colors and preview the oscilloscope, multimeter, generator and menus as they appear on the instrument. | Opens and exports `theme.json` for the ZT703S and ZT706S. | [Project](https://github.com/Nikonist/OpenOSC-Theme-Studio) · [Windows installer and 34 themes](https://github.com/Nikonist/OpenOSC-Theme-Studio/releases) |
+| **OpenOSC Image Converter v1.1** by Nikonist | Convert photos, circuit diagrams and reference charts for the instrument's screenshot viewer. | Exports 320 × 240 PNGs for `/openosc/SCREENSHOTS/`. | [Project](https://github.com/Nikonist/OpenOSC-Image-Converter) · [Windows installer and reference images](https://github.com/Nikonist/OpenOSC-Image-Converter/releases) |
 
-To apply a theme, save it as `openosc/UI/theme.json` and select **Settings → Display → Appearance → Reload theme JSON**. Open converted images under **Settings → Files & USB → Screenshots**.
+To apply a theme, save it as `/openosc/UI/theme.json` and select **Settings → Display → Appearance → Theme → Reload theme JSON**. Open converted images under **Settings → Files & USB → Screenshots**.
 
 ## Community documentation
 
