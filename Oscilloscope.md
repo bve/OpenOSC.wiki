@@ -26,9 +26,9 @@ See [Scope shortcuts](https://github.com/bve/OpenOSC/wiki/Settings-Menu#scope-sh
 
 With **Invert scale keys** on, Up and Right select a smaller V/div and time/div, so the waveform grows in the direction of the key.
 
-In **HOLD**, use Scale to set the next V/div and time/div. A calibrated held trace is redrawn at the chosen scale with the same samples. If Normal or Single is in WAIT and still showing the previous trace, the Scale card shows the next settings in the title and the displayed scale below it.
+In **HOLD**, use Scale to set the next V/div and time/div. A calibrated held trace is redrawn at the chosen scale with the same samples. When Normal or Single is in WAIT, the previous trace follows the new V/div, time/div, vertical position and horizontal shift in the same way, until the next trigger brings a new record. Firmware v0.24.4 keeps the previous V/div on the trace until then and shows the next one in the title of the Scale card.
 
-In RUN, if acquisition reuses the only record slot (for example at 512K points on the ZT703S), panning applies to the next frame. In WAIT, panning a previous trace requires its record to still be available.
+If acquisition reuses the only record slot (for example at 512K points on the ZT703S), the samples of the previous trace are gone. The drawn trace is then moved and stretched on the screen, so enlarging it shows no extra detail. The FFT, X-Y and Eye views need the samples and change with the next record.
 
 ### Auto Setup
 
