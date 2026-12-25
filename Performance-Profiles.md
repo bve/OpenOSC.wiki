@@ -3,10 +3,12 @@
 | Profile | Core clock | Sample rate per channel | USB data |
 | --- | --- | --- | --- |
 | **200/100** (default) | 200 MHz | 100 MS/s | Yes |
-| **280/140** | 280 MHz | 140 MS/s | No |
-| **360/90** | 360 MHz | 90 MS/s | No |
+| **250/125** | 250 MHz | 125 MS/s | Yes |
+| **280/140** | 280 MHz | 140 MS/s | Yes |
+| **360/90** | 360 MHz | 90 MS/s | Yes |
 
-- **USB** (SCPI, Remote mode) works only in **200/100**.
+- **USB** (SCPI, Remote mode) works in every profile. A profile change reconnects USB once: reopen the connection. Tested on a ZT703S.
+- Firmware v0.24.4 and earlier has USB data only in **200/100** and does not offer **250/125**.
 - **360/90** runs the microcontroller beyond its rated clock. It is offered for experiments; use it at your own risk.
 - If a start at 360/90 is not confirmed, the next start uses 200/100 automatically and shows a message.
 - While the generator streams from the DAC, the maximum sample rate is halved.
@@ -20,13 +22,14 @@ Use **Analyze → Acquisition → Interleave CH1** or **Settings → Device → 
 | **ZT703S** (experimental) | **Off**, **On: CH1 alone**, **Auto: MKR rules** | Off |
 | **ZT706S** | **Off**, **On: CH1 alone**, **Auto: factory rules** | Auto |
 
-The manufacturer's firmware for the ZT703S does not use interleave. OpenOSC adds it for this model. On the ZT703S, **Auto** uses the MKR rule with CH1 alone at 10 or 25 ns/div in the 200 and 280 MHz profiles. On the ZT706S, **Auto** follows the factory rule with CH1 alone at 10 or 25 ns/div in the 280 MHz profile. Automatic interleaving waits during Roll, internal acquisitions and DAC streaming.
+The manufacturer's firmware for the ZT703S does not use interleave. OpenOSC adds it for this model. On the ZT703S, **Auto** uses the MKR rule with CH1 alone at 10 or 25 ns/div in the 200, 250 and 280 MHz profiles. On the ZT706S, **Auto** follows the factory rule with CH1 alone at 10 or 25 ns/div in the 280 MHz profile. Automatic interleaving waits during Roll, internal acquisitions and DAC streaming.
 
 **On** works whenever CH1 is the only enabled channel, in every profile and on every timebase, Roll included. CH2 stays on until you switch it off. The fastest rates:
 
 | Profile | Interleaved CH1 |
 | --- | --- |
 | **200/100** | 200 MS/s |
+| **250/125** | 250 MS/s |
 | **280/140** | 280 MS/s |
 | **360/90** | 180 MS/s |
 

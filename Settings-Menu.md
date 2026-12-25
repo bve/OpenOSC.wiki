@@ -27,7 +27,7 @@ The header shows `Up HH:MM:SS`. It counts the time since the firmware started an
 | Menu contrast | **Theme** (default) or **High contrast** |
 | Status bar → Top bar counter | Off, FPS (default) or the sample rate in the status bar |
 | Status bar → Battery | Icon, estimated voltage (**Volts**) or estimated charge (**Percent**). See [Battery display](#battery-display) |
-| Status bar → Clock indicator | Off (default) or On. Shows the letter of the running profile in the oscilloscope top bar, **L** 200/100, **M** 280/140, **H** 360/90 |
+| Status bar → Clock indicator | Off (default) or On. Shows the letter of the running profile in the oscilloscope top bar, **L** 200/100, **B** 250/125, **M** 280/140, **H** 360/90 |
 | Appearance → Theme → Reload theme JSON | Re-read `/openosc/UI/theme.json` after editing it on a computer |
 | Appearance → Theme → Use built-in theme | Back to the built-in look |
 | Appearance → Scope layout | Order of the waveform, the readouts and the soft keys. Same editor as **Analyze → Display → Layout** |
@@ -55,7 +55,7 @@ Use **Settings → Device → Power → Battery correction** to match the displa
 | Screenshots | Built-in screenshot viewer ([[Screenshots and Captures]]) |
 | Waveforms | Browse saved captures by name and size. F3 deletes the selected file after confirmation |
 | Recovery / USB files | Restart into [[Recovery]], which shows the storage as a USB drive |
-| USB → USB controller | Enabled (default), Disabled or Auto. Data works only in the 200 MHz profile, and the row shows this. [[USB and Remote Mode]] |
+| USB → USB controller | Enabled (default), Disabled or Auto. [[USB and Remote Mode]] |
 | USB → USB Remote | Let a computer control the device ([[USB and Remote Mode]]) |
 | Storage | External Flash size, file system state, free space |
 | Reload settings JSON | Re-read `settings.json` after editing it on a computer |
@@ -65,7 +65,7 @@ Use **Settings → Device → Power → Battery correction** to match the displa
 
 | Row | |
 | --- | --- |
-| Performance → Run mode | [[Performance Profiles]]. The choices name the CPU clock and the ADC maximum, 200/100, 280/140 and 360/90. The clock changes at once and the choice is saved at power-off |
+| Performance → Run mode | [[Performance Profiles]]. The choices name the CPU clock and the ADC maximum, 200/100, 250/125, 280/140 and 360/90. The clock changes at once and the choice is saved at power-off |
 | Performance → Interleave CH1 | **Off**, **On: CH1 alone** or **Auto**. On the ZT703S Auto runs at 10 and 25 ns/div and the default is Off. On the ZT706S Auto follows the factory rules and is the default. The row shows whether interleaving is active or what it waits for, for example **CH2 on** or **Roll** |
 | Performance → Record memory | 64K, 128K, 256K or 512K total points across the enabled channels. [Actual captured length](https://github.com/bve/OpenOSC/wiki/Oscilloscope#roll-mode-and-record-depth) |
 | Performance → Restart device | Restart |

@@ -24,7 +24,7 @@ You do not need to install every release. Update when a release fixes something 
 Yes. Settings and calibration files are on the device storage, and updates keep them ([[Updating]]).
 
 **Why is USB not working at 280/140 or 360/90?**
-USB data is only supported in the 200/100 profile ([[Performance Profiles]]).
+Firmware v0.24.4 and earlier has USB data only in the 200/100 profile. Later versions have it in every profile ([[Performance Profiles]]).
 
 **Why does USB disconnect when I switch between oscilloscope and multimeter?**
 The device changes its instrument profile and reconnects ([[USB and Remote Mode]]).

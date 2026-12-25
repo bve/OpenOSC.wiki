@@ -261,6 +261,6 @@ The strip beside the label shows the portion of the record on screen and the tri
 
 ## Performance profile
 
-The sample rate depends on the [[profile|Performance Profiles]], 100, 140 or 90 MS/s per channel.
+The sample rate depends on the [[profile|Performance Profiles]], 100, 125, 140 or 90 MS/s per channel.
 
-**Interleave CH1** doubles the CH1 sample rate when CH1 is the only channel, up to 200, 280 or 180 MS/s. It is in **Analyze → Acquisition** and in **Settings → Device → Performance**. On the ZT703S it is experimental and **Off** by default, and **Auto** runs at 10 and 25 ns/div. On the ZT706S **Auto** keeps the factory rules and is the default ([[Performance Profiles]]).
+**Interleave CH1** doubles the CH1 sample rate when CH1 is the only channel, up to 200, 250, 280 or 180 MS/s. It is in **Analyze → Acquisition** and in **Settings → Device → Performance**. On the ZT703S it is experimental and **Off** by default, and **Auto** runs at 10 and 25 ns/div. On the ZT706S **Auto** keeps the factory rules and is the default ([[Performance Profiles]]).

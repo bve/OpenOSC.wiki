@@ -12,7 +12,8 @@ In the running firmware the device appears on the computer as a USB instrument w
 
 Current operating systems need no driver for the serial port; USBTMC uses your VISA library. See the [[SCPI Reference]].
 
-- USB data works only in the **200/100** [[profile|Performance Profiles]].
+- USB data works in every [[profile|Performance Profiles]]. Firmware v0.24.4 and earlier needs **200/100**.
+- A profile change reconnects USB once. Reopen the connection after it.
 - Connect directly to a computer port. Disconnects are known, especially through USB hubs.
 - USBTMC accepts large read limits from host software such as ngscopeclient on Linux. It returns the available reply and ends the transfer when the reply is complete.
 - The SCPI `MMEM` commands can list, download and delete finished data files from the running application. [SCPI file commands](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#files-and-idle-settings)
@@ -24,13 +25,13 @@ Choose **Settings → Files & USB → USB → USB controller**.
 
 | Choice | Behavior |
 | --- | --- |
-| **Enabled** (default) | USB data is available in the 200/100 profile. |
+| **Enabled** (default) | USB data is available in every profile. |
 | **Disabled** | Turns off the application's USB data controller. The cable still connects power and ground. |
 | **Auto** | Tries to connect at startup and when USB power appears. If no host appears within 5 s after the controller joins the bus, it turns the controller off. |
 
 When USB power remains present after an unsuccessful Auto attempt, the controller retries after 30 s, then 60 s, then every 2 min. An active host or USB Remote session keeps the link on. After detecting a host, Auto also keeps the link on while USB power remains present, including host suspend. When both host activity and USB power are gone for 5 s, the controller turns off.
 
-If a host cannot see the device on Auto, select **Enabled** to keep USB data available at 200/100. Save this setting before downgrading to an earlier version. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
+If a host cannot see the device on Auto, select **Enabled** to keep USB data available. Save this setting before downgrading to an earlier version. [Downgrade instructions](https://github.com/bve/OpenOSC/wiki/Updating#settings-are-kept)
 
 ## Web control panel
 
@@ -44,7 +45,7 @@ From 0.22.8, the Wireless Module also serves Panel over Wi-Fi and offers a downl
 
 The optional ESP32-C3 or ESP32-S3 add-on for ZT703S and ZT706S provides SCPI over Wi-Fi or Bluetooth LE and a browser file manager. [Installation and connection instructions](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module)
 
-USB data requires **200/100**. With a connected Wireless Module you can also run SCPI over Wi-Fi at **280/140**. Close the USB serial session before switching to wireless. Enable **Wireless Module → Wi-Fi options → Wi-Fi SCPI** and use TCP port `5025` at the displayed address.
+SCPI over Wi-Fi works in every profile, as USB does. Close the USB serial session before switching to wireless. Enable **Wireless Module → Wi-Fi options → Wi-Fi SCPI** and use TCP port `5025` at the displayed address.
 
 ## Desktop app
 
@@ -72,7 +73,8 @@ To align an oscilloscope capture with a separate logic analyzer, record the same
 
 - The computer has control; the local keys are locked.
 - The screen stays on and keeps showing live data.
-- With **Enabled**, entering Remote switches to the 200/100 profile if needed. With **Auto**, open Remote once the USB link is active.
+- Remote keeps the running [[profile|Performance Profiles]], and the computer can change it with `SYST:CLOC:MODE`. Firmware v0.24.4 and earlier switches to 200/100 for Remote.
+- With the USB controller on **Auto**, open Remote once the USB link is active.
 - **To leave:** hold **MENU** (the notice reads *USB Remote off*), or send `SYST:REM OFF`. Holding REL/Power still switches the device off.
 - After power-on the device is always in local (standalone) mode.
 

@@ -36,7 +36,7 @@ Settings
 │   ├── Waveforms ......................... saved captures, F3 deletes the selected file
 │   ├── Recovery / USB files .............. action, restarts into Recovery
 │   ├── USB →
-│   │   ├── USB controller ................ [Disabled | Enabled | Auto]  data only in the 200 MHz profile
+│   │   ├── USB controller ................ [Disabled | Enabled | Auto]
 │   │   └── USB Remote .................... action
 │   ├── Storage ........................... storage size, file system, free space
 │   ├── Reload settings JSON .............. action
@@ -47,7 +47,7 @@ Settings
 │       └── Saved sessions ................ action (asks first)
 ├── Device →
 │   ├── Performance →
-│   │   ├── Run mode ...................... [CPU 200 MHz ADC 100 | CPU 280 MHz ADC 140 | CPU 360 MHz ADC 90]
+│   │   ├── Run mode ...................... [CPU 200 MHz ADC 100 | CPU 250 MHz ADC 125 | CPU 280 MHz ADC 140 | CPU 360 MHz ADC 90]
 │   │   ├── Interleave CH1 ................ [Off | On: CH1 alone | Auto: CH1, 10/25 ns]  (703)
 │   │   │                                   [Off | On: CH1 alone | Auto: factory rules]  (706)
 │   │   ├── Record memory ................. [64K | 128K | 256K | 512K total points]

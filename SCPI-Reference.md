@@ -20,7 +20,7 @@ The instrument serves SCPI over USBTMC, USB CDC and the optional Wireless Module
 | `SYST:PAR ON\|OFF`, `SYST:PAR?` | Serve the scope, multimeter and generator in one session. [Parallel mode](https://github.com/bve/OpenOSC/wiki/SCPI-Reference#scope-multimeter-and-generator-together) |
 | `SYST:REM ON\|OFF` | Remote mode |
 | `SYST:KEY <key>[,<ms>]` | Press a panel key. For example, `SYST:KEY F1,1200` holds F1 for 1.2 s. `*OPC?` waits for release and handling |
-| `SYST:CLOC:MODE 200\|280\|360` | [[Performance Profiles]] |
+| `SYST:CLOC:MODE 200\|250\|280\|360` | [[Performance Profiles]] |
 | `SYST:REC` | Restart into [[Recovery]] |
 | `SYST:CAL:FACT?`, `SYST:CAL:FACT:FORM?` | The calibration record as read at boot, and its format |
 | `DISP:DATA?` (`HCOP:DATA?`) | The screen as a BMP block (320×240) |

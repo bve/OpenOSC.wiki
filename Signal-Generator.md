@@ -57,7 +57,7 @@ If a new shape or level lowers the limit below the current setting, the menu cla
 
 The lowest frequency is 1 mHz on the ZT703S and 1 Hz on the ZT706S.
 
-The ZT703S DAC updates at up to **6.25 MS/s** in the **200/100** profile. The Sine and Positive sine limits in this profile are **223.2 kHz**. Near the limit the timer's steps are coarser. For example, a 200 kHz request produces about 198.4 kHz. When the generator streams from the DAC, the oscilloscope's maximum sample rate is halved and the scope shows `ADC max /2`.
+The ZT703S DAC updates at up to **6.25 MS/s** in the **200/100** and **250/125** profiles. The Sine and Positive sine limits in these profiles are **223.2 kHz**. Near the limit the timer's steps are coarser. For example, a 200 kHz request produces about 198.4 kHz. When the generator streams from the DAC, the oscilloscope's maximum sample rate is halved and the scope shows `ADC max /2`.
 
 On the ZT706S the sine limit also depends on the amplitude, 10 MHz at 3 V or less, about 9.52 MHz at 3.5 V, 6.90 MHz at 4 V and 995 kHz at 5 V.
 
@@ -76,7 +76,7 @@ Create a CSV with one code from 0 to 4095 per line and copy it to `/openosc/AWG/
 
 | Model | Points per table | Sample rate | Playback |
 | --- | --- | --- | --- |
-| ZT703S | 2–1024 | 1 S/s to 6.25 MS/s at 200 MHz, 10 MS/s at 280 or 360 MHz | 12-bit DAC |
+| ZT703S | 2–1024 | 1 S/s to 6.25 MS/s at 200 or 250 MHz, 10 MS/s at 280 or 360 MHz | 12-bit DAC |
 | ZT706S | 20–255 | 1 S/s to 200 MS/s, nominal | The generator module plays each code rounded to the nearest 8-bit value |
 
 The repetition frequency is the applied sample rate divided by the number of points. The table is held in RAM. After a restart, load it again before starting playback. Tables can also be loaded over SCPI with `SOUR:ARB:DATA`. [CSV limits and SCPI upload](https://github.com/bve/OpenOSC/blob/main/docs/AWG.md)

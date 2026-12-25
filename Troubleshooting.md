@@ -24,7 +24,7 @@ The storage appears as a USB drive in [[Recovery]]. The running firmware appears
 
 ## USB disconnects or is not detected
 
-- Use the **200/100** [[profile|Performance Profiles]]; USB data does not work in the others.
+- With firmware v0.24.4 or earlier, use the **200/100** [[profile|Performance Profiles]]. Later versions have USB data in every profile.
 - Connect directly to a computer port.
 - After switching between oscilloscope and multimeter, reopen the connection.
 

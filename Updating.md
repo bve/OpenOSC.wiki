@@ -48,7 +48,7 @@ Recovery verifies the application and installs its font pack under `/openosc/FON
 
 ## Updating over USB SCPI
 
-Install Python and pyserial. With USB CDC active in the 200/100 profile, run `python3 scripts/scpi_flash.py <CDC port> <file.OSC>` on the computer. The script transfers and checks the file, then waits for the same device to return with the new firmware. Recovery keeps the update file on the drive. [USB update commands](https://github.com/bve/OpenOSC/blob/main/docs/SCPI_DESKTOP.md#firmware-updates-over-usb)
+Install Python and pyserial. With USB CDC active (firmware v0.24.4 and earlier: in the 200/100 profile), run `python3 scripts/scpi_flash.py <CDC port> <file.OSC>` on the computer. The script transfers and checks the file, then waits for the same device to return with the new firmware. Recovery keeps the update file on the drive. [USB update commands](https://github.com/bve/OpenOSC/blob/main/docs/SCPI_DESKTOP.md#firmware-updates-over-usb)
 
 ## Settings are kept
 
