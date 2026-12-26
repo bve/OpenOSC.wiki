@@ -70,6 +70,8 @@ Recovery prepares `/openosc/UPDATE/` when the volume is usable. If the menu show
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/fat-check.png" width="400" alt="FAT CHECK REPORT">
 
+**REPAIR ON PC REQUIRED** means that the damage is ambiguous and needs a computer. In Recovery newer than v0.24.4, press **MENU** and confirm **ALLOW REPAIR ON PC?** to let the computer write to the drive. Copy your files first, then run `chkdsk X: /F` on Windows (with the letter of the drive) or `fsck.fat` on Linux. Eject the drive and select **CHECK / REPAIR FAT** again. Recovery checks the result and unlocks the drive when the file system is clean. Up to v0.24.4 the drive stays read-only for the computer: copy your files and use **FORMAT EXTERNAL DISK**.
+
 **FORMAT EXTERNAL DISK** asks first. Every file on the storage is lost; the firmware and Recovery stay installed.
 
 <img src="https://raw.githubusercontent.com/wiki/bve/OpenOSC/images/recovery/format-confirm.png" width="400" alt="FORMAT EXTERNAL DISK? confirmation">
